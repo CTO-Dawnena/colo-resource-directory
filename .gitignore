@@ -1,0 +1,63 @@
+# Drupal .gitignore
+
+# Drupal core
+/core/
+/vendor/
+/web/core/
+/web/modules/contrib/
+/web/themes/contrib/
+/web/profiles/contrib/
+/web/libraries/
+
+# Drupal files
+/web/sites/*/files/
+/web/sites/*/private/
+/web/sites/*/settings.local.php
+/web/sites/*/settings.php
+!/web/sites/default/settings.php
+!/web/sites/example.settings.local.php
+
+# Database
+*.sql
+*.sql.gz
+*.sqlite
+
+# Backup files (but keep the main Drupal archive)
+*.tar.gz
+!full-archive-11-10-2025.tar.gz
+*.zip
+*.bak
+*.backup
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+__MACOSX/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Node modules (if using npm)
+node_modules/
+npm-debug.log
+
+# Composer
+/vendor/
+composer.lock
+
+# Environment files
+.env
+.env.local
+
+# Logs
+*.log
+

@@ -1,0 +1,7 @@
+@font-face {
+	font-family: "Museo Slab 500";
+	font-style: normal;
+	font-weight: normal;
+	src: local("Museo Slab 500"),
+		url("../assets/fonts/exljbris-MuseoSlab-500.woff") format("woff");
+}
