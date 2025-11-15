@@ -1,0 +1,26 @@
+/* Design Variables from Figma - CDDHHDB */
+
+:root {
+  /* Spacing */
+  --spacing-page-gutter: 80px;
+  --spacing-section-gap: 40px;
+  --spacing-element-gap: 20px;
+  --spacing-small-gap: 10px;
+  
+  /* Button Spacing */
+  --button-padding-x: 24px;
+  --button-padding-y: 12px;
+  --button-gap: 10px;
+  
+  /* Border Radius */
+  --radius-button: 2px;
+  --radius-small: 2px;
+  
+  /* Container */
+  --container-max-width: 1280px;
+  
+  /* Grid */
+  --grid-columns-desktop: 3;
+  --grid-gap: 20px;
+}
+

@@ -1,0 +1,72 @@
+/* Typography from Figma Design - CDDHHDB */
+
+/* Font Families */
+@import url('https://fonts.googleapis.com/css2?family=Crete+Round&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Font Families */
+  --font-heading: "Crete Round", serif;
+  --font-body: "Inter", sans-serif;
+  
+  /* Font Sizes */
+  --font-size-h1: 58px;
+  --font-size-h2: 42px;
+  --font-size-h5: 20px;
+  --font-size-h6: 18px;
+  --font-size-body: 16px;
+  --font-size-body-small: 14px;
+  --font-size-tag: 12px;
+  --font-size-button: 18px;
+  --font-size-button-small: 16px;
+  
+  /* Font Weights */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  
+  /* Line Heights */
+  --line-height-heading: 1;
+  --line-height-body: 1.85;
+  --line-height-tight: 1.3;
+}
+
+/* Typography Styles */
+h1 {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-heading);
+}
+
+h2 {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-heading);
+  text-transform: capitalize;
+  color: var(--color-text-primary);
+}
+
+h5 {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-h5);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-heading);
+}
+
+h6 {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-h6);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-heading);
+}
+
+body,
+p {
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-body);
+}
+

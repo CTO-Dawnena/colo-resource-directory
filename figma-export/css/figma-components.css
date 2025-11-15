@@ -1,0 +1,162 @@
+/* Component Styles from Figma Design - CDDHHDB */
+
+/* Buttons */
+.button-primary,
+.yellow-button {
+  background-color: var(--color-button-primary-bg);
+  color: var(--color-button-primary-text);
+  font-family: var(--font-body);
+  font-size: var(--font-size-button);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-body);
+  padding: var(--button-padding-y) var(--button-padding-x);
+  border-radius: var(--radius-button);
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--button-gap);
+  text-decoration: none;
+  text-transform: none;
+}
+
+.button-primary:hover,
+.yellow-button:hover {
+  text-decoration: underline;
+}
+
+.button-secondary {
+  background-color: transparent;
+  color: var(--color-text-dark-blue);
+  font-family: var(--font-body);
+  font-size: var(--font-size-button-small);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-body);
+  padding: var(--button-padding-y) var(--button-padding-x);
+  border-radius: var(--radius-button);
+  border: 1px solid var(--color-text-dark-blue);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.button-secondary:hover {
+  text-decoration: underline;
+}
+
+/* Header */
+.site-header-top {
+  background-color: var(--color-bg-dark);
+  padding: 9px var(--spacing-page-gutter);
+  height: 40px;
+  display: flex;
+  align-items: center;
+}
+
+.site-header-top p {
+  color: var(--color-text-white);
+  font-family: var(--font-body);
+  font-size: var(--font-size-tag);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-body);
+}
+
+.site-header-bottom {
+  background-color: var(--color-bg-white);
+  padding: 25px var(--spacing-page-gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-header-nav {
+  display: flex;
+  gap: var(--spacing-section-gap);
+  align-items: center;
+}
+
+.site-header-nav a {
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-body);
+  text-transform: capitalize;
+  text-decoration: none;
+}
+
+/* Hero Section */
+.hero-section {
+  padding: var(--spacing-page-gutter);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-section-gap);
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.hero-heading {
+  color: var(--color-text-white);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-heading);
+}
+
+.hero-text {
+  color: var(--color-text-white);
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-tight);
+}
+
+/* Section Headings */
+.section-heading {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-heading);
+  text-transform: capitalize;
+  color: var(--color-text-primary);
+}
+
+/* Cards Grid */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns-desktop), 1fr);
+  gap: var(--grid-gap);
+}
+
+/* Container */
+.container {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 var(--spacing-page-gutter);
+}
+
+/* Responsive */
+@media screen and (max-width: 1024px) {
+  :root {
+    --grid-columns-desktop: 2;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  :root {
+    --spacing-page-gutter: 40px;
+    --grid-columns-desktop: 1;
+  }
+  
+  .hero-heading {
+    font-size: 42px;
+  }
+  
+  .section-heading {
+    font-size: 36px;
+  }
+}
+

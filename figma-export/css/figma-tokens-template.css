@@ -1,0 +1,176 @@
+/* 
+ * Design Tokens from Figma
+ * Extract values from Figma Dev Mode and fill in below
+ * 
+ * Instructions:
+ * 1. Open Figma in Dev Mode (Shift + D)
+ * 2. Click on elements and copy values from right panel
+ * 3. Fill in the values below
+ * 4. Save as figma-tokens.css
+ */
+
+:root {
+  /* ============================================
+     COLORS
+     Extract from: Backgrounds, buttons, text, etc.
+     ============================================ */
+  
+  /* Primary Brand Colors */
+  --color-primary: /* Fill in from Figma */;
+  --color-secondary: /* Fill in from Figma */;
+  --color-accent: /* Fill in from Figma */;
+  
+  /* Background Colors */
+  --color-bg-primary: /* Usually white */;
+  --color-bg-secondary: /* Usually light gray */;
+  --color-bg-dark: /* Usually dark blue/black */;
+  --color-bg-header: /* Header background color */;
+  
+  /* Text Colors */
+  --color-text-primary: /* Main text color */;
+  --color-text-secondary: /* Secondary text color */;
+  --color-text-light: /* Text on dark backgrounds */;
+  --color-text-muted: /* Muted/gray text */;
+  
+  /* Button Colors */
+  --color-button-primary: /* Primary button background */;
+  --color-button-primary-text: /* Primary button text */;
+  --color-button-secondary: /* Secondary button background */;
+  --color-button-secondary-text: /* Secondary button text */;
+  
+  /* Link Colors */
+  --color-link: /* Link color */;
+  --color-link-hover: /* Link hover color */;
+  
+  /* Border Colors */
+  --color-border: /* Border color */;
+  --color-border-light: /* Light border color */;
+
+
+  /* ============================================
+     TYPOGRAPHY
+     Extract from: Headings, body text, buttons
+     ============================================ */
+  
+  /* Font Families */
+  --font-heading: /* Heading font from Figma */;
+  --font-body: /* Body font from Figma */;
+  
+  /* Font Sizes */
+  --font-size-h1: /* H1 size from Figma (e.g., 58px) */;
+  --font-size-h2: /* H2 size from Figma (e.g., 40px) */;
+  --font-size-h3: /* H3 size from Figma (e.g., 36px) */;
+  --font-size-h4: /* H4 size from Figma */;
+  --font-size-body: /* Body text size (e.g., 16px) */;
+  --font-size-small: /* Small text size (e.g., 14px) */;
+  --font-size-button: /* Button text size */;
+  
+  /* Font Weights */
+  --font-weight-normal: /* Usually 400 */;
+  --font-weight-medium: /* Usually 500 */;
+  --font-weight-semibold: /* Usually 600 */;
+  --font-weight-bold: /* Usually 700 */;
+  
+  /* Line Heights */
+  --line-height-tight: /* For headings (e.g., 1.1) */;
+  --line-height-normal: /* For body text (e.g., 1.5) */;
+  --line-height-relaxed: /* For larger text (e.g., 1.85) */;
+  
+  /* Letter Spacing */
+  --letter-spacing-normal: /* Usually 0 or normal */;
+  --letter-spacing-wide: /* If text is spaced out */;
+
+
+  /* ============================================
+     SPACING
+     Extract from: Padding, margins, gaps
+     ============================================ */
+  
+  /* Page-Level Spacing */
+  --spacing-page-gutter: /* Left/right page margins (e.g., 80px) */;
+  --spacing-section: /* Space between sections (e.g., 40px) */;
+  --spacing-section-large: /* Large section spacing */;
+  
+  /* Component Spacing */
+  --spacing-card-padding: /* Card internal padding (e.g., 20px) */;
+  --spacing-button-padding-x: /* Button horizontal padding */;
+  --spacing-button-padding-y: /* Button vertical padding */;
+  --spacing-input-padding: /* Form input padding */;
+  
+  /* Grid Gaps */
+  --grid-gap-small: /* Small gap between grid items */;
+  --grid-gap-medium: /* Medium gap */;
+  --grid-gap-large: /* Large gap */;
+  
+  /* Element Spacing */
+  --spacing-element-small: /* Small spacing (e.g., 10px) */;
+  --spacing-element-medium: /* Medium spacing (e.g., 20px) */;
+  --spacing-element-large: /* Large spacing (e.g., 40px) */;
+
+
+  /* ============================================
+     BORDERS & RADIUS
+     Extract from: Buttons, cards, inputs
+     ============================================ */
+  
+  /* Border Radius */
+  --radius-small: /* Small radius (e.g., 2px) */;
+  --radius-medium: /* Medium radius (e.g., 4px) */;
+  --radius-large: /* Large radius (e.g., 8px) */;
+  --radius-button: /* Button border radius */;
+  --radius-card: /* Card border radius */;
+  
+  /* Border Width */
+  --border-width-thin: /* Thin border (e.g., 1px) */;
+  --border-width-medium: /* Medium border */;
+  --border-width-thick: /* Thick border */;
+
+
+  /* ============================================
+     SHADOWS
+     Extract from: Cards, buttons, modals
+     ============================================ */
+  
+  --shadow-card: /* Card shadow (e.g., 0px 4px 20px rgba(0, 0, 0, 0.08)) */;
+  --shadow-button: /* Button shadow */;
+  --shadow-hover: /* Hover shadow */;
+  --shadow-focus: /* Focus shadow */;
+
+
+  /* ============================================
+     LAYOUT
+     Extract from: Container widths, grid columns
+     ============================================ */
+  
+  /* Container Widths */
+  --container-max-width: /* Max content width (e.g., 1280px) */;
+  --container-narrow: /* Narrow container width */;
+  --container-wide: /* Wide container width */;
+  
+  /* Grid Columns */
+  --grid-columns-desktop: /* Desktop grid columns (e.g., 3) */;
+  --grid-columns-tablet: /* Tablet grid columns (e.g., 2) */;
+  --grid-columns-mobile: /* Mobile grid columns (e.g., 1) */;
+
+
+  /* ============================================
+     TRANSITIONS & ANIMATIONS
+     Extract from: Hover effects, interactions
+     ============================================ */
+  
+  --transition-fast: /* Fast transition (e.g., 200ms ease) */;
+  --transition-normal: /* Normal transition (e.g., 250ms ease) */;
+  --transition-slow: /* Slow transition (e.g., 500ms ease) */;
+  --transition-bounce: /* Bouncy transition */;
+
+
+  /* ============================================
+     BREAKPOINTS
+     Extract from: Responsive design frames
+     ============================================ */
+  
+  --breakpoint-mobile: /* Mobile breakpoint (e.g., 768px) */;
+  --breakpoint-tablet: /* Tablet breakpoint (e.g., 1024px) */;
+  --breakpoint-desktop: /* Desktop breakpoint (e.g., 1280px) */;
+}
+

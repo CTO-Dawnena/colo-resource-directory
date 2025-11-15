@@ -1,0 +1,21 @@
+/* Colors from Figma Design - CDDHHDB */
+
+:root {
+  /* Primary Brand Colors */
+  --color-primary-blue: #252b69;
+  --color-primary-yellow: #fed107;
+  
+  /* Background Colors */
+  --color-bg-white: #ffffff;
+  --color-bg-dark: #252b69;
+  
+  /* Text Colors */
+  --color-text-primary: #353535;
+  --color-text-white: #ffffff;
+  --color-text-dark-blue: #252b69;
+  
+  /* Button Colors */
+  --color-button-primary-bg: #fed107;
+  --color-button-primary-text: #252b69;
+}
+
