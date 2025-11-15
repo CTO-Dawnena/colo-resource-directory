@@ -1,0 +1,57 @@
+<div class="page-wrapper cdrd-page">
+
+  {# Header Top Bar #}
+  <div class="cdrd-header-top">
+    <div class="page-wrapper" style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+      <div style="display: flex; gap: 30px; align-items: center;">
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <img src="{{ directory }}/images/icon-phone.svg" alt="" style="width: 16px; height: 16px;">
+          <p>Call us : 720-457-3679</p>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <img src="{{ directory }}/images/icon-mail.svg" alt="" style="width: 16px; height: 16px;">
+          <p>Email us : <a href="mailto:office.cddhhdb@state.co.us">office.cddhhdb@state.co.us</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+{% if page.header or page.primary_menu %}
+  <header class="cdrd-header">
+    <div class="cdrd-header__inner">
+
+      <div class="cdrd-header__logo">
+        <a href="{{ path('<front>') }}" aria-label="Go to homepage">
+          <img src="{{ directory }}/images/logo-cddhhdb-horizontal.png"
+               alt="Colorado Division of the Deaf, Hard of Hearing, and DeafBlind">
+        </a>
+      </div>
+
+      <nav class="cdrd-header__nav">
+        {% if page.primary_menu %}
+          <div class="cdrd-nav">
+            {{ page.primary_menu }}
+          </div>
+        {% endif %}
+      </nav>
+
+    </div>
+  </header>
+{% endif %}
+
+  {% if page.breadcrumb %}
+    <nav class="cdrd-breadcrumb">
+      {{ page.breadcrumb }}
+    </nav>
+  {% endif %}
+
+  <main class="cdrd-main">
+    {{ page.content }}
+  </main>
+
+  {% if page.footer %}
+    <footer class="cdrd-footer">
+      {{ page.footer }}
+    </footer>
+  {% endif %}
+</div>

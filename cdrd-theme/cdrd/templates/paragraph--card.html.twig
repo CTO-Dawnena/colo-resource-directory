@@ -1,0 +1,35 @@
+{#
+  Paragraph template for a generic "card" component.
+
+  Expected fields on the Paragraph type:
+  - field_image    (optional) – card image
+  - field_title    (required) – card title text
+  - field_summary  (optional) – short description
+#}
+
+<article{{ attributes.addClass('program-card') }}>
+
+  {% if content.field_image is defined %}
+    <div class="program-card__image">
+      {{ content.field_image }}
+    </div>
+  {% endif %}
+
+  <div class="program-card__body">
+    {% if content.field_title is defined %}
+      <h3 class="program-card__title">
+        {{ content.field_title }}
+      </h3>
+    {% endif %}
+
+    {% if content.field_summary is defined %}
+      <p class="program-card__summary">
+        {{ content.field_summary }}
+      </p>
+    {% endif %}
+
+    {# Render any extra fields that might exist #}
+    {{ content|without('field_image', 'field_title', 'field_summary') }}
+  </div>
+
+</article>

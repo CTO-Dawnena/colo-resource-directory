@@ -1,0 +1,258 @@
+<div class="page-wrapper homepage">
+
+  {# ===========================
+     HEADER TOP BAR (Contact Info)
+     =========================== #}
+  <div class="cdrd-header-top">
+    <div class="page-wrapper" style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+      <div style="display: flex; gap: 30px; align-items: center;">
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <img src="{{ directory }}/images/icon-phone.svg" alt="" style="width: 16px; height: 16px;">
+          <p>Call us : 720-457-3679</p>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <img src="{{ directory }}/images/icon-mail.svg" alt="" style="width: 16px; height: 16px;">
+          <p>Email us : <a href="mailto:office.cddhhdb@state.co.us">office.cddhhdb@state.co.us</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {# ===========================
+     HEADER
+     =========================== #}
+  {% if page.header or page.primary_menu %}
+    <header class="cdrd-header">
+      <div class="cdrd-header__inner">
+
+        <div class="cdrd-header__logo">
+          <a href="{{ path('<front>') }}" aria-label="Go to homepage">
+            <img src="{{ directory }}/images/logo-cddhhdb-horizontal.png"
+                 alt="Colorado Division of the Deaf, Hard of Hearing, and DeafBlind">
+          </a>
+        </div>
+
+        <nav class="cdrd-header__nav">
+          {% if page.primary_menu %}
+            <div class="cdrd-nav">
+              {{ page.primary_menu }}
+            </div>
+          {% endif %}
+        </nav>
+
+      </div>
+    </header>
+  {% endif %}
+
+
+  {# ===========================
+     HERO SECTION
+     =========================== #}
+  <section class="cdrd-hero">
+    <div class="page-wrapper cdrd-hero__inner">
+
+      <div class="cdrd-hero__content">
+        {{ page.highlighted }}
+      </div>
+
+      <div class="cdrd-hero__image">
+        {{ page.hero_image is defined ? page.hero_image : '' }}
+      </div>
+
+    </div>
+  </section>
+
+
+  {# ===========================
+     OUR PROGRAMS SECTION
+     =========================== #}
+  <section class="homepage-section homepage-section--programs">
+    <div class="page-wrapper">
+
+      <header class="section-header">
+        <h2 class="section-title">Our Programs</h2>
+        <p class="section-intro">
+          Explore the programs that support Deaf, hard of hearing, and DeafBlind individuals
+          and their families across Colorado.
+        </p>
+      </header>
+
+      <div class="cdrd-program-grid">
+
+        <article class="program-card">
+          <div class="program-card__image">
+            <img src="/path/to/cas-program-image.jpg" alt="Communication Access Services">
+          </div>
+          <div class="program-card__body">
+            <h3 class="program-card__title">Communication Access Services</h3>
+            <p class="program-card__summary">
+              Interpreting, captioning, and other access services to support communication.
+            </p>
+          </div>
+        </article>
+
+        <article class="program-card">
+          <div class="program-card__image">
+            <img src="/path/to/ctap-program-image.jpg" alt="Communication Technology and Access Program">
+          </div>
+          <div class="program-card__body">
+            <h3 class="program-card__title">Communication Technology and Access Program</h3>
+            <p class="program-card__summary">
+              Support for phones, devices, and technology that improve access.
+            </p>
+          </div>
+        </article>
+
+        {# Add more program cards here if you want to mock out more #}
+
+      </div>
+
+    </div>
+  </section>
+  {# About Us section #}
+<section class="homepage-section homepage-section--about">
+  <div class="page-wrapper">
+
+    <header class="section-header">
+      <h2 class="section-title">About Us</h2>
+      <p class="section-intro">
+        The Colorado Commission for the Deaf, Hard of Hearing, and DeafBlind
+        works to advance equity, access, and inclusion for our communities
+        statewide.
+      </p>
+    </header>
+
+    <div class="about-grid">
+
+      {# Card 1 – Who we are #}
+      <article class="about-card">
+        <div class="about-card__image">
+          {# Use the team photo from your Figma exports #}
+          <img src="{{ directory }}/images/about-us-team.jpg"
+               alt="Commission staff and community members gathered together">
+        </div>
+        <div class="about-card__body">
+          <h3 class="about-card__title">Who we are</h3>
+          <p class="about-card__summary">
+            Our team includes Deaf, hard of hearing, DeafBlind, and hearing staff
+            who partner with agencies, providers, and community members across Colorado.
+          </p>
+          <a href="/about-us" class="btn btn-primary">
+            Learn more about CDDHHDB
+          </a>
+        </div>
+      </article>
+
+      {# Card 2 – Our commitment to accessibility #}
+      <article class="about-card">
+        <div class="about-card__image">
+          <img src="{{ directory }}/images/about-accessibility.jpg"
+               alt="ASL interpreter signing during a conversation">
+        </div>
+        <div class="about-card__body">
+          <h3 class="about-card__title">Our commitment to accessibility</h3>
+          <p class="about-card__summary">
+            We center language and communication access in everything we do—
+            from interpreters and captioning to technology, education, and policy work.
+          </p>
+          <a href="/accessibility" class="btn btn-primary">
+            Read our accessibility commitment
+          </a>
+        </div>
+      </article>
+
+    </div>
+
+  </div>
+</section>
+
+{# Resources section #}
+<section class="homepage-section homepage-section--resources">
+  <div class="page-wrapper">
+
+    <header class="section-header section-header--on-dark">
+      <h2 class="section-title">Resources</h2>
+      <p class="section-intro">
+        Find brochures, InfoGuides, videos, and tools for individuals, families,
+        professionals, and community partners.
+      </p>
+    </header>
+
+    <div class="cdrd-resources-grid">
+
+      {# InfoGuides card #}
+      <article class="resource-card">
+        <div class="resource-card__image">
+          {# TODO: State dev can swap this for a Drupal image field or View #}
+          <img src="{{ directory }}/images/resource-infoguides.jpg"
+               alt="InfoGuides for navigating services and support">
+        </div>
+        <div class="resource-card__body">
+          <h3 class="resource-card__title">InfoGuides</h3>
+          <p class="resource-card__summary">
+            Step-by-step guides to help you understand your rights, services,
+            and available supports across Colorado.
+          </p>
+          <a href="/resources/infoguides" class="btn btn-primary">
+            View InfoGuides
+          </a>
+        </div>
+      </article>
+
+      {# Resource Directory card #}
+      <article class="resource-card">
+        <div class="resource-card__image">
+          <img src="{{ directory }}/images/resource-directory.jpg"
+               alt="Resource directory of programs and services">
+        </div>
+        <div class="resource-card__body">
+          <h3 class="resource-card__title">Resource Directory</h3>
+          <p class="resource-card__summary">
+            Search providers, agencies, and programs that support
+            Deaf, hard of hearing, and DeafBlind communities.
+          </p>
+          <a href="/resources/directory" class="btn btn-primary">
+            Browse directory
+          </a>
+        </div>
+      </article>
+
+    </div>
+
+  </div>
+</section>
+
+
+  {# ===========================
+     MAIN CONTENT (if any)
+     =========================== #}
+  <section class="homepage-section">
+    <div class="page-wrapper">
+      {{ page.content }}
+    </div>
+  </section>
+
+  {# ===========================
+     CONTACT / NEED HELP SECTION (Pre-Footer)
+     =========================== #}
+  <section class="homepage-section homepage-section--contact">
+    <div class="contact-band">
+      <h2 class="contact-band__title">Need help or have a question?</h2>
+      <a href="/contact" class="btn btn-primary">
+        Contact us
+      </a>
+    </div>
+  </section>
+
+  {# ===========================
+     FOOTER
+     =========================== #}
+  {% if page.footer %}
+    <footer class="cdrd-footer">
+      <div class="page-wrapper">
+        {{ page.footer }}
+      </div>
+    </footer>
+  {% endif %}
+
+</div>

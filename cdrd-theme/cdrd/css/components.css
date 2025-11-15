@@ -1,0 +1,182 @@
+/* ============================================
+   BUTTONS
+   ============================================ */
+   .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--button-gap);
+    padding: var(--button-padding-y) var(--button-padding-x);
+    border-radius: var(--radius-button);
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: var(--font-size-button);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-body);
+    text-decoration: none;
+    text-transform: none;
+  }
+  
+  .btn-primary {
+    background-color: var(--color-button-primary-bg);
+    color: var(--color-button-primary-text);
+  }
+  
+  .btn-primary:hover,
+  .btn-primary:focus {
+    text-decoration: underline;
+  }
+  
+  .btn-secondary {
+    background-color: transparent;
+    color: var(--color-text-dark-blue);
+    font-size: var(--font-size-button-small);
+    font-weight: var(--font-weight-semibold);
+    border: 1px solid var(--color-text-dark-blue);
+  }
+  
+  .btn-secondary:hover,
+  .btn-secondary:focus {
+    text-decoration: underline;
+  }
+  
+  
+  /* ============================================
+     PRIMARY NAVIGATION
+     ============================================ */
+  .cdrd-nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  
+  .cdrd-nav a {
+    text-decoration: none;
+    font-weight: 500;
+    color: var(--color-text-primary, #111827);
+  }
+  
+  .cdrd-nav a:hover,
+  .cdrd-nav a:focus {
+    text-decoration: underline;
+  }
+  
+  
+  /* ============================================
+     SHARED CARD BASE
+     Applies to Programs, Resources, and About cards
+     ============================================ */
+  .program-card,
+  .resource-card,
+  .about-card {
+    background-color: #ffffff;
+    border-radius: var(--radius-card, 8px);
+    box-shadow: var(--shadow-card, 0 4px 20px rgba(0,0,0,0.08));
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* Card image container */
+  .program-card__image,
+  .resource-card__image,
+  .about-card__image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+  }
+  
+  .program-card__image img,
+  .resource-card__image img,
+  .about-card__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  
+  /* Card body structure */
+  .program-card__body,
+  .resource-card__body,
+  .about-card__body {
+    padding: 1rem 1.25rem 1.25rem;
+  }
+  
+  /* Section card titles */
+  .program-card__title,
+  .resource-card__title,
+  .about-card__title {
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  
+  /* Shared summary (for light backgrounds) */
+  .program-card__summary,
+  .about-card__summary {
+    color: var(--color-text-secondary, #4b5563);
+    margin-bottom: 0.75rem;
+  }
+  
+  
+  /* ============================================
+     ABOUT-US CARD OVERRIDES
+     ============================================ */
+  .about-card__body {
+    padding: 1.5rem 1.5rem 1.75rem;
+  }
+  
+  .about-card__title {
+    font-size: 1.25rem;
+  }
+  
+  
+  /* ============================================
+     RESOURCES CARD OVERRIDES
+     For use on dark blue band
+     ============================================ */
+  .resource-card {
+    background-color: rgba(255, 255, 255, 0.06);
+    box-shadow: var(--shadow-card, 0 8px 24px rgba(0, 0, 0, 0.25));
+  }
+  
+  .resource-card__body {
+    padding: 1.25rem 1.5rem 1.5rem;
+  }
+  
+  .resource-card__title {
+    font-size: 1.25rem;
+  }
+  
+  /* White text summaries for dark section */
+  .resource-card__summary {
+    margin-bottom: 1rem;
+    color: rgba(255, 255, 255, 0.9);
+  }
+ /* Footer links */
+.cdrd-footer a {
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+}
+
+.cdrd-footer a:hover,
+.cdrd-footer a:focus {
+  text-decoration: underline;
+}
+
+.cdrd-footer p {
+  margin: 0;
+}
+/* Contact band phone link */
+.contact-band__phone {
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--color-text-primary, #111827);
+}
+
+.contact-band__phone:hover,
+.contact-band__phone:focus {
+  text-decoration: underline;
+}
