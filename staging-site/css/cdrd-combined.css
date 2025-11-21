@@ -357,9 +357,12 @@ a:hover, a:focus {
 .cdrd-hero {
   background-image: url('../images/hero-tem.jpg');
   background-size: cover;
-  background-position: center;
+  background-position: center top;
   position: relative;
-  padding: 3rem 0 2rem;
+  padding: 4rem 0 3rem;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
 }
 
 .cdrd-hero::before {
@@ -660,14 +663,27 @@ a:hover, a:focus {
    ============================================ */
 @media (max-width: 768px) {
   :root {
-    --spacing-page-gutter: 40px;
+    --spacing-page-gutter: 20px;
     --grid-columns-desktop: 1;
+  }
+  
+  .cdrd-hero {
+    min-height: 400px;
+    padding: 2rem 0;
+  }
+  
+  .cdrd-hero__content {
+    padding: 0 20px !important;
+  }
+  
+  .cdrd-hero-title {
+    font-size: 28px !important;
   }
   
   .cdrd-program-grid,
   .cdrd-resources-grid,
   .about-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr !important;
   }
   
   .contact-band {
@@ -680,18 +696,158 @@ a:hover, a:focus {
     align-items: flex-start;
   }
   
+  .cdrd-footer-content {
+    flex-direction: column;
+    gap: 2rem !important;
+  }
+  
+  /* Header - mobile layout */
+  .cdrd-header > div[style*="max-width: 1280px"] {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    padding: 0 20px !important;
+  }
+  
+  .cdrd-header__nav {
+    flex-direction: column !important;
+    width: 100% !important;
+    align-items: flex-start !important;
+    gap: 15px !important;
+    margin-top: 1rem;
+  }
+  
+  .cdrd-header__nav a {
+    width: 100%;
+    padding: 10px 0;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  
+  /* Top bar - mobile */
+  .cdrd-header-top > div[style*="max-width: 1280px"] {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    padding: 10px 20px !important;
+    gap: 10px !important;
+  }
+  
+  /* Find what you need cards - stack on mobile */
+  .homepage-section > div[style*="max-width: 1280px"] {
+    padding: 0 20px !important;
+  }
+  
+  .homepage-section > div > div[style*="display: flex"][style*="flex-direction: column"] > div[style*="display: flex"] {
+    flex-direction: column !important;
+  }
+  
+  .homepage-section > div > div[style*="display: flex"][style*="flex-direction: column"] > div[style*="display: flex"] > a {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  
+  /* About Us sections - stack on mobile */
+  section > div[style*="max-width: 1280px"] {
+    padding: 0 20px !important;
+  }
+  
+  section > div[style*="max-width: 1280px"] > div[style*="display: flex"] {
+    flex-direction: column !important;
+    gap: 2rem !important;
+  }
+  
+  section > div[style*="max-width: 1280px"] > div[style*="display: flex"] > div[style*="flex:"] {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  
+  section > div[style*="max-width: 1280px"] > div[style*="display: flex"] > div[style*="flex:"] > img {
+    width: 100% !important;
+    height: auto !important;
+  }
+  
+  /* Program grid - single column on mobile */
+  div[style*="grid-template-columns: repeat(3"] {
+    grid-template-columns: 1fr !important;
+  }
+  
+  /* Resources grid - single column on mobile */
+  div[style*="grid-template-columns: repeat(2"] {
+    grid-template-columns: 1fr !important;
+  }
+  
+  /* Footer padding */
+  .cdrd-footer > div[style*="max-width: 1280px"] {
+    padding: 0 20px !important;
+  }
+  
+  /* Contact band padding */
+  .homepage-section--contact > div[style*="max-width: 1280px"] {
+    padding: 0 20px !important;
+  }
+  
   h1, .h1 {
-    font-size: 42px;
+    font-size: 32px;
   }
   
   h2, .h2 {
-    font-size: 36px;
+    font-size: 28px;
+  }
+  
+  h3 {
+    font-size: 24px;
   }
 }
 
 @media (max-width: 1024px) {
   :root {
     --grid-columns-desktop: 2;
+    --spacing-page-gutter: 40px;
   }
+  
+  .cdrd-program-grid[style*="grid-template-columns: repeat(3"] {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  
+  .cdrd-hero__content {
+    padding: 0 40px !important;
+  }
+  
+  /* Find what you need - 2 columns on tablet */
+  .homepage-section > div > div[style*="display: flex"] > div[style*="display: flex"] {
+    flex-wrap: wrap;
+  }
+  
+  .homepage-section > div > div[style*="display: flex"] > div[style*="display: flex"] > a {
+    flex: 1 1 calc(50% - 10px) !important;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --spacing-page-gutter: 16px;
+  }
+  
+  .cdrd-hero-title {
+    font-size: 24px !important;
+  }
+  
+  .cdrd-hero-summary {
+    font-size: 14px !important;
+  }
+}
+
+/* Find What You Need Cards - Hover Effects */
+.find-card {
+  background: white !important;
+}
+
+.find-card:hover {
+  background: #252b69 !important;
+}
+
+.find-card:hover p {
+  color: white !important;
 }
 
