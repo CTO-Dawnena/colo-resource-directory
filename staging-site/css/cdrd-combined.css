@@ -231,6 +231,7 @@ a:hover, a:focus {
   flex-direction: column;
   position: relative;
   transition: all 0.3s ease;
+  cursor: pointer;
 }
 
 .program-card__image, .resource-card__image, .about-card__image {
@@ -245,12 +246,13 @@ a:hover, a:focus {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
 .program-card__body, .resource-card__body, .about-card__body {
   padding: 1rem 1.25rem 1.25rem;
   transition: all 0.3s ease;
+  background-color: #ffffff;
 }
 
 .program-card__title, .resource-card__title, .about-card__title {
@@ -259,6 +261,7 @@ a:hover, a:focus {
   font-weight: 600;
   margin-bottom: 0.5rem;
   transition: color 0.3s ease;
+  color: var(--color-text-primary);
 }
 
 .program-card__summary, .about-card__summary {
@@ -267,9 +270,14 @@ a:hover, a:focus {
   transition: color 0.3s ease;
 }
 
-/* Program Card Hover Effects - Blue Overlay */
+/* Program Card Hover Effects - Blue Background with White Text */
 .program-card:hover {
-  background-color: #252b69;
+  background-color: #252b69 !important;
+  box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.program-card:hover .program-card__image {
+  position: relative;
 }
 
 .program-card:hover .program-card__image::after {
@@ -285,26 +293,39 @@ a:hover, a:focus {
 }
 
 .program-card:hover .program-card__image img {
+  opacity: 0.3;
   transform: scale(1.05);
 }
 
 .program-card:hover .program-card__body {
-  background-color: #252b69;
+  background-color: #252b69 !important;
   position: relative;
   z-index: 2;
 }
 
 .program-card:hover .program-card__title {
-  color: #ffffff;
+  color: #ffffff !important;
 }
 
 .program-card:hover .program-card__summary {
-  color: #ffffff;
+  color: #ffffff !important;
 }
 
-.program-card:hover .btn {
-  background-color: #fed107;
-  color: #252b69;
+.program-card:hover .btn-primary {
+  background-color: #fed107 !important;
+  color: #252b69 !important;
+  border: none;
+}
+
+/* Ensure program cards are clickable */
+a.program-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+}
+
+a.program-card:hover {
+  text-decoration: none;
 }
 
 .about-card__body {

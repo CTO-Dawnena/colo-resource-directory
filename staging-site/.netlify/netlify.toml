@@ -1,15 +1,17 @@
+redirectsOrigin = "config"
 plugins = []
 headers = []
-redirects = []
 
 [functions]
 
 [functions."*"]
 
 [build]
-publish = "/Users/keymuth/colo-resource-directory/staging-site"
-publishOrigin = "default"
+publish = "/Users/keymuth/colo-resource-directory/staging-site/staging-site"
+publishOrigin = "config"
+commandOrigin = "config"
 base = "/Users/keymuth/colo-resource-directory/staging-site"
+command = "echo 'No build step needed for static site'"
 
 [build.environment]
 
@@ -24,3 +26,15 @@ base = "/Users/keymuth/colo-resource-directory/staging-site"
 [build.processing.js]
 
 [build.services]
+
+[[redirects]]
+from = "/*"
+to = "/index.html"
+status = 200.0
+force = false
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
