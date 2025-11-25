@@ -37,3 +37,4 @@ collections:
           - {label: "Page Title", name: "title", widget: "string"}
           - {label: "Intro Text", name: "intro", widget: "text"}
 
+
