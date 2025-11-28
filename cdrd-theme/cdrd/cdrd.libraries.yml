@@ -1,0 +1,7 @@
+global-styling:
+  css:
+    theme:
+      css/tokens.css: {}
+      css/typography.css: {}
+      css/layout.css: {}
+      css/components.css: {}

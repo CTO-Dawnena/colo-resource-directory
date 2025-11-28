@@ -1,0 +1,18 @@
+{#
+  Node template for a "Program" content type.
+#}
+
+<article{{ attributes.addClass('cdrd-program-node') }}>
+  <header class="cdrd-program-node__header">
+    <h1 class="heading-xl">{{ label }}</h1>
+    {% if content.field_program_subtitle is defined %}
+      <p class="cdrd-program-node__subtitle">
+        {{ content.field_program_subtitle }}
+      </p>
+    {% endif %}
+  </header>
+
+  <div class="cdrd-program-node__body">
+    {{ content|without('field_program_subtitle') }}
+  </div>
+</article>

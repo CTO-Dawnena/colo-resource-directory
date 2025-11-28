@@ -1,0 +1,16 @@
+name: 'CDRD Theme'
+type: theme
+description: 'Custom theme for Colorado CDDHHDB resource directory homepage.'
+package: Custom
+core_version_requirement: ^9 || ^10
+base theme: stable9
+
+libraries:
+  - cdrd/global-styling
+
+regions:
+  header: 'Header'
+  primary_menu: 'Primary menu'
+  highlighted: 'Highlighted'
+  content: 'Content'
+  footer: 'Footer'

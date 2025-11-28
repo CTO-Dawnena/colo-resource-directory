@@ -1,0 +1,13 @@
+{#
+  Node template for an individual resource.
+#}
+
+<article{{ attributes.addClass('cdrd-resource-node') }}>
+  <header class="cdrd-resource-node__header">
+    <h1 class="heading-xl">{{ label }}</h1>
+  </header>
+
+  <div class="cdrd-resource-node__body">
+    {{ content }}
+  </div>
+</article>
