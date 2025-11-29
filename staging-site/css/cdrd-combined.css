@@ -362,8 +362,8 @@ a.program-card:hover {
 }
 
 .program-sidebar-nav__item--active {
-  background-color: #252b69 !important;
-  color: #ffffff !important;
+  background-color: var(--color-primary-yellow) !important;
+  color: var(--color-primary-blue) !important;
 }
 
 .program-sidebar-nav__item--back {
@@ -575,7 +575,7 @@ a.program-card:hover {
   position: absolute;
   inset: 0;
   background-image: url('../images/about-us/about-us-hero.jpg');
-  background-size: contain;
+  background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   z-index: 0;
@@ -598,7 +598,7 @@ a.program-card:hover {
   height: 100%;
   display: flex;
   align-items: flex-end;
-  padding-bottom: 40px;
+  padding-bottom: 80px;
 }
 
 .cdrd-hero-about__title {
@@ -1679,8 +1679,8 @@ a.program-card:hover {
   content: '';
   position: absolute;
   inset: 0;
-  /* Updated to 30% opacity overlay (70% image visibility) */
-  background: linear-gradient(90deg, rgba(27, 31, 76, 0.3) 0%, rgba(27, 31, 76, 0.3) 100%), linear-gradient(90deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.15) 100%);
+  /* 70% opacity overlay (30% image visibility) */
+  background: linear-gradient(90deg, rgba(27, 31, 76, 0.7) 0%, rgba(27, 31, 76, 0.7) 100%), linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.35) 100%);
   z-index: 0;
 }
 
@@ -1735,8 +1735,8 @@ a.program-card:hover {
 
 /* Footer */
 .cdrd-footer {
-  background-color: var(--color-bg-dark); /* Dark blue background */
-  color: var(--color-text-white); /* White text */
+  background-color: white; /* White background */
+  color: var(--color-text-primary); /* Dark text */
   padding: 3rem var(--spacing-page-gutter) 1rem;
   margin-top: 3rem;
 }
@@ -1756,7 +1756,7 @@ a.program-card:hover {
 .cdrd-footer-logo-img {
   max-width: 480px;
   height: auto;
-  filter: brightness(0) invert(1); /* Make logo white */
+  /* Logo in original colors - no filter */
 }
 
 .cdrd-footer-contact {
@@ -1770,7 +1770,7 @@ a.program-card:hover {
   margin: 0;
   font-family: var(--font-heading);
   font-size: var(--font-size-h5);
-  color: var(--color-text-white);
+  color: var(--color-text-primary);
   font-weight: var(--font-weight-normal);
   text-transform: capitalize;
 }
@@ -1781,6 +1781,13 @@ a.program-card:hover {
   align-items: center;
 }
 
+.cdrd-footer-contact-item a.cdrd-footer-link,
+.cdrd-footer-contact-item span.cdrd-footer-link {
+  color: var(--color-text-gray);
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+}
+
 .cdrd-footer-icon {
   width: 16px;
   height: 16px;
@@ -1788,7 +1795,7 @@ a.program-card:hover {
 }
 
 .cdrd-footer-link {
-  color: var(--color-text-white);
+  color: var(--color-text-primary);
   font-family: var(--font-body);
   font-size: var(--font-size-body);
   text-decoration: none;
@@ -1824,13 +1831,18 @@ a.program-card:hover {
   width: 280px;
 }
 
+.cdrd-footer-links .cdrd-footer-contact-title {
+  margin-bottom: 0;
+}
+
 .cdrd-footer-links .cdrd-footer-link {
   font-family: var(--font-body);
   font-size: var(--font-size-body);
+  color: var(--color-text-primary);
 }
 
 .cdrd-footer-copyright {
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  border-top: 1px solid var(--color-border-light-gray);
   padding: 20px 0;
   display: flex;
   align-items: center;
@@ -1839,7 +1851,7 @@ a.program-card:hover {
 
 .cdrd-footer-copyright-text {
   margin: 0;
-  color: var(--color-text-white);
+  color: var(--color-text-primary);
   font-family: var(--font-body);
   font-size: var(--font-size-tag);
 }
@@ -1851,7 +1863,7 @@ a.program-card:hover {
 }
 
 .cdrd-footer a {
-  color: rgba(255, 255, 255, 0.9);
+  color: var(--color-text-primary);
   text-decoration: none;
 }
 
@@ -2081,5 +2093,840 @@ a.program-card:hover {
 .cdrd-header__contact img[alt*="Phone icon"],
 .cdrd-header__contact img[alt*="Email icon"] {
   filter: brightness(0) saturate(100%) invert(78%) sepia(98%) saturate(1352%) hue-rotate(1deg) brightness(102%) contrast(101%) !important;
+}
+
+/* Header top bar phone and email icons - Yellow Color (#fed107) */
+.cdrd-header-top img[src*="icon-phone"],
+.cdrd-header-top img[src*="icon-mail"],
+.cdrd-header-top img[alt*="Phone icon"],
+.cdrd-header-top img[alt*="Email icon"] {
+  filter: brightness(0) saturate(100%) invert(78%) sepia(98%) saturate(1352%) hue-rotate(1deg) brightness(102%) contrast(101%) !important;
+}
+
+/* ============================================
+   COMPREHENSIVE RESPONSIVE FIXES
+   ============================================ */
+
+/* Base responsive container */
+.page-wrapper,
+div[style*="max-width: 1280px"] {
+  max-width: 100% !important;
+  padding-left: var(--spacing-page-gutter) !important;
+  padding-right: var(--spacing-page-gutter) !important;
+  box-sizing: border-box;
+}
+
+/* Ensure all images are responsive */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Prevent horizontal overflow */
+body, html {
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* Make all fixed-width elements responsive */
+* {
+  box-sizing: border-box;
+}
+
+/* Hero sections - responsive height */
+@media (max-width: 768px) {
+  .cdrd-hero-ctap,
+  .cdrd-hero-community-relations,
+  .cdrd-hero-coehdi,
+  .cdrd-hero-deafblind,
+  .cdrd-hero-system-engagement,
+  .cdrd-hero-vendors,
+  .cdrd-hero-stay-connected {
+    height: auto !important;
+    min-height: 300px !important;
+  }
+  
+  .cdrd-hero-ctap__content,
+  .cdrd-hero-community-relations__content,
+  .cdrd-hero-coehdi__content,
+  .cdrd-hero-deafblind__content,
+  .cdrd-hero-system-engagement__content,
+  .cdrd-hero-vendors__content,
+  .cdrd-hero-stay-connected__content {
+    padding: 20px !important;
+    padding-bottom: 30px !important;
+  }
+  
+  .cdrd-hero-ctap__title,
+  .cdrd-hero-community-relations__title,
+  .cdrd-hero-coehdi__title,
+  .cdrd-hero-deafblind__title,
+  .cdrd-hero-system-engagement__title,
+  .cdrd-hero-vendors__title,
+  .cdrd-hero-stay-connected__title {
+    font-size: 32px !important;
+    line-height: 1.2 !important;
+  }
+}
+
+/* Program pages with sidebars - stack on mobile */
+@media (max-width: 1024px) {
+  /* Two-column layouts become single column */
+  .program-page-layout,
+  div[style*="display: flex"][style*="gap:"] {
+    flex-direction: column !important;
+  }
+  
+  /* Sidebar navigation */
+  .program-sidebar-nav {
+    width: 100% !important;
+    margin-bottom: 2rem;
+  }
+  
+  /* Main content area */
+  .program-main-content {
+    width: 100% !important;
+  }
+}
+
+/* Tab buttons - stack on mobile */
+@media (max-width: 768px) {
+  .ctap-tab-button,
+  .cr-tab-button,
+  .cas-tab-button,
+  .vendor-nav-button {
+    width: 100% !important;
+    margin-bottom: 10px;
+  }
+  
+  /* Tab container */
+  .tab-container,
+  div[style*="display: flex"][style*="flex-direction: column"] {
+    width: 100% !important;
+  }
+}
+
+/* Forms - responsive */
+@media (max-width: 768px) {
+  form {
+    width: 100% !important;
+  }
+  
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  textarea,
+  select {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+  }
+  
+  .form-row,
+  div[style*="display: flex"][style*="gap:"] {
+    flex-direction: column !important;
+  }
+  
+  .form-group {
+    width: 100% !important;
+    margin-bottom: 1rem;
+  }
+}
+
+/* Buttons - responsive */
+@media (max-width: 768px) {
+  .btn,
+  .btn-primary,
+  .btn-secondary {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  
+  .button-group,
+  div[style*="display: flex"][style*="gap:"][style*="items-center"] {
+    flex-direction: column !important;
+    width: 100% !important;
+  }
+  
+  .button-group .btn,
+  .button-group a {
+    width: 100% !important;
+    margin-bottom: 10px;
+  }
+}
+
+/* Cards - responsive */
+@media (max-width: 768px) {
+  .fee-schedule-card {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  
+  .newsletter-card {
+    width: 100% !important;
+  }
+}
+
+/* Text overflow prevention */
+@media (max-width: 768px) {
+  p, h1, h2, h3, h4, h5, h6, span, a {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  
+  /* Long email addresses and phone numbers */
+  .cdrd-header-contact-item p,
+  .contact-email-box__email {
+    font-size: 11px !important;
+    word-break: break-all;
+  }
+}
+
+/* Header top bar - better mobile handling */
+@media (max-width: 768px) {
+  .cdrd-header-top > div,
+  .cdrd-header-top .page-wrapper {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+  }
+  
+  .cdrd-header-contact-info,
+  .cdrd-header-top > div > div[style*="display: flex"] {
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 8px !important;
+  }
+  
+  .cdrd-header-contact-item {
+    width: 100% !important;
+  }
+  
+  .cdrd-header-contact-item p {
+    font-size: 11px !important;
+    white-space: normal !important;
+    word-break: break-all;
+  }
+}
+
+/* Navigation - mobile menu */
+@media (max-width: 768px) {
+  .cdrd-header__nav {
+    flex-wrap: wrap !important;
+  }
+  
+  .cdrd-header__nav a {
+    font-size: 14px !important;
+    padding: 8px 0 !important;
+  }
+}
+
+/* Breadcrumbs - responsive */
+@media (max-width: 768px) {
+  .breadcrumbs,
+  p[style*="font-size: 12px"][style*="color: #3a3a3a"] {
+    font-size: 11px !important;
+    padding: 0 20px !important;
+  }
+}
+
+/* Content sections - responsive padding */
+@media (max-width: 1024px) {
+  section {
+    padding-left: 40px !important;
+    padding-right: 40px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  section {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+}
+
+/* Grid layouts - responsive */
+@media (max-width: 1024px) {
+  .vendor-nav-container,
+  div[style*="display: flex"][style*="gap: 20px"] {
+    flex-direction: column !important;
+  }
+  
+  .vendor-nav-button {
+    width: 100% !important;
+  }
+}
+
+/* Newsletter grid - responsive */
+@media (max-width: 768px) {
+  .newsletter-grid,
+  div[style*="grid-template-columns: repeat(3"] {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+}
+
+/* Contact cards - responsive */
+@media (max-width: 768px) {
+  .contact-cards,
+  div[style*="display: flex"][style*="gap: 20px"][style*="flex-wrap: wrap"] {
+    flex-direction: column !important;
+  }
+  
+  .contact-card {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* Tables - responsive (if any) */
+@media (max-width: 768px) {
+  table {
+    display: block;
+    overflow-x: auto;
+    width: 100%;
+  }
+}
+
+/* Footer - responsive */
+@media (max-width: 768px) {
+  .cdrd-footer-content {
+    flex-direction: column !important;
+    gap: 2rem !important;
+  }
+  
+  .cdrd-footer-content > div {
+    width: 100% !important;
+  }
+}
+
+/* Intro sections with contact boxes - stack on mobile */
+@media (max-width: 1024px) {
+  .intro-section,
+  div[style*="display: flex"][style*="justify-content: space-between"] {
+    flex-direction: column !important;
+    gap: 2rem !important;
+  }
+  
+  .contact-email-box {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* Additional responsive fixes for inline styles */
+@media (max-width: 1024px) {
+  /* Override inline padding */
+  div[style*="padding: 0 80px"] {
+    padding-left: 40px !important;
+    padding-right: 40px !important;
+  }
+  
+  /* Override inline max-width containers */
+  div[style*="max-width: 1280px"] {
+    padding-left: 40px !important;
+    padding-right: 40px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Override inline padding for mobile */
+  div[style*="padding: 0 80px"],
+  div[style*="padding: 0 40px"] {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+  
+  /* Override inline max-width containers for mobile */
+  div[style*="max-width: 1280px"] {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+  
+  /* Fix flex containers that might overflow */
+  div[style*="display: flex"] {
+    flex-wrap: wrap !important;
+  }
+  
+  /* Ensure all text containers don't overflow */
+  div[style*="width:"] {
+    max-width: 100% !important;
+  }
+  
+  /* Fix specific width constraints */
+  div[style*="width: 737px"],
+  div[style*="width: 738px"],
+  div[style*="width: 410px"],
+  div[style*="width: 413px"] {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* Ensure hero sections scale properly */
+@media (max-width: 480px) {
+  .cdrd-hero-ctap__title,
+  .cdrd-hero-community-relations__title,
+  .cdrd-hero-coehdi__title,
+  .cdrd-hero-deafblind__title,
+  .cdrd-hero-system-engagement__title,
+  .cdrd-hero-vendors__title,
+  .cdrd-hero-stay-connected__title {
+    font-size: 24px !important;
+    line-height: 1.2 !important;
+  }
+  
+  .cdrd-hero-ctap,
+  .cdrd-hero-community-relations,
+  .cdrd-hero-coehdi,
+  .cdrd-hero-deafblind,
+  .cdrd-hero-system-engagement,
+  .cdrd-hero-vendors,
+  .cdrd-hero-stay-connected {
+    min-height: 250px !important;
+  }
+}
+
+/* Fix logo sizing */
+@media (max-width: 768px) {
+  .cdrd-header__logo img {
+    max-width: 200px !important;
+    height: auto !important;
+  }
+}
+
+/* Fix tab content areas */
+@media (max-width: 1024px) {
+  .tab-content,
+  .ctap-tab-content,
+  .cr-tab-content,
+  .coehdi-tab-content {
+    width: 100% !important;
+    padding: 20px !important;
+  }
+}
+
+/* Fix vendor navigation buttons container */
+@media (max-width: 768px) {
+  .vendor-nav-container,
+  div[style*="display: flex"][style*="gap: 20px"][style*="align-items: stretch"] {
+    flex-direction: column !important;
+    width: 100% !important;
+  }
+}
+
+/* Fix newsletter subscribe form */
+@media (max-width: 768px) {
+  .subscribe-form,
+  form[style*="display: flex"] {
+    flex-direction: column !important;
+    width: 100% !important;
+  }
+  
+  .subscribe-form input,
+  .subscribe-form button {
+    width: 100% !important;
+    margin-bottom: 10px;
+  }
+}
+
+/* ============================================
+   ACCESSIBILITY IMPROVEMENTS (WCAG 2.1 Level AA)
+   ============================================ */
+
+/* Skip to main content link - Hidden until focused */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--color-primary-blue);
+  color: white;
+  padding: 8px 16px;
+  text-decoration: none;
+  z-index: 1000;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 0;
+  outline: 3px solid var(--color-primary-yellow);
+  outline-offset: 2px;
+}
+
+/* Enhanced focus indicators for keyboard navigation */
+a:focus,
+button:focus,
+input:focus,
+select:focus,
+textarea:focus,
+.cdrd-header__nav a:focus,
+.btn:focus,
+.ctap-tab-button:focus,
+.cr-tab-button:focus,
+.cas-tab-button:focus,
+.vendor-nav-button:focus,
+.program-sidebar-nav__item:focus {
+  outline: 3px solid var(--color-primary-yellow) !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 2px white, 0 0 0 5px var(--color-primary-yellow) !important;
+}
+
+/* Remove default outline only when using mouse, keep for keyboard */
+.js-focus-visible :focus:not(.focus-visible) {
+  outline: none;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --color-text-primary: #000000;
+    --color-text-gray: #000000;
+    --color-border-gray: #000000;
+  }
+  
+  .btn-primary {
+    border: 2px solid #000000;
+  }
+  
+  .btn-secondary {
+    border: 2px solid #000000;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Screen reader only content */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.sr-only-focusable:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: inherit;
+  margin: inherit;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
+
+/* Form accessibility improvements */
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+label.required::after {
+  content: " *";
+  color: #dc2626;
+  font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+textarea,
+select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--color-border-gray);
+  border-radius: var(--radius-button);
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  line-height: 1.5;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+input[type="number"]:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--color-primary-blue);
+  outline: 3px solid var(--color-primary-yellow);
+  outline-offset: 2px;
+}
+
+input[aria-invalid="true"],
+textarea[aria-invalid="true"],
+select[aria-invalid="true"] {
+  border-color: #dc2626;
+  border-width: 2px;
+}
+
+.error-message {
+  color: #dc2626;
+  font-size: var(--font-size-body-small);
+  margin-top: 0.25rem;
+  display: block;
+}
+
+.error-message::before {
+  content: "Error: ";
+  font-weight: bold;
+}
+
+/* Button accessibility */
+button,
+.btn {
+  cursor: pointer;
+}
+
+button:disabled,
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Link accessibility */
+a[href^="tel:"]::before {
+  content: "Phone: ";
+  sr-only: true;
+}
+
+a[href^="mailto:"]::before {
+  content: "Email: ";
+  sr-only: true;
+}
+
+/* Image accessibility - decorative images */
+img[alt=""] {
+  role: presentation;
+}
+
+/* Table accessibility */
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th {
+  background-color: var(--color-primary-blue);
+  color: white;
+  padding: 12px;
+  text-align: left;
+  font-weight: var(--font-weight-semibold);
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid var(--color-border-light-gray);
+}
+
+caption {
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: 0.5rem;
+  text-align: left;
+}
+
+/* Landmark regions */
+main {
+  min-height: 50vh;
+}
+
+nav[aria-label],
+nav[aria-labelledby] {
+  role: navigation;
+}
+
+/* ARIA live regions */
+[aria-live="polite"],
+[aria-live="assertive"] {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Loading states */
+[aria-busy="true"] {
+  position: relative;
+}
+
+[aria-busy="true"]::after {
+  content: "Loading...";
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Tab navigation accessibility */
+[role="tablist"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+[role="tab"] {
+  padding: 12px 24px;
+  border: none;
+  background: white;
+  cursor: pointer;
+  font-weight: var(--font-weight-semibold);
+}
+
+[role="tab"][aria-selected="true"] {
+  background-color: var(--color-primary-yellow);
+  color: var(--color-primary-blue);
+}
+
+[role="tab"]:focus {
+  outline: 3px solid var(--color-primary-yellow);
+  outline-offset: 2px;
+}
+
+[role="tabpanel"] {
+  padding: 20px;
+}
+
+[role="tabpanel"][aria-hidden="true"] {
+  display: none;
+}
+
+/* Color contrast improvements */
+/* Ensure text meets WCAG AA contrast ratios */
+.cdrd-header-top p,
+.cdrd-header-top a {
+  color: #ffffff !important;
+  background-color: transparent;
+}
+
+/* Ensure buttons have sufficient contrast */
+.btn-primary {
+  background-color: var(--color-primary-yellow);
+  color: var(--color-primary-blue);
+  /* Yellow (#fed107) on Blue (#252b69) text meets WCAG AA */
+}
+
+.btn-secondary {
+  color: var(--color-primary-blue);
+  border-color: var(--color-primary-blue);
+  /* Blue text on white meets WCAG AA */
+}
+
+/* Ensure focus is always visible */
+*:focus-visible {
+  outline: 3px solid var(--color-primary-yellow) !important;
+  outline-offset: 2px !important;
+}
+
+/* Heading hierarchy - ensure proper sizing */
+h1 {
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-normal);
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-normal);
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+h3 {
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-normal);
+  line-height: 1.3;
+  margin-bottom: 0.75rem;
+}
+
+h4 {
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-normal);
+  line-height: 1.3;
+  margin-bottom: 0.75rem;
+}
+
+/* Ensure list items are properly structured */
+ul, ol {
+  margin-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+li {
+  margin-bottom: 0.5rem;
+}
+
+/* Ensure sufficient spacing for touch targets (mobile) */
+@media (max-width: 768px) {
+  a, button, input, select, textarea {
+    min-height: 44px; /* WCAG 2.5.5 Target Size */
+    min-width: 44px;
+  }
+  
+  .cdrd-header__nav a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+}
+
+/* Ensure text is readable */
+body {
+  font-size: var(--font-size-body);
+  line-height: 1.85;
+  color: var(--color-text-primary);
+}
+
+/* Ensure sufficient color contrast for all text */
+p, span, div, a {
+  color: var(--color-text-primary);
+}
+
+/* Links must be distinguishable */
+a {
+  color: var(--color-primary-blue);
+  text-decoration: underline;
+}
+
+a:visited {
+  color: var(--color-primary-blue);
+}
+
+a:hover,
+a:focus {
+  color: var(--color-primary-blue);
+  text-decoration: underline;
+}
+
+/* Ensure form error states are clear */
+.field-error {
+  border-color: #dc2626 !important;
+  border-width: 2px !important;
+}
+
+.field-error-message {
+  color: #dc2626;
+  font-size: var(--font-size-body-small);
+  margin-top: 0.25rem;
+  display: block;
+  font-weight: var(--font-weight-medium);
 }
 

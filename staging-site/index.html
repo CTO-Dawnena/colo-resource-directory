@@ -7,19 +7,26 @@
     <link rel="stylesheet" href="css/cdrd-combined.css">
 </head>
 <body>
+    <!-- Skip to main content link for screen readers -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
     <!-- Header -->
-    <header class="cdrd-header-wrapper">
+    <header class="cdrd-header-wrapper" role="banner">
         <!-- Top Bar -->
         <div class="cdrd-header-top">
             <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px; display: flex; justify-content: space-between; align-items: center; width: 100%;">
                 <div style="display: flex; gap: 30px; align-items: center;">
                     <div style="display: flex; gap: 10px; align-items: center;">
-                        <img src="images/icon-phone.svg" alt="Phone icon" style="width: 16px; height: 16px;">
-                        <p style="margin: 0; color: white; font-size: 12px; font-weight: 500;">Call us : 720-457-3679</p>
+                        <img src="images/icon-phone.svg" alt="" role="presentation" aria-hidden="true" style="width: 16px; height: 16px;">
+                        <p style="margin: 0; color: white; font-size: 12px; font-weight: 500;">
+                            <a href="tel:720-457-3679" style="color: white; text-decoration: none;">Call us: <span aria-label="720-457-3679">720-457-3679</span></a>
+                        </p>
                     </div>
                     <div style="display: flex; gap: 10px; align-items: center;">
-                        <img src="images/icon-mail.svg" alt="Email icon" style="width: 16px; height: 16px;">
-                        <p style="margin: 0; color: white; font-size: 12px; font-weight: 500;">Email us : office.cddhhdb@state.co.us</p>
+                        <img src="images/icon-mail.svg" alt="" role="presentation" aria-hidden="true" style="width: 16px; height: 16px;">
+                        <p style="margin: 0; color: white; font-size: 12px; font-weight: 500;">
+                            <a href="mailto:office.cddhhdb@state.co.us" style="color: white; text-decoration: none;">Email us: <span aria-label="office.cddhhdb@state.co.us">office.cddhhdb@state.co.us</span></a>
+                        </p>
                     </div>
                 </div>
             </div>
@@ -27,10 +34,10 @@
         <!-- Main Header -->
         <div class="cdrd-header">
             <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px; display: flex; justify-content: space-between; align-items: center; width: 100%;">
-                <div class="cdrd-header__logo">
-                    <img src="images/logo-cddhhdb-horizontal.png" alt="CDDHHDB Logo" style="max-height: 45px; width: auto;">
-                </div>
-                <nav class="cdrd-header__nav">
+                <a href="index.html" class="cdrd-header__logo" aria-label="CDDHHDB Home">
+                    <img src="images/logo-cddhhdb-horizontal.png" alt="Colorado Division for the Deaf, Hard of Hearing, and DeafBlind Logo" style="max-height: 45px; width: auto;">
+                </a>
+                <nav class="cdrd-header__nav" aria-label="Main navigation">
                     <a href="programs.html">Programs</a>
                     <a href="about-us.html">About us</a>
                     <a href="vendors.html">Vendors</a>
@@ -238,8 +245,10 @@
         </div>
     </section>
 
+    </main>
+    
     <!-- Footer -->
-    <footer class="cdrd-footer">
+    <footer class="cdrd-footer" role="contentinfo">
         <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px;">
             <div class="cdrd-footer-content">
                 <div class="cdrd-footer-logo">
@@ -271,7 +280,7 @@
                     </div>
                 </div>
                 <div class="cdrd-footer-links">
-                    <a href="about-us.html" class="cdrd-footer-link">About us</a>
+                    <h5 class="cdrd-footer-contact-title" style="margin-bottom: 1rem;">About us</h5>
                     <a href="programs.html" class="cdrd-footer-link">Programs</a>
                     <a href="vendors.html" class="cdrd-footer-link">Vendors</a>
                     <a href="resources.html" class="cdrd-footer-link">Resources</a>

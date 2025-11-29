@@ -7,7 +7,7 @@ headers = []
 [functions."*"]
 
 [build]
-publish = "/Users/keymuth/colo-resource-directory/staging-site/staging-site"
+publish = "/Users/keymuth/colo-resource-directory/staging-site"
 publishOrigin = "config"
 commandOrigin = "config"
 base = "/Users/keymuth/colo-resource-directory/staging-site"

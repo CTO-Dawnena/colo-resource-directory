@@ -1,6 +1,6 @@
 [build]
   base = "staging-site"
-  publish = "staging-site"
+  publish = "."
   command = "echo 'No build step needed for static site'"
 
 [[redirects]]
