@@ -5,6 +5,61 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Communications Technology Access Program (CTAP) - Colorado Division for the Deaf, Hard of Hearing, and DeafBlind</title>
     <link rel="stylesheet" href="../css/cdrd-combined.css">
+    <style>
+        .ctap-tab-content {
+            display: none;
+        }
+        .ctap-tab-content.active {
+            display: block;
+        }
+        .ctap-tab-button {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .ctap-tab-button.active {
+            background-color: #252b69;
+            color: white;
+        }
+        .ctap-tab-button:not(.active) {
+            background-color: white;
+            color: #393939;
+        }
+        .ctap-tab-button:not(.active):hover {
+            background-color: #f9fafb;
+        }
+        .income-table {
+            width: 100%;
+            max-width: 466px;
+            margin: 0 auto;
+            border-collapse: collapse;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .income-table thead {
+            background-color: #252b69;
+            color: white;
+        }
+        .income-table th,
+        .income-table td {
+            padding: 12px 22px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .income-table th {
+            font-family: var(--font-body);
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .income-table td {
+            font-family: var(--font-body);
+            font-size: 16px;
+            color: #3a3a3a;
+        }
+        .income-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+    </style>
 </head>
 <body>
     <!-- Header -->
@@ -30,45 +85,74 @@
                 <a href="../index.html" class="cdrd-header__logo" style="text-decoration: none;">
                     <img src="../images/logo-cddhhdb-horizontal.png" alt="CDDHHDB Logo" style="max-height: 45px; width: auto;">
                 </a>
-                <nav class="cdrd-header__nav" style="display: flex; gap: 40px; align-items: center;">
-                    <a href="../programs.html" Programs</a>
-                    <a href="../about-us.html" About us</a>
-                    <a href="../vendors.html" Vendors</a>
-                    <a href="../resources.html" Resources</a>
-                    <a href="../index.html#find-provider" Find Service Provider</a>
-                    <a href="../index.html#directory" Directory</a>
+                <nav class="cdrd-header__nav">
+                    <a href="../programs.html">Programs</a>
+                    <a href="../about-us.html">About us</a>
+                    <a href="../vendors.html">Vendors</a>
+                    <a href="../resources.html">Resources</a>
+                    <a href="../index.html#find-provider">Find Service Provider</a>
+                    <a href="../index.html#directory">Directory</a>
                 </nav>
             </div>
         </div>
     </header>
 
     <!-- Hero Section -->
-    <section class="cdrd-hero" style="background-image: url('../images/hero-tem.jpg');">
-        <div class="cdrd-hero__content" style="max-width: 1280px; margin: 0 auto; padding: 0 80px;">
-            <h1 class="cdrd-hero-title">Communications Technology Access Program (CTAP)</h1>
-            <p class="cdrd-hero-summary">We help eligible Coloradans access communication technology devices and equipment to stay connected with family, friends, and their community.</p>
+    <section class="cdrd-hero-ctap">
+        <div class="cdrd-hero-ctap__image"></div>
+        <div class="cdrd-hero-ctap__overlay"></div>
+        <div class="cdrd-hero-ctap__content">
+            <h1 class="cdrd-hero-ctap__title">Communications Technology Access Program (CTAP)</h1>
         </div>
     </section>
 
-    <!-- Main Content -->
+    <!-- Breadcrumb -->
+    <section style="padding: 1rem 0; background: white;">
+        <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px;">
+            <p style="font-family: var(--font-body); font-size: 12px; color: #3a3a3a; margin: 0; line-height: 1.85;">
+                <a href="../index.html" style="color: #3a3a3a; text-decoration: none;">Home</a> / 
+                <a href="../programs.html" style="color: #3a3a3a; text-decoration: none;">Programs</a> / 
+                <span style="color: #001970;">Communications Technology Access Program</span>
+            </p>
+        </div>
+    </section>
+
+    <!-- Intro Section -->
+    <section class="homepage-section" style="padding: 3rem 0; background: #f9fafb;">
+        <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px;">
+            <div style="display: flex; gap: 130px; align-items: flex-start; margin-bottom: 60px;">
+                <div style="flex: 0 0 760px;">
+                    <h1 style="font-family: var(--font-heading); font-size: 58px; color: #353535; margin-bottom: 20px; line-height: 1;">Communications Technology Access Program (CTAP)</h1>
+                    <p style="font-family: var(--font-body); font-size: 16px; color: #4b4b4b; line-height: 1.3; margin: 0;">The Communications Technology Access Program (CTAP) oversees three different programs: Communications Technology Program (CTP), the National DeafBlind Equipment Distribution Program (NDBEDP) also known as ICanConnect (ICC), and Telecommunication Relay Services (TRS). The three programs provide access to communication, devices, education, and resources at no charge to qualified deaf, hard of hearing, deafblind, and speech-disabled individuals.</p>
+                </div>
+                <div style="flex: 0 0 410px;">
+                    <div style="background: #252b69; padding: 20px 40px; border-radius: var(--radius-card); box-shadow: 0px 4px 20px rgba(0,0,0,0.08);">
+                        <h3 style="font-family: var(--font-heading); font-size: 20px; color: white; margin-bottom: 20px; text-transform: capitalize;">Contact Email</h3>
+                        <p style="font-family: var(--font-body); font-size: 16px; color: white; margin: 0; line-height: 1.85;">
+                            Email: <a href="mailto:ctap.cddhhdb@state.co.us" style="color: white; text-decoration: underline;">ctap.cddhhdb@state.co.us</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content with Tabs -->
     <section class="homepage-section" style="padding: 3rem 0; background: white;">
         <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px;">
             <div style="display: flex; gap: 130px; align-items: flex-start;">
                 <!-- Left Sidebar Navigation -->
                 <div style="flex: 0 0 413px;">
                     <div class="program-sidebar-nav">
-                        <a href="ctap.html" class="program-sidebar-nav__item program-sidebar-nav__item--active">
-                            Communications Technology Access Program (CTAP)
-                        </a>
-                        <a href="ctp.html" class="program-sidebar-nav__item">
+                        <div class="ctap-tab-button active" data-tab="ctp">
                             Communications Technology Program (CTP)
-                        </a>
-                        <a href="icc.html" class="program-sidebar-nav__item">
-                            ICanConnect (ICC)
-                        </a>
-                        <a href="trs.html" class="program-sidebar-nav__item">
-                            Telecommunications Relay Services (TRS)
-                        </a>
+                        </div>
+                        <div class="ctap-tab-button" data-tab="icc">
+                            ICanConnect (ICC) / National DeafBlind Equipment Distribution Program (NDBEDP)
+                        </div>
+                        <div class="ctap-tab-button" data-tab="trs">
+                            Telecommunication Relay Services (TRS)
+                        </div>
                         <a href="../programs.html" class="program-sidebar-nav__item program-sidebar-nav__item--back">
                             ← Back to Programs
                         </a>
@@ -76,42 +160,324 @@
                 </div>
                 <!-- Main Content Area -->
                 <div style="flex: 1;">
-                    <div style="display: flex; flex-direction: column; gap: 40px;">
-                        <div>
-                            <h2 style="font-family: var(--font-heading); font-size: 42px; color: #353535; margin-bottom: 1.5rem;">About CTAP</h2>
-                            <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.85; margin-bottom: 1.5rem;">The Communications Technology Access Program (CTAP) provides eligible Coloradans who are deaf, hard of hearing, or deafblind with access to communication technology devices and equipment. These devices help individuals stay connected with family, friends, healthcare providers, and emergency services.</p>
-                            <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.85; margin-bottom: 1.5rem;">CTAP helps bridge the digital divide by making communication technology accessible and affordable for those who need it most.</p>
-                        </div>
-                        <div style="background: #f9fafb; padding: 30px; border-radius: var(--radius-card);">
-                            <h3 style="font-family: var(--font-heading); font-size: 26px; color: #353535; margin-bottom: 1rem;">Available Equipment</h3>
-                            <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.85; margin-bottom: 1rem;">CTAP provides a variety of communication technology devices, including:</p>
-                            <ul style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.85; margin-left: 1.5rem;">
-                                <li style="margin-bottom: 0.75rem;">Amplified telephones</li>
-                                <li style="margin-bottom: 0.75rem;">TTY/TDD devices</li>
-                                <li style="margin-bottom: 0.75rem;">Video phones and videophones</li>
-                                <li style="margin-bottom: 0.75rem;">Alerting devices (flashing lights, vibrating alarms)</li>
-                                <li style="margin-bottom: 0.75rem;">Cellular phones with accessibility features</li>
-                                <li style="margin-bottom: 0.75rem;">Assistive listening devices</li>
-                            </ul>
-                        </div>
+                    <!-- CTP Tab Content -->
+                    <div id="ctp-content" class="ctap-tab-content active">
+                        <div style="margin-bottom: 40px;">
+                            <h2 style="font-family: var(--font-heading); font-size: 42px; color: #353535; margin-bottom: 30px; text-transform: capitalize;">Communications Technology Program (CTP)</h2>
+                            
+                            <div style="margin-bottom: 30px;">
+                                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 20px;">The Communications Technology Program (CTP) provides communications education and resources, as well as devices, such as amplified and captioned phones, smartphones and tablets, as well as notification systems, personal amplifiers, and specialized equipment, and training to qualified deaf, hard of hearing, and deafblind individuals, and individuals with speech disabilities.</p>
+                                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 20px;">Apply online for deaf and hard of hearing communications technology.</p>
+                                <a href="#" class="btn btn-secondary" style="border: 1px solid #001970; color: #393939; background: white; padding: 18px 24px; text-decoration: none; border-radius: 2px; display: inline-block; text-transform: capitalize; font-weight: 600; width: 100%; text-align: center; margin-bottom: 20px;">Download a printed application for deaf and hard of hearing communications technology</a>
+                            </div>
 
-                        <div style="background: white; border: 1px solid #e5e7eb; border-radius: var(--radius-card); padding: 30px;">
-                            <h3 style="font-family: var(--font-heading); font-size: 26px; color: #353535; margin-bottom: 1rem;">Eligibility</h3>
-                            <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.85; margin-bottom: 1rem;">To be eligible for CTAP services, individuals must:</p>
-                            <ul style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.85; margin-left: 1.5rem;">
-                                <li style="margin-bottom: 0.75rem;">Be a Colorado resident</li>
-                                <li style="margin-bottom: 0.75rem;">Be deaf, hard of hearing, or deafblind</li>
-                                <li style="margin-bottom: 0.75rem;">Meet income eligibility requirements</li>
-                                <li style="margin-bottom: 0.75rem;">Have a demonstrated need for communication technology</li>
-                            </ul>
-                        </div>
+                            <div style="margin-bottom: 30px;">
+                                <h3 style="font-family: var(--font-heading); font-size: 24px; color: #393939; margin-bottom: 20px;">More Resources</h3>
+                                <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center;">
+                                    <a href="#" class="btn btn-secondary" style="border: 1px solid #001970; color: #393939; background: white; padding: 18px 24px; text-decoration: none; border-radius: 2px; display: inline-block; text-transform: capitalize; font-weight: 600; flex: 1; min-width: 200px; text-align: center;">Technology device vendor support</a>
+                                    <a href="#" class="btn btn-secondary" style="border: 1px solid #001970; color: #393939; background: white; padding: 18px 24px; text-decoration: none; border-radius: 2px; display: inline-block; text-transform: capitalize; font-weight: 600; flex: 1; min-width: 200px; text-align: center;">Search Demonstration Centers</a>
+                                    <a href="#" class="btn btn-secondary" style="border: 1px solid #001970; color: #393939; background: white; padding: 18px 24px; text-decoration: none; border-radius: 2px; display: inline-block; text-transform: capitalize; font-weight: 600; flex: 1; min-width: 200px; text-align: center;">Search Wireless Service Providers</a>
+                                </div>
+                            </div>
 
-                        <div style="background: #f9fafb; padding: 30px; border-radius: var(--radius-card);">
-                            <h3 style="font-family: var(--font-heading); font-size: 26px; color: #353535; margin-bottom: 1rem;">How to Apply</h3>
-                            <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.85; margin-bottom: 1.5rem;">To apply for CTAP services or learn more about the program, please contact our CTAP coordinator.</p>
-                            <div style="display: flex; gap: 20px; flex-wrap: wrap;">
-                                <a href="mailto:ctap@state.co.us" class="btn btn-primary">Email CTAP</a>
-                                <a href="tel:+1-303-866-4824" class="btn btn-secondary" style="border: 1px solid #001970; color: #001970; background: transparent; padding: 10px 20px; text-decoration: none; border-radius: 2px; display: inline-block; text-transform: capitalize; font-weight: 600;">Call Us</a>
+                            <div style="margin-bottom: 30px;">
+                                <h3 style="font-family: var(--font-heading); font-size: 24px; color: #393939; margin-bottom: 20px;">Phone and Internet Assistance Lifeline</h3>
+                                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 20px;">Lifeline - Universal Service Administrative Company</p>
+                                <div style="display: flex; gap: 20px; justify-content: center;">
+                                    <a href="#" class="btn btn-secondary" style="border: 1px solid #001970; color: #393939; background: white; padding: 18px 24px; text-decoration: none; border-radius: 2px; display: inline-block; text-transform: capitalize; font-weight: 600; flex: 1; min-width: 200px; text-align: center;">List of participating companies providing service</a>
+                                    <a href="#" class="btn btn-secondary" style="border: 1px solid #001970; color: #393939; background: white; padding: 18px 24px; text-decoration: none; border-radius: 2px; display: inline-block; text-transform: capitalize; font-weight: 600; flex: 1; min-width: 200px; text-align: center;">Lifeline Service Application</a>
+                                </div>
+                            </div>
+
+                            <div style="margin-bottom: 30px;">
+                                <h3 style="font-family: var(--font-heading); font-size: 24px; color: #393939; margin-bottom: 20px;">Income Eligibility</h3>
+                                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 20px;">To be eligible to receive devices, your household income must be below 400% of the Federal Poverty Guidelines, as shown in the following table:</p>
+                                
+                                <table class="income-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Number of persons in a family/household</th>
+                                            <th>Maximum income</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>$62,600</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>$84,600</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>$106,600</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>$128,600</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td>$150,600</td>
+                                        </tr>
+                                        <tr>
+                                            <td>6</td>
+                                            <td>$172,600</td>
+                                        </tr>
+                                        <tr>
+                                            <td>7</td>
+                                            <td>$194,600</td>
+                                        </tr>
+                                        <tr>
+                                            <td>8</td>
+                                            <td>$216,000</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-top: 20px; margin-bottom: 10px;">For each additional person, add $22,000.</p>
+                                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin: 0;">Last updated January 2025</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ICC Tab Content -->
+                    <div id="icc-content" class="ctap-tab-content">
+                        <div style="margin-bottom: 40px;">
+                            <h2 style="font-family: var(--font-heading); font-size: 42px; color: #353535; margin-bottom: 10px; line-height: 1;">iCanConnect (ICC)</h2>
+                            <p style="font-family: var(--font-heading); font-size: 16px; color: #353535; margin-bottom: 30px;">(National DeafBlind Equipment Distribution Program)</p>
+                            
+                            <div style="margin-bottom: 30px;">
+                                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 20px;">We administer the iCanConnect program in Colorado. iCanConnect is sometimes called the National Deaf-Blind Equipment Distribution Program (NDBEDP). In 2012, iCanConnect enabled our Communication Technology Program to expand its telecommunications service by providing qualified deafblind individuals with modern telecommunication tools. These tools allow two-way communication between deafblind individuals and their community members. Technology includes smartphones, laptops, braille devices, and much more. About ICC in ASL</p>
+                            </div>
+
+                            <div style="margin-bottom: 30px;">
+                                <h3 style="font-family: var(--font-heading); font-size: 24px; color: #393939; margin-bottom: 20px;">Who is eligible?</h3>
+                                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 20px;">To be eligible for iCanConnect, you must meet the program's disability and income eligibility guidelines. Additionally, a professional must attest that the applicant's combined hearing and vision loss meets the program's definition. Examples of professionals include:</p>
+                                <ul style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; list-style: disc; padding-left: 24px; margin-bottom: 20px;">
+                                    <li style="margin-bottom: 8px;">A community service provider</li>
+                                    <li style="margin-bottom: 8px;">Educator</li>
+                                    <li style="margin-bottom: 8px;">Healthcare provider</li>
+                                    <li style="margin-bottom: 8px;">Vision or hearing professional</li>
+                                    <li style="margin-bottom: 8px;">Vocational rehabilitation counselor</li>
+                                    <li>A medical or health professional</li>
+                                </ul>
+                                <div style="text-align: center; margin-top: 30px;">
+                                    <a href="#" class="btn btn-secondary" style="border: 1px solid #001970; color: #393939; background: white; padding: 18px 24px; text-decoration: none; border-radius: 2px; display: inline-block; text-transform: capitalize; font-weight: 600;">Download Medical Form/Certification</a>
+                                </div>
+                            </div>
+
+                            <div style="margin-bottom: 30px;">
+                                <h3 style="font-family: var(--font-heading); font-size: 24px; color: #393939; margin-bottom: 20px;">Guideline Definitions</h3>
+                                <div style="margin-bottom: 20px;">
+                                    <h4 style="font-family: var(--font-heading); font-size: 18px; color: #353535; margin-bottom: 10px;">Vision Loss</h4>
+                                    <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin: 0;">Defined by one of the following:</p>
+                                    <ul style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; list-style: disc; padding-left: 24px; margin-top: 10px;">
+                                        <li style="margin-bottom: 8px;">Visual acuity of 20/200 or less in the better eye with corrective lenses</li>
+                                        <li style="margin-bottom: 8px;">A field defect such that the peripheral diameter of the visual field is no greater than 20 degrees</li>
+                                        <li>Progressive visual loss with a prognosis leading to one or both of above conditions</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 style="font-family: var(--font-heading); font-size: 18px; color: #353535; margin-bottom: 10px;">Hearing Loss</h4>
+                                    <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin: 0;">Defined by one of the following:</p>
+                                    <ul style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; list-style: disc; padding-left: 24px; margin-top: 10px;">
+                                        <li style="margin-bottom: 8px;">Chronic hearing disabilities so severe that most speech cannot be understood with optimum amplification</li>
+                                        <li>Progressive hearing loss having a prognosis leading to above condition</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div style="margin-bottom: 30px;">
+                                <h3 style="font-family: var(--font-heading); font-size: 24px; color: #393939; margin-bottom: 20px;">Income Eligibility</h3>
+                                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 20px;">In addition to significant vision and hearing loss, your household must be within 400% of the Federal Poverty Guidelines to qualify for iCanConnect. See below for the guidelines chart.</p>
+                                
+                                <div style="margin-bottom: 20px;">
+                                    <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 10px;">There are two ways to prove income eligibility:</p>
+                                    <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin: 0;">Documentation of current enrollment in a federal program with the same income eligibility requirement—such as Medicaid, Supplemental Security Income (SSI), federal public housing assistance or Section 8, food stamps or Supplemental Nutrition Assistance Program (SNAP), and Veterans and Survivors Pension Benefit. Documentation that all household income is within 400% of the federal poverty guidelines.</p>
+                                </div>
+
+                                <table class="income-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Number of persons in a family/household</th>
+                                            <th>Maximum income</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>$62,600</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>$84,600</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>$106,600</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>$128,600</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td>$150,600</td>
+                                        </tr>
+                                        <tr>
+                                            <td>6</td>
+                                            <td>$172,600</td>
+                                        </tr>
+                                        <tr>
+                                            <td>7</td>
+                                            <td>$194,600</td>
+                                        </tr>
+                                        <tr>
+                                            <td>8</td>
+                                            <td>$216,000</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-top: 20px; margin-bottom: 10px;">For each additional person, add $22,000.</p>
+                            </div>
+
+                            <div style="margin-bottom: 30px;">
+                                <h3 style="font-family: var(--font-heading); font-size: 24px; color: #393939; margin-bottom: 20px;">How to Apply</h3>
+                                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 20px;">If you meet the eligibility requirements, download the application. You can complete and sign the application digitally. You can print the application and fill it out by hand. You can request an application to be mailed to you in print or Braille. Please note - part of the application is a disability verification that needs to be completed by a medical professional.</p>
+                                <div style="text-align: center;">
+                                    <a href="#" class="btn btn-secondary" style="border: 1px solid #001970; color: #393939; background: white; padding: 18px 24px; text-decoration: none; border-radius: 2px; display: inline-block; text-transform: capitalize; font-weight: 600;">Download I Can Connect (DeafBlind Devices Application)</a>
+                                </div>
+                            </div>
+
+                            <div style="margin-bottom: 30px;">
+                                <h3 style="font-family: var(--font-heading); font-size: 24px; color: #393939; margin-bottom: 20px;">Equipment and Technology</h3>
+                                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 20px;">The iCanConnect equipment page provides an overview of the types of distance communication equipment the program can provide to stay connected to friends, family, and the world. The list is updated on a quarterly basis. <a href="#" style="color: #3a3a3a; text-decoration: underline;">iCanConnect Equipment</a></p>
+                                
+                                <div style="margin-top: 20px;">
+                                    <h4 style="font-family: var(--font-heading); font-size: 18px; color: #353535; margin-bottom: 20px;">Equipment Categories</h4>
+                                    <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 10px;">Accessories</p>
+                                    <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 10px;">Braille Devices</p>
+                                    <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 10px;">Computers</p>
+                                    <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 10px;">Mobile Devices</p>
+                                    <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 10px;">Phones</p>
+                                    <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 10px;">Signalers</p>
+                                    <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin: 0;">Software</p>
+                                    <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-top: 20px; margin: 0;">iCanConnect professionals will work with participants to identify each person's specific needs.</p>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h4 style="font-family: var(--font-heading); font-size: 18px; color: #353535; margin-bottom: 20px; text-transform: capitalize;">Program Contact:</h4>
+                                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 10px;">Email: <a href="mailto:ctap.cddhhdb@state.co.us" style="color: #3a3a3a; text-decoration: underline;">ctap.cddhhdb@state.co.us</a></p>
+                                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin: 0;">Phone: 303-866-2097</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TRS Tab Content -->
+                    <div id="trs-content" class="ctap-tab-content">
+                        <div style="margin-bottom: 40px;">
+                            <h2 style="font-family: var(--font-heading); font-size: 42px; color: #353535; margin-bottom: 30px; text-transform: capitalize;">Telecommunications Relay Services (TRS)</h2>
+                            
+                            <div style="margin-bottom: 30px;">
+                                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin: 0;">Telecommunications Relay Services (TRS) was formerly housed under the Department of Regulatory Agencies (DORA) and transitioned to CDHS as part of HB25-1154. TRS oversees Relay Colorado.</p>
+                            </div>
+
+                            <div style="margin-bottom: 30px;">
+                                <h3 style="font-family: var(--font-heading); font-size: 24px; color: #393939; margin-bottom: 10px;">Relay Colorado Services</h3>
+                                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 20px;">Making telecommunication connections possible for all</p>
+                                
+                                <h4 style="font-family: var(--font-heading); font-size: 18px; color: #353535; margin-bottom: 10px;">Relay Services for deaf, hard of hearing, deafblind, and speech-disabled</h4>
+                                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 20px;">Relay Colorado is a public service that enables individuals with hearing or speech differences who use a teletypewriter (TTY) or other assistive device to communicate with standard telephone users. The conversation is relayed between the two parties by a specially trained Communications Assistant. Relay Colorado is available 24 hours a day 365 days per year. Dialing 711 automatically connects to a Communications Assistant which is easy and fast.</p>
+
+                                <h4 style="font-family: var(--font-heading); font-size: 18px; color: #353535; margin-bottom: 10px; margin-top: 30px;">Captioned telephone services</h4>
+                                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 20px;">Colorado Captioned Telephone (CapTel) Service lets you listen and read captions of everything said during your phone calls—just like real-time captions on TV. It's especially helpful for individuals with hearing differences who don't benefit from amplified phones.</p>
+
+                                <h4 style="font-family: var(--font-heading); font-size: 18px; color: #353535; margin-bottom: 10px; margin-top: 30px;">Services for people with a speech disability</h4>
+                                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 20px;">Speech to Speech service that allows people who have a speech disability to place and receive telephone calls with an assistance from a Communications Assistant.</p>
+
+                                <h4 style="font-family: var(--font-heading); font-size: 18px; color: #353535; margin-bottom: 10px; margin-top: 30px;">Conference Captioning</h4>
+                                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 20px;">Relay Conference Captioning (RCC) service enables you to actively participate in conference calls, video meetings and webinars. With RCC, you can read live captions via a web browser on your computer, laptop, tablet or mobile device. You have the option of either speaking or typing to communicate with the other attendees. This service is designed for individuals who are deaf, hard of hearing, deafblind, or speech-disabled. There is no cost to use the service for individuals who live or work in Colorado.</p>
+                                
+                                <div style="background: #f9fafb; padding: 20px; border-radius: var(--radius-card); margin-bottom: 20px;">
+                                    <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 20px;">Hours: – Monday through Friday: 8:00 am to 8:00 pm – Saturday: 8:00 am to 2:00 pm.</p>
+                                    <div style="text-align: center;">
+                                        <a href="#" class="btn btn-secondary" style="border: 1px solid #001970; color: #393939; background: white; padding: 18px 24px; text-decoration: none; border-radius: 2px; display: inline-block; text-transform: capitalize; font-weight: 600;">Book Conference Captioning here</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="margin-bottom: 30px;">
+                                <h3 style="font-family: var(--font-heading); font-size: 24px; color: #393939; margin-bottom: 20px;">Hearing callers & businesses</h3>
+                                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 20px;">Useful resources for those who wish doing businesses with consumers who have hearing or speech differences. Relay Colorado is a no-cost service that allows a hearing individual to use a standard telephone (wired or wireless) to place a relay call and easily converse with a individual who is deaf, hard of hearing, deafblind, or speech-disabled. Specially trained Communications Assistants (CA) facilitate the calls. Calls can be made anywhere in the world, 24 hours a day, 365 days a year, with no restrictions on the number, length, or type of calls. All calls are strictly confidential, no records of any conversations are maintained. Anyone wishing to use Relay Colorado simply dials the relay number (711) to connect with a CA, who then will dial the requested number and relay the conversation between the two callers. Relay services are for everyone who has hearing or speech differences, and for those who are hearing to communicate effectively with each other on the telephone.</p>
+
+                                <div style="margin-top: 30px;">
+                                    <h4 style="font-family: var(--font-heading); font-size: 18px; color: #353535; margin-bottom: 20px;">To ensure everyone has a great experience reaching the relay center, we have a few helpful tips.</h4>
+                                    
+                                    <div style="margin-bottom: 30px;">
+                                        <h5 style="font-family: var(--font-heading); font-size: 18px; color: #353535; margin-bottom: 10px;">Tip #1: Voice user profile</h5>
+                                        <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin: 0;">When you dial the dedicated Relay Colorado's voice toll free number, 800-659-3656, you will hear the Voice Response Unit (VRU message) to ensure that you are reaching out to the correct phone number. If you make frequent calls to Relay Colorado, you can expedite the process in reaching a CA (and bypass the automated recording) by setting up a customer profile. To set up your customer profile, dial 800-676-3777 to reach our accessibility care team. Simply ask them to set your phone number to default as a "voice user" and you'll be all set.</p>
+                                    </div>
+
+                                    <div style="margin-bottom: 30px;">
+                                        <h5 style="font-family: var(--font-heading); font-size: 18px; color: #353535; margin-bottom: 10px;">Tip #2: Advertising relay on business websites & marketing collateral</h5>
+                                        <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 20px;">Did you know that by ONLY including the phrase "Just Dial 711" to your website can be confusing to customers? It's important to provide additional information to ensure those needing the service are prepared with everything they need to make a successful call. Our communications assistants will require your business phone number to complete a relay call. Below are a few suggested phrases to include on your website. The key here is to INCLUDE your business's phone number within the message. Choose one of the 3 examples to add to your website!</p>
+                                        <div style="background: #f9fafb; padding: 20px; border-radius: var(--radius-card);">
+                                            <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 15px;"><strong>Example #1:</strong> "Relay Service for the deaf, hard of hearing, deafblind or those with a speech disability - please call 711, then provide the CA our company's number (xxx-xxx-xxxx) to contact us for questions or concerns."</p>
+                                            <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 15px;"><strong>Example #2:</strong> "For deaf, hard of hearing, deafblind or those with a speech disability please dial 711 then provide our company's phone number, xxx-xxx-xxxx to complete the relay call."</p>
+                                            <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin: 0;"><strong>Example #3:</strong> "For TTY users (i.e. deaf, hard of hearing, deafblind or have a speech disability) please dial 711 then provide our company's phone number, xxx-xxx-xxxx to complete the relay call."</p>
+                                        </div>
+                                    </div>
+
+                                    <div style="margin-bottom: 30px;">
+                                        <h5 style="font-family: var(--font-heading); font-size: 18px; color: #353535; margin-bottom: 10px;">Tip #3: Please, don't hang up campaign</h5>
+                                        <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin: 0;">Don't be that company that hangs up on a relay call. If you hear "Relay Colorado CA 1234, may I have the number you are calling please?" do not hang up, it's someone calling you through the relay service! Thousands of individuals who have hearing or speech loss call businesses and organizations like yours every day. They call through Relay Services. Often people hang up on Relay calls because they think a telemarketer is calling. When a call comes through saying, "This is Relay Colorado," it is a call from someone with a hearing loss or a speech disability. These hang-ups are frustrating for customers with hearing or speech loss. But just as significant, they mean a loss of business and bad customer relations for the business or organization being called. So, the next time you get a Relay call, remember: if you hang up, you may be hanging up on the most important call that you receive all day!</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="margin-bottom: 30px;">
+                                <h3 style="font-family: var(--font-heading); font-size: 24px; color: #393939; margin-bottom: 20px;">Report Your Complaint Online</h3>
+                                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 20px;">If you have experienced a hang-up when placing a relay call, you can complete the hang-up incident form online below. A Relay Colorado team will follow up by sending a brochure, a letter, or by calling the resident or business that is the source of the complaint to explain the relay service. Help Relay Colorado increase awareness and get the message out about the "Don't Hang Up" campaign. Please fill out the form with accurate information and click on Send. All information is confidential.</p>
+                                
+                                <form style="background: #f9fafb; padding: 30px; border-radius: var(--radius-card);">
+                                    <div style="margin-bottom: 20px;">
+                                        <label style="display: block; font-family: var(--font-body); font-size: 16px; color: #353535; margin-bottom: 8px; font-weight: 600;">Your Name</label>
+                                        <input type="text" style="width: 100%; padding: 12px 16px; border: 1px solid #e5e7eb; border-radius: 2px; font-family: var(--font-body); font-size: 16px;" required>
+                                    </div>
+                                    <div style="display: flex; gap: 20px; margin-bottom: 20px;">
+                                        <div style="flex: 1;">
+                                            <label style="display: block; font-family: var(--font-body); font-size: 16px; color: #353535; margin-bottom: 8px; font-weight: 600;">Phone Number</label>
+                                            <input type="tel" style="width: 100%; padding: 12px 16px; border: 1px solid #e5e7eb; border-radius: 2px; font-family: var(--font-body); font-size: 16px;">
+                                        </div>
+                                        <div style="flex: 1;">
+                                            <label style="display: block; font-family: var(--font-body); font-size: 16px; color: #353535; margin-bottom: 8px; font-weight: 600;">Email Address</label>
+                                            <input type="email" style="width: 100%; padding: 12px 16px; border: 1px solid #e5e7eb; border-radius: 2px; font-family: var(--font-body); font-size: 16px;">
+                                        </div>
+                                    </div>
+                                    <div style="margin-bottom: 20px;">
+                                        <label style="display: block; font-family: var(--font-body); font-size: 16px; color: #353535; margin-bottom: 8px; font-weight: 600;">Business/Organization Name</label>
+                                        <input type="text" style="width: 100%; padding: 12px 16px; border: 1px solid #e5e7eb; border-radius: 2px; font-family: var(--font-body); font-size: 16px;">
+                                    </div>
+                                    <div style="display: flex; gap: 20px; margin-bottom: 20px;">
+                                        <div style="flex: 1;">
+                                            <label style="display: block; font-family: var(--font-body); font-size: 16px; color: #353535; margin-bottom: 8px; font-weight: 600;">Business Phone</label>
+                                            <input type="tel" style="width: 100%; padding: 12px 16px; border: 1px solid #e5e7eb; border-radius: 2px; font-family: var(--font-body); font-size: 16px;">
+                                        </div>
+                                        <div style="flex: 1;">
+                                            <label style="display: block; font-family: var(--font-body); font-size: 16px; color: #353535; margin-bottom: 8px; font-weight: 600;">Business Address</label>
+                                            <input type="text" style="width: 100%; padding: 12px 16px; border: 1px solid #e5e7eb; border-radius: 2px; font-family: var(--font-body); font-size: 16px;">
+                                        </div>
+                                    </div>
+                                    <div style="margin-bottom: 20px;">
+                                        <label style="display: block; font-family: var(--font-body); font-size: 16px; color: #353535; margin-bottom: 8px; font-weight: 600;">Describe the incident</label>
+                                        <textarea rows="4" style="width: 100%; padding: 12px 16px; border: 1px solid #e5e7eb; border-radius: 2px; font-family: var(--font-body); font-size: 16px; resize: vertical;"></textarea>
+                                    </div>
+                                    <div style="text-align: center;">
+                                        <button type="submit" class="btn btn-primary" style="padding: 18px 24px; border: none; border-radius: 2px; font-family: var(--font-body); font-size: 16px; font-weight: 600; cursor: pointer;">Submit</button>
+                                    </div>
+                                </form>
                             </div>
                         </div>
                     </div>
@@ -123,67 +489,96 @@
     <!-- Contact Band -->
     <section id="contact" class="homepage-section--contact">
         <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px;">
-            <div class="contact-band" style="display: flex; justify-content: space-between; align-items: center; gap: 2rem;">
+            <div class="contact-band" style="display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem;">
                 <div class="contact-band__content">
-                    <h2 class="contact-band__title" style="font-family: var(--font-heading); font-size: var(--font-size-h2); color: white; margin-bottom: 1rem;">Need help or have a question?</h2>
-                    <p class="contact-band__summary" style="font-size: var(--font-size-body); color: rgba(255,255,255,0.9);">We're here to help. Reach out to our team for support, information, or to get connected with resources.</p>
+                    <h2 class="contact-band__title" style="font-family: var(--font-heading); font-size: var(--font-size-h2); color: white; margin-bottom: 1rem; text-align: left;">Need help or have a question?</h2>
+                    <p class="contact-band__summary" style="font-size: var(--font-size-body); color: rgba(255,255,255,0.9); text-align: left;">We're here to help. Reach out to our team for support, information, or to get connected with resources.</p>
                 </div>
                 <div class="contact-band__actions" style="display: flex; flex-direction: column; gap: 0.5rem;">
-                    <a href="tel:+1-303-866-4824" class="contact-band__phone" style="display: flex; align-items: center; gap: 8px; color: white; text-decoration: none;">
-                        <img src="../images/icon-phone.svg" alt="Phone icon" style="width: 20px; height: 20px;">
-                        303-866-4824
-                    </a>
-                    <a href="mailto:office.cddhhdb@state.co.us" class="contact-band__email" style="display: flex; align-items: center; gap: 8px; color: white; text-decoration: none; margin-bottom: 1rem;">
-                        <img src="../images/icon-mail.svg" alt="Email icon" style="width: 20px; height: 20px;">
-                        office.cddhhdb@state.co.us
-                    </a>
-                    <a href="../index.html#contact" class="btn btn-primary">Contact Us</a>
+                    <a href="#contact-form" class="btn btn-primary">Contact Us</a>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="cdrd-footer" style="background: white; padding: 3rem 0 1rem;">
+    <footer class="cdrd-footer">
         <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px;">
-            <div class="cdrd-footer-content" style="display: flex; gap: 136px; align-items: flex-start; margin-bottom: 1.5rem; flex-wrap: wrap;">
+            <div class="cdrd-footer-content">
                 <div class="cdrd-footer-logo">
-                    <img src="../images/logo-cddhhdb-horizontal.png" alt="CDDHHDB Logo" style="max-width: 480px; height: auto;">
+                    <img src="../images/logo-cddhhdb-horizontal.png" alt="CDDHHDB Logo" class="cdrd-footer-logo-img">
                 </div>
-                <div class="cdrd-footer-contact" style="display: flex; flex-direction: column; gap: 26px; width: 320px;">
-                    <h5 style="margin: 0; font-family: var(--font-heading); font-size: var(--font-size-h5); color: var(--color-text-primary);">Contact Us</h5>
-                    <div class="cdrd-footer-contact-item" style="display: flex; gap: 10px; align-items: center;">
-                        <img src="../images/icon-phone.svg" alt="Phone icon" style="width: 16px; height: 16px;">
-                        <a href="tel:+1-303-866-4824" style="color: var(--color-text-gray); text-decoration: none;">303-866-4824</a>
+                <div class="cdrd-footer-contact">
+                    <h5 class="cdrd-footer-contact-title">Contact Us</h5>
+                    <div class="cdrd-footer-contact-item">
+                        <img src="../images/icon-mail.svg" alt="Email icon" class="cdrd-footer-icon">
+                        <a href="mailto:office.cddhhdb@state.co.us" class="cdrd-footer-link">office.cddhhdb@state.co.us</a>
                     </div>
-                    <div class="cdrd-footer-contact-item" style="display: flex; gap: 10px; align-items: center;">
-                        <img src="../images/icon-mail.svg" alt="Email icon" style="width: 16px; height: 16px;">
-                        <a href="mailto:office.cddhhdb@state.co.us" style="color: var(--color-text-gray); text-decoration: none;">office.cddhhdb@state.co.us</a>
+                    <div class="cdrd-footer-contact-item">
+                        <img src="../images/icon-phone.svg" alt="Phone icon" class="cdrd-footer-icon">
+                        <a href="tel:+1-720-457-3679" class="cdrd-footer-link">720-457-3679</a>
+                    </div>
+                    <div class="cdrd-footer-contact-item">
+                        <span class="cdrd-footer-link">1575 Sherman Street, Denver, CO 80203</span>
+                    </div>
+                    <div class="cdrd-footer-contact-item">
+                        <img src="../images/icon-fax.svg" alt="Fax icon" class="cdrd-footer-icon">
+                        <span class="cdrd-footer-link" style="text-transform: capitalize;">Fax: 303-866-4831</span>
+                    </div>
+                    <div class="cdrd-footer-socials">
+                        <a href="https://facebook.com/cddhhdb" aria-label="Facebook" class="cdrd-footer-social-link">
+                            <img src="../images/icon-facebook.svg" alt="Facebook" class="cdrd-footer-social-icon">
+                        </a>
+                        <a href="https://linkedin.com/cddhhdb" aria-label="LinkedIn" class="cdrd-footer-social-link">
+                            <img src="../images/icon-linkedin.svg" alt="LinkedIn" class="cdrd-footer-social-icon">
+                        </a>
+                        <a href="https://instagram.com/cddhhdb" aria-label="Instagram" class="cdrd-footer-social-link">
+                            <img src="../images/icon-instagram.svg" alt="Instagram" class="cdrd-footer-social-icon">
+                        </a>
+                        <a href="https://youtube.com/cddhhdb" aria-label="YouTube" class="cdrd-footer-social-link">
+                            <img src="../images/icon-youtube.svg" alt="YouTube" class="cdrd-footer-social-icon">
+                        </a>
                     </div>
                 </div>
-                <div class="cdrd-footer-links" style="display: flex; flex-direction: column; gap: 14px; width: 280px;">
-                    <a href="../about-us.html" style="color: var(--color-text-primary); text-decoration: none;">About Us</a>
-                    <a href="../programs.html" style="color: var(--color-text-primary); text-decoration: none;">Programs</a>
-                    <a href="../resources.html" style="color: var(--color-text-primary); text-decoration: none;">Resources</a>
-                    <a href="../index.html#contact" style="color: var(--color-text-primary); text-decoration: none;">Contact</a>
-                </div>
-                <div class="cdrd-footer-socials" style="display: flex; gap: 20px; align-items: center;">
-                    <a href="https://facebook.com/cddhhdb" aria-label="Facebook">
-                        <img src="../images/icon-facebook.svg" alt="Facebook" style="width: 24px; height: 24px;">
-                    </a>
-                    <a href="https://youtube.com/cddhhdb" aria-label="YouTube">
-                        <img src="../images/icon-youtube.svg" alt="YouTube" style="width: 24px; height: 24px;">
-                    </a>
-                    <a href="https://instagram.com/cddhhdb" aria-label="Instagram">
-                        <img src="../images/icon-instagram.svg" alt="Instagram" style="width: 24px; height: 24px;">
-                    </a>
+                <div class="cdrd-footer-links">
+                    <a href="../about-us.html" class="cdrd-footer-link">About us</a>
+                    <a href="../programs.html" class="cdrd-footer-link">Programs</a>
+                    <a href="../vendors.html" class="cdrd-footer-link">Vendors</a>
+                    <a href="../resources.html" class="cdrd-footer-link">Resources</a>
+                    <a href="#" class="cdrd-footer-link">News</a>
+                    <a href="#find-provider" class="cdrd-footer-link">Service Provider Lookup</a>
+                    <a href="#directory" class="cdrd-footer-link">Resource Directory</a>
+                    <a href="#contact" class="cdrd-footer-link">Contact</a>
+                    <a href="#" class="cdrd-footer-link">Complaints & Feedback</a>
+                    <a href="../accessibility.html" class="cdrd-footer-link">Accessibility Statement</a>
                 </div>
             </div>
-            <div class="cdrd-footer-copyright" style="border-top: 1px solid var(--color-border-gray); padding: 20px 0; display: flex; justify-content: space-between;">
-                <p style="margin: 0; color: var(--color-text-gray); font-size: var(--font-size-tag);">&copy; 2025 Colorado Division for the Deaf, Hard of Hearing, and DeafBlind. All rights reserved.</p>
+            <div class="cdrd-footer-copyright">
+                <p class="cdrd-footer-copyright-text">&copy; 2023 CDDHHDB. All rights reserved.</p>
             </div>
         </div>
     </footer>
+
+    <script>
+        // Tab switching functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabButtons = document.querySelectorAll('.ctap-tab-button');
+            const tabContents = document.querySelectorAll('.ctap-tab-content');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const targetTab = this.getAttribute('data-tab');
+
+                    // Remove active class from all buttons and contents
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+
+                    // Add active class to clicked button and corresponding content
+                    this.classList.add('active');
+                    document.getElementById(targetTab + '-content').classList.add('active');
+                });
+            });
+        });
+    </script>
 </body>
 </html>
-

@@ -18,6 +18,14 @@
           });
         }
       });
+      
+      // Enable Google SSO if configured
+      window.netlifyIdentity.on("login", (user) => {
+        if (user && user.app_metadata && user.app_metadata.provider === "google") {
+          // User logged in via Google SSO
+          console.log("Logged in via Google Workspace SSO");
+        }
+      });
     }
   </script>
 </body>

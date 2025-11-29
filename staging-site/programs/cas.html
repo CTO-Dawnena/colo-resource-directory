@@ -5,6 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Communication Access Services (CAS) - Colorado Division for the Deaf, Hard of Hearing, and DeafBlind</title>
     <link rel="stylesheet" href="../css/cdrd-combined.css">
+    <style>
+        .cas-tab-content {
+            display: none;
+        }
+        .cas-tab-content.active {
+            display: block;
+        }
+        .cas-tab-button {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .cas-tab-button.active {
+            background-color: #252b69;
+            color: white;
+        }
+        .cas-tab-button:not(.active) {
+            background-color: white;
+            color: #393939;
+        }
+        .cas-tab-button:not(.active):hover {
+            background-color: #f9fafb;
+        }
+    </style>
 </head>
 <body>
     <!-- Header -->
@@ -43,43 +66,247 @@
     </header>
 
     <!-- Hero Section -->
-    <section class="cdrd-hero" style="background-image: url('../images/hero-tem.jpg');">
-        <div class="cdrd-hero__content" style="max-width: 1280px; margin: 0 auto; padding: 0 80px;">
-            <h1 class="cdrd-hero-title">Communication Access Services (CAS)</h1>
-            <p class="cdrd-hero-summary">We provide qualified sign language interpreters and CART providers to ensure effective communication access for deaf, hard of hearing, and deafblind Coloradans.</p>
+    <section class="cdrd-hero-cas">
+        <div class="cdrd-hero-cas__image"></div>
+        <div class="cdrd-hero-cas__overlay"></div>
+        <div class="cdrd-hero-cas__content">
+            <h1 class="cdrd-hero-cas__title">Communication Access Services (CAS)</h1>
+        </div>
+    </section>
+
+    <!-- Breadcrumb -->
+    <section style="padding: 1rem 0; background: white;">
+        <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px;">
+            <p style="font-family: var(--font-body); font-size: 12px; color: #3a3a3a; margin: 0;">
+                <a href="../index.html" style="color: #3a3a3a; text-decoration: none;">Home</a> / 
+                <a href="../programs.html" style="color: #3a3a3a; text-decoration: none;">Programs</a> / 
+                <span style="color: #001970;">Communication Access Services</span>
+            </p>
         </div>
     </section>
 
     <!-- Main Content -->
-    <section class="homepage-section" style="padding: 3rem 0; background: white;">
+    <section class="homepage-section" style="padding: 3rem 0; background: #f9fafb;">
         <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px;">
-            <div style="display: flex; gap: 100px; margin-bottom: 3rem;">
-                <div style="flex: 0 0 600px;">
-                    <h2 style="font-family: var(--font-heading); font-size: 42px; color: #353535; margin-bottom: 1.5rem;">About CAS</h2>
-                    <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.85; margin-bottom: 1.5rem;">Communication Access Services (CAS) provides qualified sign language interpreters and Communication Access Real-time Translation (CART) providers to ensure effective communication access for deaf, hard of hearing, and deafblind Coloradans in a variety of settings.</p>
-                    <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.85; margin-bottom: 1.5rem;">Our services help bridge communication gaps in medical appointments, legal proceedings, educational settings, business meetings, and community events.</p>
+            <div style="display: flex; gap: 130px; align-items: flex-start;">
+                <!-- Left Sidebar Navigation -->
+                <div style="flex: 0 0 413px;">
+                    <div class="program-sidebar-nav">
+                        <div class="cas-tab-button active" data-tab="lcas">
+                            Legal Communication Access Services
+                        </div>
+                        <div class="cas-tab-button" data-tab="rcas">
+                            Rural Communication Access Services
+                        </div>
+                        <a href="../programs.html" class="program-sidebar-nav__item program-sidebar-nav__item--back">
+                            ← Back to Programs
+                        </a>
+                    </div>
                 </div>
+                <!-- Main Content Area -->
                 <div style="flex: 1;">
-                    <img src="../images/card-communication-access-services.jpg" alt="Sign language interpreter providing communication access" style="width: 100%; height: auto; border-radius: var(--radius-card);">
-                </div>
-            </div>
+                    <!-- Intro Section -->
+                    <div style="margin-bottom: 60px;">
+                        <h1 style="font-family: var(--font-heading); font-size: 58px; color: #353535; margin-bottom: 20px; line-height: 1;">Communication Access Services (CAS)</h1>
+                        <p style="font-family: var(--font-body); font-size: 16px; color: #4b4b4b; line-height: 1.3; margin-bottom: 20px;">Our Communication Access Services (CAS) program supports making communication accessible. Services provided include certified sign language interpreters and Communication Access Realtime Translation (CART or live, human-generated captioning) to ensure deaf, hard of hearing, and deafblind Coloradans can fully participate in everyday life.</p>
+                        <p style="font-family: var(--font-body); font-size: 16px; color: #4b4b4b; line-height: 1.3; margin: 0;">We oversee both Legal Communication Access Services (LCAS) and Rural Communication Access Services (RCAS). LCAS supports communication access in certain court and legal settings and RCAS connects community members in rural Colorado to qualified communication access providers.</p>
+                    </div>
 
-            <div style="background: #f9fafb; padding: 30px; border-radius: var(--radius-card); margin-bottom: 2rem;">
-                <h3 style="font-family: var(--font-heading); font-size: 26px; color: #353535; margin-bottom: 1rem;">Services We Provide</h3>
-                <ul style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.85; margin-left: 1.5rem;">
-                    <li style="margin-bottom: 0.75rem;">American Sign Language (ASL) Interpreters</li>
-                    <li style="margin-bottom: 0.75rem;">CART (Communication Access Real-time Translation) Providers</li>
-                    <li style="margin-bottom: 0.75rem;">Video Remote Interpreting (VRI)</li>
-                    <li style="margin-bottom: 0.75rem;">Specialized interpreting for medical, legal, and educational settings</li>
-                </ul>
-            </div>
+                    <!-- Contact Email Box -->
+                    <div style="background: #252b69; padding: 20px 40px; border-radius: var(--radius-card); box-shadow: 0px 4px 20px rgba(0,0,0,0.08); margin-bottom: 60px;">
+                        <h3 style="font-family: var(--font-heading); font-size: 20px; color: white; margin-bottom: 20px; text-transform: capitalize;">Contact Email</h3>
+                        <p style="font-family: var(--font-body); font-size: 16px; color: white; margin: 0; line-height: 1.85;">
+                            Email: <a href="mailto:cas.cddhhdb@state.co.us" style="color: white; text-decoration: underline;">cas.cddhhdb@state.co.us</a>
+                        </p>
+                    </div>
 
-            <div style="background: white; border: 1px solid #e5e7eb; border-radius: var(--radius-card); padding: 30px;">
-                <h3 style="font-family: var(--font-heading); font-size: 26px; color: #353535; margin-bottom: 1rem;">How to Request Services</h3>
-                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.85; margin-bottom: 1.5rem;">To request communication access services, please contact our scheduling team. We recommend requesting services as far in advance as possible to ensure availability.</p>
-                <div style="display: flex; gap: 20px; flex-wrap: wrap;">
-                    <a href="mailto:scheduling@state.co.us" class="btn btn-primary">Email Scheduling</a>
-                    <a href="tel:+1-303-866-4824" class="btn btn-secondary" style="border: 1px solid #001970; color: #001970; background: transparent; padding: 10px 20px; text-decoration: none; border-radius: 2px; display: inline-block; text-transform: capitalize; font-weight: 600;">Call Us</a>
+                    <!-- Legal Communication Access Services Tab Content -->
+                    <div id="lcas-content" class="cas-tab-content active">
+                        <div style="margin-bottom: 40px;">
+                            <h2 style="font-family: var(--font-heading); font-size: 42px; color: #353535; margin-bottom: 30px; text-transform: capitalize;">Legal Communication Access Services</h2>
+                            
+                            <div style="margin-bottom: 30px;">
+                                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 20px;">Legal Communication Access Services (LCAS) provides legally credentialed sign language interpreting and CART captioning (Communication Access Realtime Translation) services for Colorado State Courts and state administrative proceedings. LCAS also covers all court-ordered services, including probation, mediation, and therapy/treatment.</p>
+                                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 20px;">&nbsp;</p>
+                                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 20px;">The Colorado Judicial Branch maintains a centralized request form for ADA requests for programs and services. You can request accommodation directly using this form.</p>
+                                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 20px;">&nbsp;</p>
+                                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin: 0;">Note: This request form is for Colorado State and District courts only. For city and municipal courts, contact those courthouses directly.</p>
+                            </div>
+
+                            <div style="display: flex; flex-direction: column; gap: 20px; align-items: center; margin-bottom: 30px;">
+                                <a href="#" class="btn btn-secondary" style="border: 1px solid #001970; color: #393939; background: white; padding: 18px 24px; text-decoration: none; border-radius: 2px; display: inline-block; text-transform: capitalize; font-weight: 600; width: 100%; text-align: center;">Request for ADA Accommodation - Colorado Judicial Branch</a>
+                                <div style="display: flex; gap: 20px; width: 100%;">
+                                    <a href="#" class="btn btn-secondary" style="border: 1px solid #001970; color: #393939; background: white; padding: 18px 24px; text-decoration: none; border-radius: 2px; display: inline-block; text-transform: capitalize; font-weight: 600; flex: 1; text-align: center;">Service Provider Lookup</a>
+                                    <a href="#" class="btn btn-secondary" style="border: 1px solid #001970; color: #393939; background: white; padding: 18px 24px; text-decoration: none; border-radius: 2px; display: inline-block; text-transform: capitalize; font-weight: 600; flex: 1; text-align: center;">Become a Vendor</a>
+                                </div>
+                            </div>
+
+                            <div style="margin-bottom: 30px;">
+                                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 20px;">The Legal Communication Access Services Service Provider List is available to help people find legally credentialed sign language interpreters and Communication Access Realtime Translation (CART) captioners. The list shows which providers are qualified for court/legal settings, in addition to general community settings.</p>
+                                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 20px;">&nbsp;</p>
+                                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 20px;">Under Colorado law, law enforcement and prosecutorial personnel must utilize this Referral Resource List to secure Court/Legal qualified providers for situations involving arrest and witness/victim interviews. See C.R.S sections 13-90-202(1), 13-90-204(1)(d) and (f); 13-90-205(3).</p>
+                                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin: 0;">If you need a legally credentialed sign language interpreter/CART captioner for a legal-related assignment, look for Status I or II vendors.</p>
+                            </div>
+
+                            <div style="display: flex; flex-direction: column; gap: 14px; align-items: center; margin-bottom: 30px;">
+                                <a href="#" class="btn btn-secondary" style="border: 1px solid #001970; color: #393939; background: white; padding: 18px 24px; text-decoration: none; border-radius: 2px; display: inline-block; text-transform: capitalize; font-weight: 600; width: 100%; text-align: center;">Become a Legally Credentialed Provider</a>
+                                <p style="font-family: var(--font-body); font-style: italic; font-size: 16px; color: #3a3a3a; line-height: 1.3; margin: 0; text-align: center; max-width: 664px;">All files are hosted in Google Drive. Please click to view or select download to download a PDF or Word version. Please do not send a share request.</p>
+                            </div>
+                        </div>
+
+                        <!-- What is the Legal Credential Authorization? -->
+                        <div style="margin-bottom: 30px;">
+                            <h3 style="font-family: var(--font-heading); font-size: 24px; color: #393939; margin-bottom: 30px; text-transform: capitalize;">What is the Legal Credential Authorization?</h3>
+                            <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 20px;">LCAS is responsible for issuing a Legal Credential Authorization (LCA) to providers who qualify for court and legal settings. In addition, LCAS is required by state law to maintain a referral list of providers for the use of law enforcement and prosecutors so they can secure qualified providers.</p>
+                            <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin: 0;">Communication access services providers qualify for different designations depending on their certification, training, and experience.</p>
+                        </div>
+
+                        <!-- Sign Language Interpreters -->
+                        <div style="margin-bottom: 30px;">
+                            <h4 style="font-family: var(--font-heading); font-size: 18px; color: #353535; margin-bottom: 20px; text-transform: capitalize;">Sign Language Interpreters</h4>
+                            <ul style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; list-style: none; padding-left: 0;">
+                                <li style="margin-bottom: 10px; padding-left: 24px;">
+                                    <strong>Status I:</strong>
+                                    <ul style="list-style: disc; margin-top: 10px; padding-left: 24px;">
+                                        <li style="margin-bottom: 8px;">Holds a current Registry of Interpreters for the Deaf (RID) Specialist Certificate: Legal (SC:L) or Board for Evaluation of Interpreters (BEI) Court Interpreter Certification, or holds a RID Certified Deaf Interpreter (CDI) or BEI Intermediary Levels IV or V certification.</li>
+                                        <li style="margin-bottom: 8px;">Has passed the National Center for State Courts (NCSC) written exam.</li>
+                                        <li style="margin-bottom: 8px;">CDIs also must have completed at least 65 hours of training specific to legal interpreting and 50 hours of mentoring.</li>
+                                        <li>Note: the SC:L certification is no longer available as of January 1, 2016.</li>
+                                    </ul>
+                                </li>
+                                <li style="margin-bottom: 10px; padding-left: 24px;">
+                                    <strong>Status II:</strong>
+                                    <ul style="list-style: disc; margin-top: 10px; padding-left: 24px;">
+                                        <li style="margin-bottom: 8px;">Holds a current RID or BEI certification (e.g., CDI, NIC, BEI Intermediary Levels IV or V, or BEI Advanced or Master, etc.).</li>
+                                        <li>Completed at least 65 hours of training specific to legal interpreting and 50 hours of mentoring.</li>
+                                    </ul>
+                                </li>
+                                <li style="margin-bottom: 10px; padding-left: 24px;">
+                                    <strong>Status III:</strong>
+                                    <ul style="list-style: disc; margin-top: 10px; padding-left: 24px;">
+                                        <li style="margin-bottom: 8px;">May or may not have formal training or certification but has experience with the unique communication needs of the deaf or hard of hearing individual.</li>
+                                        <li>Appointed on a case-by-case basis and works under the supervision of a Status I or II Court/Legal interpreter.</li>
+                                    </ul>
+                                </li>
+                                <li style="padding-left: 24px;">
+                                    <strong>Status IV:</strong>
+                                    <ul style="list-style: disc; margin-top: 10px; padding-left: 24px;">
+                                        <li style="margin-bottom: 8px;">Holds a current accepted RID or BEI certification.</li>
+                                        <li>Works in non-legal settings such as court-ordered therapy or treatment, or classes.</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- CART Captioners -->
+                        <div style="margin-bottom: 30px;">
+                            <h4 style="font-family: var(--font-heading); font-size: 18px; color: #353535; margin-bottom: 20px; text-transform: capitalize;">Communication Access Realtime Translation (CART) Captioners</h4>
+                            <ul style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; list-style: none; padding-left: 0;">
+                                <li style="margin-bottom: 10px; padding-left: 24px;">
+                                    <strong>Status I:</strong>
+                                    <ul style="list-style: disc; margin-top: 10px; padding-left: 24px;">
+                                        <li style="margin-bottom: 8px;">Holds a Certified Realtime Captioner (CRC) designation from the National Court Reporters Association.</li>
+                                        <li style="margin-bottom: 8px;">Successfully completed a minimum of six hands-on assignments in the Colorado State Courts under the supervision of a current CART LCA holder.</li>
+                                        <li style="margin-bottom: 8px;">Completed a LCAS orientation.</li>
+                                        <li>Passed a Colorado Judicial Department background check.</li>
+                                    </ul>
+                                </li>
+                                <li style="margin-bottom: 10px; padding-left: 24px;">
+                                    <strong>Status II:</strong>
+                                    <ul style="list-style: disc; margin-top: 10px; padding-left: 24px;">
+                                        <li style="margin-bottom: 8px;">Graduated from an accredited court reporting program.</li>
+                                        <li style="margin-bottom: 8px;">Has a minimum rate of 98% accuracy at 225 words per minute.</li>
+                                        <li style="margin-bottom: 8px;">Has two years of general CART experience post-graduation and a minimum average of 20 hours of CART services per week for each of the most recent two years of CART work.</li>
+                                        <li style="margin-bottom: 8px;">Successfully completed a minimum of six hands-on assignments in the Colorado State Courts under the supervision of a current CART LCA holder.</li>
+                                        <li style="margin-bottom: 8px;">Completed a LCAS orientation.</li>
+                                        <li>Passed a Colorado Judicial Department background check.</li>
+                                    </ul>
+                                </li>
+                                <li style="margin-bottom: 10px; padding-left: 24px;">
+                                    <strong>Status III:</strong> Communication Assistants may or may not have formal training or certification but have experience with the unique communication needs of a particular deaf, hard of hearing, or deafblind individual (for example, foreign sign languages, home sign, deafblind-specific communications, etc.).
+                                    <ul style="list-style: disc; margin-top: 10px; padding-left: 24px;">
+                                        <li style="margin-bottom: 8px;">Communication Assistants may be assigned on a case-by-case basis and shall only work under the supervision of a Status I or Status II Court/Legal Interpreter.</li>
+                                        <li>All on-the-record interpreting shall come from Status I or II Court/Legal Interpreters.</li>
+                                    </ul>
+                                </li>
+                                <li style="padding-left: 24px;">
+                                    <strong>Status IV:</strong>
+                                    <ul style="list-style: disc; margin-top: 10px; padding-left: 24px;">
+                                        <li>meets the education, skill, and experience requirements for Status II captioners but works in non-legal settings such as court-ordered therapy or treatment, or classes.</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Legal Communication Access Services Coverage -->
+                        <div style="margin-bottom: 30px;">
+                            <h3 style="font-family: var(--font-heading); font-size: 24px; color: #393939; margin-bottom: 30px; text-transform: capitalize;">Legal Communication Access Services Coverage</h3>
+                            <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 20px;">The Legal Communication Access Services (LCAS) program was created under state statute with specific program guidelines and requirements for coverage. The program must provide sign language interpreting, CART captioning, and other communication access services for deaf, hard of hearing, and deafblind people involved in state court and administrative cases. If possible, the program can fill additional requests that state law does not require.</p>
+                            
+                            <div style="margin-bottom: 20px;">
+                                <h4 style="font-family: var(--font-heading); font-size: 18px; color: #353535; margin-bottom: 20px;">Services LCAS will provide, required by law:</h4>
+                                <ul style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; list-style: disc; padding-left: 24px;">
+                                    <li style="margin-bottom: 8px;">Defendants, plaintiffs, respondents, or witnesses to a state court case.</li>
+                                    <li style="margin-bottom: 8px;">Jurors in a state court case.</li>
+                                    <li style="margin-bottom: 8px;">Parents or guardians of a minor appearing in state court.</li>
+                                    <li style="margin-bottom: 8px;">Probation, mediation, or treatment ordered by a state court.</li>
+                                    <li>Parties to a state-run hearing (for example, a state unemployment hearing).</li>
+                                </ul>
+                            </div>
+
+                            <div style="margin-bottom: 20px;">
+                                <h4 style="font-family: var(--font-heading); font-size: 18px; color: #353535; margin-bottom: 20px;">Services LCAS will not provide:</h4>
+                                <ul style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; list-style: disc; padding-left: 24px;">
+                                    <li style="margin-bottom: 8px;">Accommodations for people who are not deaf, hard of hearing, or deafblind. These services are provided by each court's ADA office.</li>
+                                    <li>Services for court employees such as judges and other court staff. These accommodation requests will be referred to their employers.</li>
+                                </ul>
+                            </div>
+
+                            <div style="margin-bottom: 20px;">
+                                <h4 style="font-family: var(--font-heading); font-size: 18px; color: #353535; margin-bottom: 20px;">Services LCAS may cover, if resources are available:</h4>
+                                <ul style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; list-style: disc; padding-left: 24px;">
+                                    <li style="margin-bottom: 8px;">Attorneys appearing in court, including public defenders, district attorneys, private attorneys, and others.</li>
+                                    <li style="margin-bottom: 8px;">Employees not in witness roles. Examples are social workers, case workers, DOVE advocates, or other supporting roles.</li>
+                                    <li style="margin-bottom: 8px;">Judicial nominating committee members.</li>
+                                    <li style="margin-bottom: 8px;">Family members or the general public observing court proceedings from the gallery.</li>
+                                    <li style="margin-bottom: 8px;">Self-Help Center walk-ins.</li>
+                                    <li style="margin-bottom: 8px;">Public events hosted by the court, such as law day or school events.</li>
+                                </ul>
+                                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-top: 20px; margin-bottom: 0;">Requests that are not filled by the LCAS program will be filled by the Colorado Judicial Branch.</p>
+                            </div>
+                        </div>
+
+                        <!-- Program Contact -->
+                        <div>
+                            <h4 style="font-family: var(--font-heading); font-size: 18px; color: #353535; margin-bottom: 20px; text-transform: capitalize;">Program Contact:</h4>
+                            <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 10px;">Legal Communication Access Services Program</p>
+                            <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin: 0;">Email: <a href="mailto:cas.cddhhdb@state.co.us" style="color: #3a3a3a; text-decoration: underline;">cas.cddhhdb@state.co.us</a></p>
+                        </div>
+                    </div>
+
+                    <!-- Rural Communication Access Services Tab Content -->
+                    <div id="rcas-content" class="cas-tab-content">
+                        <div style="margin-bottom: 40px;">
+                            <h2 style="font-family: var(--font-heading); font-size: 42px; color: #353535; margin-bottom: 30px; text-transform: capitalize;">Rural Communication Access Services</h2>
+                            
+                            <div style="margin-bottom: 30px;">
+                                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 20px;">Rural Communication Access Services (RCAS) connects community members in rural Colorado to qualified communication access providers. This program helps ensure that deaf, hard of hearing, and deafblind individuals in rural areas have access to the same quality communication services as those in urban areas.</p>
+                                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin: 0;">RCAS works with a network of qualified interpreters and CART providers who are available to serve rural communities throughout Colorado.</p>
+                            </div>
+
+                            <div style="display: flex; flex-direction: column; gap: 20px; align-items: center; margin-bottom: 30px;">
+                                <a href="#" class="btn btn-secondary" style="border: 1px solid #001970; color: #393939; background: white; padding: 18px 24px; text-decoration: none; border-radius: 2px; display: inline-block; text-transform: capitalize; font-weight: 600; width: 100%; text-align: center;">Service Provider Lookup</a>
+                                <a href="#" class="btn btn-secondary" style="border: 1px solid #001970; color: #393939; background: white; padding: 18px 24px; text-decoration: none; border-radius: 2px; display: inline-block; text-transform: capitalize; font-weight: 600; width: 100%; text-align: center;">Become a Vendor</a>
+                            </div>
+                        </div>
+
+                        <!-- Program Contact -->
+                        <div>
+                            <h4 style="font-family: var(--font-heading); font-size: 18px; color: #353535; margin-bottom: 20px; text-transform: capitalize;">Program Contact:</h4>
+                            <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 10px;">Rural Communication Access Services Program</p>
+                            <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin: 0;">Email: <a href="mailto:cas.cddhhdb@state.co.us" style="color: #3a3a3a; text-decoration: underline;">cas.cddhhdb@state.co.us</a></p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -88,67 +315,96 @@
     <!-- Contact Band -->
     <section id="contact" class="homepage-section--contact">
         <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px;">
-            <div class="contact-band" style="display: flex; justify-content: space-between; align-items: center; gap: 2rem;">
+            <div class="contact-band" style="display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem;">
                 <div class="contact-band__content">
-                    <h2 class="contact-band__title" style="font-family: var(--font-heading); font-size: var(--font-size-h2); color: white; margin-bottom: 1rem;">Need help or have a question?</h2>
-                    <p class="contact-band__summary" style="font-size: var(--font-size-body); color: rgba(255,255,255,0.9);">We're here to help. Reach out to our team for support, information, or to get connected with resources.</p>
+                    <h2 class="contact-band__title" style="font-family: var(--font-heading); font-size: var(--font-size-h2); color: white; margin-bottom: 1rem; text-align: left;">Need help or have a question?</h2>
+                    <p class="contact-band__summary" style="font-size: var(--font-size-body); color: rgba(255,255,255,0.9); text-align: left;">We're here to help. Reach out to our team for support, information, or to get connected with resources.</p>
                 </div>
                 <div class="contact-band__actions" style="display: flex; flex-direction: column; gap: 0.5rem;">
-                    <a href="tel:+1-303-866-4824" class="contact-band__phone" style="display: flex; align-items: center; gap: 8px; color: white; text-decoration: none;">
-                        <img src="../images/icon-phone.svg" alt="Phone icon" style="width: 20px; height: 20px;">
-                        303-866-4824
-                    </a>
-                    <a href="mailto:office.cddhhdb@state.co.us" class="contact-band__email" style="display: flex; align-items: center; gap: 8px; color: white; text-decoration: none; margin-bottom: 1rem;">
-                        <img src="../images/icon-mail.svg" alt="Email icon" style="width: 20px; height: 20px;">
-                        office.cddhhdb@state.co.us
-                    </a>
-                    <a href="../index.html#contact" class="btn btn-primary">Contact Us</a>
+                    <a href="#contact-form" class="btn btn-primary">Contact Us</a>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="cdrd-footer" style="background: white; padding: 3rem 0 1rem;">
+    <footer class="cdrd-footer">
         <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px;">
-            <div class="cdrd-footer-content" style="display: flex; gap: 136px; align-items: flex-start; margin-bottom: 1.5rem; flex-wrap: wrap;">
+            <div class="cdrd-footer-content">
                 <div class="cdrd-footer-logo">
-                    <img src="../images/logo-cddhhdb-horizontal.png" alt="CDDHHDB Logo" style="max-width: 480px; height: auto;">
+                    <img src="../images/logo-cddhhdb-horizontal.png" alt="CDDHHDB Logo" class="cdrd-footer-logo-img">
                 </div>
-                <div class="cdrd-footer-contact" style="display: flex; flex-direction: column; gap: 26px; width: 320px;">
-                    <h5 style="margin: 0; font-family: var(--font-heading); font-size: var(--font-size-h5); color: var(--color-text-primary);">Contact Us</h5>
-                    <div class="cdrd-footer-contact-item" style="display: flex; gap: 10px; align-items: center;">
-                        <img src="../images/icon-phone.svg" alt="Phone icon" style="width: 16px; height: 16px;">
-                        <a href="tel:+1-303-866-4824" style="color: var(--color-text-gray); text-decoration: none;">303-866-4824</a>
+                <div class="cdrd-footer-contact">
+                    <h5 class="cdrd-footer-contact-title">Contact Us</h5>
+                    <div class="cdrd-footer-contact-item">
+                        <img src="../images/icon-mail.svg" alt="Email icon" class="cdrd-footer-icon">
+                        <a href="mailto:office.cddhhdb@state.co.us" class="cdrd-footer-link">office.cddhhdb@state.co.us</a>
                     </div>
-                    <div class="cdrd-footer-contact-item" style="display: flex; gap: 10px; align-items: center;">
-                        <img src="../images/icon-mail.svg" alt="Email icon" style="width: 16px; height: 16px;">
-                        <a href="mailto:office.cddhhdb@state.co.us" style="color: var(--color-text-gray); text-decoration: none;">office.cddhhdb@state.co.us</a>
+                    <div class="cdrd-footer-contact-item">
+                        <img src="../images/icon-phone.svg" alt="Phone icon" class="cdrd-footer-icon">
+                        <a href="tel:+1-720-457-3679" class="cdrd-footer-link">720-457-3679</a>
+                    </div>
+                    <div class="cdrd-footer-contact-item">
+                        <span class="cdrd-footer-link">1575 Sherman Street, Denver, CO 80203</span>
+                    </div>
+                    <div class="cdrd-footer-contact-item">
+                        <img src="../images/icon-fax.svg" alt="Fax icon" class="cdrd-footer-icon">
+                        <span class="cdrd-footer-link" style="text-transform: capitalize;">Fax: 303-866-4831</span>
+                    </div>
+                    <div class="cdrd-footer-socials">
+                        <a href="https://facebook.com/cddhhdb" aria-label="Facebook" class="cdrd-footer-social-link">
+                            <img src="../images/icon-facebook.svg" alt="Facebook" class="cdrd-footer-social-icon">
+                        </a>
+                        <a href="https://linkedin.com/cddhhdb" aria-label="LinkedIn" class="cdrd-footer-social-link">
+                            <img src="../images/icon-linkedin.svg" alt="LinkedIn" class="cdrd-footer-social-icon">
+                        </a>
+                        <a href="https://instagram.com/cddhhdb" aria-label="Instagram" class="cdrd-footer-social-link">
+                            <img src="../images/icon-instagram.svg" alt="Instagram" class="cdrd-footer-social-icon">
+                        </a>
+                        <a href="https://youtube.com/cddhhdb" aria-label="YouTube" class="cdrd-footer-social-link">
+                            <img src="../images/icon-youtube.svg" alt="YouTube" class="cdrd-footer-social-icon">
+                        </a>
                     </div>
                 </div>
-                <div class="cdrd-footer-links" style="display: flex; flex-direction: column; gap: 14px; width: 280px;">
-                    <a href="../about-us.html" style="color: var(--color-text-primary); text-decoration: none;">About Us</a>
-                    <a href="../programs.html" style="color: var(--color-text-primary); text-decoration: none;">Programs</a>
-                    <a href="../resources.html" style="color: var(--color-text-primary); text-decoration: none;">Resources</a>
-                    <a href="../index.html#contact" style="color: var(--color-text-primary); text-decoration: none;">Contact</a>
-                </div>
-                <div class="cdrd-footer-socials" style="display: flex; gap: 20px; align-items: center;">
-                    <a href="https://facebook.com/cddhhdb" aria-label="Facebook">
-                        <img src="../images/icon-facebook.svg" alt="Facebook" style="width: 24px; height: 24px;">
-                    </a>
-                    <a href="https://youtube.com/cddhhdb" aria-label="YouTube">
-                        <img src="../images/icon-youtube.svg" alt="YouTube" style="width: 24px; height: 24px;">
-                    </a>
-                    <a href="https://instagram.com/cddhhdb" aria-label="Instagram">
-                        <img src="../images/icon-instagram.svg" alt="Instagram" style="width: 24px; height: 24px;">
-                    </a>
+                <div class="cdrd-footer-links">
+                    <a href="../about-us.html" class="cdrd-footer-link">About us</a>
+                    <a href="../programs.html" class="cdrd-footer-link">Programs</a>
+                    <a href="../vendors.html" class="cdrd-footer-link">Vendors</a>
+                    <a href="../resources.html" class="cdrd-footer-link">Resources</a>
+                    <a href="#" class="cdrd-footer-link">News</a>
+                    <a href="#find-provider" class="cdrd-footer-link">Service Provider Lookup</a>
+                    <a href="#directory" class="cdrd-footer-link">Resource Directory</a>
+                    <a href="#contact" class="cdrd-footer-link">Contact</a>
+                    <a href="#" class="cdrd-footer-link">Complaints & Feedback</a>
+                    <a href="../accessibility.html" class="cdrd-footer-link">Accessibility Statement</a>
                 </div>
             </div>
-            <div class="cdrd-footer-copyright" style="border-top: 1px solid var(--color-border-gray); padding: 20px 0; display: flex; justify-content: space-between;">
-                <p style="margin: 0; color: var(--color-text-gray); font-size: var(--font-size-tag);">&copy; 2025 Colorado Division for the Deaf, Hard of Hearing, and DeafBlind. All rights reserved.</p>
+            <div class="cdrd-footer-copyright">
+                <p class="cdrd-footer-copyright-text">&copy; 2023 CDDHHDB. All rights reserved.</p>
             </div>
         </div>
     </footer>
+
+    <script>
+        // Tab switching functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabButtons = document.querySelectorAll('.cas-tab-button');
+            const tabContents = document.querySelectorAll('.cas-tab-content');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const targetTab = this.getAttribute('data-tab');
+
+                    // Remove active class from all buttons and contents
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+
+                    // Add active class to clicked button and corresponding content
+                    this.classList.add('active');
+                    document.getElementById(targetTab + '-content').classList.add('active');
+                });
+            });
+        });
+    </script>
 </body>
 </html>
-

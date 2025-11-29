@@ -5,95 +5,584 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>System Engagement - Colorado Division for the Deaf, Hard of Hearing, and DeafBlind</title>
     <link rel="stylesheet" href="../css/cdrd-combined.css">
+    <style>
+        .system-engagement-tab-content {
+            display: none;
+        }
+        .system-engagement-tab-content.active {
+            display: block;
+        }
+        .system-engagement-tab-button {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .system-engagement-tab-button.active {
+            background-color: #252b69;
+            color: white;
+        }
+        .system-engagement-tab-button:not(.active) {
+            background-color: white;
+            color: #393939;
+        }
+        .system-engagement-tab-button:not(.active):hover {
+            background-color: #f9fafb;
+        }
+        .contact-email-box {
+            background-color: var(--color-primary-blue);
+            padding: 20px 40px;
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+            color: white;
+        }
+        .contact-email-box__title {
+            font-family: var(--font-heading);
+            font-size: var(--font-size-h5);
+            color: white;
+            margin: 0 0 20px 0;
+            text-transform: capitalize;
+        }
+        .contact-email-box__email {
+            font-family: var(--font-body);
+            font-size: var(--font-size-body);
+            color: white;
+            margin: 0;
+        }
+        .contact-email-box__email a {
+            color: white;
+            text-decoration: underline;
+        }
+        .breadcrumbs {
+            font-family: var(--font-body);
+            font-size: 12px;
+            color: var(--color-text-gray);
+            margin: 0;
+        }
+        .breadcrumbs a {
+            color: var(--color-text-gray);
+            text-decoration: none;
+        }
+        .breadcrumbs span {
+            color: var(--color-primary-blue);
+        }
+        .advisory-group-card {
+            background: white;
+            padding: 20px;
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            min-height: 360px;
+        }
+        .advisory-group-card h4 {
+            font-family: var(--font-heading);
+            font-size: var(--font-size-h5);
+            color: var(--color-text-primary);
+            margin: 0;
+        }
+        .advisory-group-card p {
+            font-family: var(--font-body);
+            font-size: var(--font-size-body);
+            color: var(--color-text-gray);
+            margin: 0;
+            line-height: var(--line-height-body);
+        }
+        .advisory-group-card .card-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: auto;
+        }
+        .team-member-card {
+            background: white;
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+            width: 305px;
+        }
+        .team-member-card__image {
+            width: 100%;
+            height: 250px;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .team-member-card__body {
+            padding: 20px;
+        }
+        .team-member-card__name {
+            font-family: var(--font-body);
+            font-size: var(--font-size-body);
+            font-weight: var(--font-weight-semibold);
+            color: var(--color-text-primary);
+            margin: 0 0 10px 0;
+        }
+        .team-member-card__role {
+            font-family: var(--font-body);
+            font-size: var(--font-size-body);
+            color: var(--color-text-primary);
+            margin: 0 0 10px 0;
+        }
+        .team-member-card__term {
+            font-family: var(--font-body);
+            font-size: 12px;
+            color: var(--color-text-gray);
+            margin: 0;
+        }
+        .timeline-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        .timeline-table th,
+        .timeline-table td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid var(--color-border-gray);
+            font-family: var(--font-body);
+            font-size: var(--font-size-body);
+        }
+        .timeline-table th {
+            background: var(--color-primary-blue);
+            color: white;
+            font-weight: var(--font-weight-semibold);
+        }
+        .timeline-table td {
+            background: white;
+        }
+        .grant-awardee-card {
+            background: white;
+            padding: 20px;
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+            margin-bottom: 20px;
+        }
+        .grant-awardee-card h4 {
+            font-family: var(--font-heading);
+            font-size: var(--font-size-h5);
+            color: var(--color-text-primary);
+            margin: 0 0 10px 0;
+        }
+        .grant-awardee-card .grant-amount {
+            font-family: var(--font-body);
+            font-size: var(--font-size-body);
+            font-weight: var(--font-weight-semibold);
+            color: var(--color-text-primary);
+            margin: 0 0 10px 0;
+        }
+        .grant-awardee-card p {
+            font-family: var(--font-body);
+            font-size: var(--font-size-body);
+            color: var(--color-text-gray);
+            margin: 0;
+            line-height: var(--line-height-body);
+        }
+    </style>
 </head>
 <body>
     <!-- Header -->
     <header class="cdrd-header-wrapper">
         <!-- Top Bar -->
         <div class="cdrd-header-top">
-            <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px; display: flex; justify-content: space-between; align-items: center; width: 100%;">
-                <div style="display: flex; gap: 30px; align-items: center;">
-                    <div style="display: flex; gap: 10px; align-items: center;">
-                        <img src="../images/icon-phone.svg" alt="Phone icon" style="width: 16px; height: 16px;">
-                        <p style="margin: 0; color: white; font-size: 12px; font-weight: 500;">Call us : 720-457-3679</p>
+            <div class="page-wrapper">
+                <div class="cdrd-header-contact-info">
+                    <div class="cdrd-header-contact-item">
+                        <img src="../images/icon-phone.svg" alt="Phone icon">
+                        <p>Call us : 720-457-3679</p>
                     </div>
-                    <div style="display: flex; gap: 10px; align-items: center;">
-                        <img src="../images/icon-mail.svg" alt="Email icon" style="width: 16px; height: 16px;">
-                        <p style="margin: 0; color: white; font-size: 12px; font-weight: 500;">Email us : office.cddhhdb@state.co.us</p>
+                    <div class="cdrd-header-contact-item">
+                        <img src="../images/icon-mail.svg" alt="Email icon">
+                        <p>Email us : office.cddhhdb@state.co.us</p>
                     </div>
                 </div>
             </div>
         </div>
         <!-- Main Header -->
         <div class="cdrd-header">
-            <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px; display: flex; justify-content: space-between; align-items: center; width: 100%;">
-                <a href="../index.html" class="cdrd-header__logo" style="text-decoration: none;">
-                    <img src="../images/logo-cddhhdb-horizontal.png" alt="CDDHHDB Logo" style="max-height: 45px; width: auto;">
+            <div class="page-wrapper">
+                <a href="../index.html" class="cdrd-header__logo">
+                    <img src="../images/logo-cddhhdb-horizontal.png" alt="CDDHHDB Logo">
                 </a>
-                <nav class="cdrd-header__nav" style="display: flex; gap: 40px; align-items: center;">
-                    <a href="../programs.html" Programs</a>
-                    <a href="../about-us.html" About us</a>
-                    <a href="../vendors.html" Vendors</a>
-                    <a href="../resources.html" Resources</a>
-                    <a href="../index.html#find-provider" Find Service Provider</a>
-                    <a href="../index.html#directory" Directory</a>
+                <nav class="cdrd-header__nav">
+                    <a href="../programs.html" class="active">Programs</a>
+                    <a href="../about-us.html">About us</a>
+                    <a href="../vendors.html">Vendors</a>
+                    <a href="../resources.html">Resources</a>
+                    <a href="../index.html#find-provider">Find Service Provider</a>
+                    <a href="../index.html#directory">Directory</a>
                 </nav>
             </div>
         </div>
     </header>
 
     <!-- Hero Section -->
-    <section class="cdrd-hero" style="background-image: url('../images/hero-tem.jpg');">
-        <div class="cdrd-hero__content" style="max-width: 1280px; margin: 0 auto; padding: 0 80px;">
-            <h1 class="cdrd-hero-title">System Engagement</h1>
-            <p class="cdrd-hero-summary">We work with state agencies, organizations, and systems to improve policies and practices that affect our communities.</p>
+    <section class="cdrd-hero-system-engagement">
+        <div class="cdrd-hero-system-engagement__image"></div>
+        <div class="cdrd-hero-system-engagement__overlay"></div>
+        <div class="cdrd-hero-system-engagement__content">
+            <h1 class="cdrd-hero-system-engagement__title">System Engagement</h1>
         </div>
     </section>
 
-    <!-- Main Content -->
+    <!-- Breadcrumbs -->
+    <div class="page-wrapper" style="padding: 20px 80px 0;">
+        <p class="breadcrumbs">Home / Programs / <span>System Engagement</span></p>
+    </div>
+
+    <!-- Main Content with Tabs -->
     <section class="homepage-section" style="padding: 3rem 0; background: white;">
-        <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px;">
-            <div style="display: flex; gap: 100px; margin-bottom: 3rem;">
-                <div style="flex: 0 0 600px;">
-                    <h2 style="font-family: var(--font-heading); font-size: 42px; color: #353535; margin-bottom: 1.5rem;">About System Engagement</h2>
-                    <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.85; margin-bottom: 1.5rem;">System Engagement works to improve policies, practices, and systems that impact Colorado's deaf, hard of hearing, and deafblind communities. We collaborate with state agencies, organizations, and institutions to ensure accessibility, equity, and inclusion.</p>
-                    <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.85; margin-bottom: 1.5rem;">Through policy development, training, consultation, and advocacy, we help create systemic change that benefits our communities.</p>
+        <div class="page-wrapper">
+            <div style="display: flex; gap: 130px; align-items: flex-start;">
+                <!-- Left Sidebar Navigation (Tabs) -->
+                <div style="flex: 0 0 413px;">
+                    <div class="program-sidebar-nav">
+                        <div class="system-engagement-tab-button active" data-tab="system-engagement">
+                            System Engagement
+                        </div>
+                        <div class="system-engagement-tab-button" data-tab="grants">
+                            Grants
+                        </div>
+                        <a href="../programs.html" class="program-sidebar-nav__item program-sidebar-nav__item--back">
+                            ← Back to Programs
+                        </a>
+                    </div>
                 </div>
+
+                <!-- Main Content Area -->
                 <div style="flex: 1;">
-                    <img src="../images/card-system-engagement.jpg" alt="System engagement and policy work" style="width: 100%; height: auto; border-radius: var(--radius-card);">
-                </div>
-            </div>
+                    <!-- System Engagement Tab Content -->
+                    <div id="system-engagement" class="system-engagement-tab-content active">
+                        <div style="display: flex; flex-direction: column; gap: 40px;">
+                            <div>
+                                <h2 class="section-title">System Engagement</h2>
+                                <p class="section-intro">System Engagement is the work we do with various communities, agencies, organizations and individuals that are interested in collaborating to elevate the priorities and needs of the deaf, hard of hearing, and deafblind communities. System Engagement includes work on existing projects, exploration of potential opportunities, and piloting initiatives. Some of our programs such as support service providers, Colorado Early Hearing Detection and Intervention, and Rural Communication Access Services started out as System Engagement projects!</p>
+                            </div>
 
-            <div style="background: #f9fafb; padding: 30px; border-radius: var(--radius-card); margin-bottom: 2rem;">
-                <h3 style="font-family: var(--font-heading); font-size: 26px; color: #353535; margin-bottom: 1rem;">What We Do</h3>
-                <ul style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.85; margin-left: 1.5rem;">
-                    <li style="margin-bottom: 0.75rem;">Work with state agencies to improve accessibility and inclusion</li>
-                    <li style="margin-bottom: 0.75rem;">Develop and advocate for policies that benefit our communities</li>
-                    <li style="margin-bottom: 0.75rem;">Provide consultation and technical assistance</li>
-                    <li style="margin-bottom: 0.75rem;">Collaborate with organizations and institutions</li>
-                    <li style="margin-bottom: 0.75rem;">Monitor compliance with accessibility laws and regulations</li>
-                </ul>
-            </div>
+                            <div class="contact-email-box">
+                                <h5 class="contact-email-box__title">Contact Email</h5>
+                                <p class="contact-email-box__email">Email: <a href="mailto:outreach.cddhhdb@state.co.us">outreach.cddhhdb@state.co.us</a></p>
+                            </div>
 
-            <div style="background: white; border: 1px solid #e5e7eb; border-radius: var(--radius-card); padding: 30px; margin-bottom: 2rem;">
-                <h3 style="font-family: var(--font-heading); font-size: 26px; color: #353535; margin-bottom: 1rem;">Policy Areas</h3>
-                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.85; margin-bottom: 1rem;">We work across multiple policy areas, including:</p>
-                <ul style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.85; margin-left: 1.5rem;">
-                    <li style="margin-bottom: 0.75rem;">Accessibility and accommodation policies</li>
-                    <li style="margin-bottom: 0.75rem;">Communication access requirements</li>
-                    <li style="margin-bottom: 0.75rem;">Education and early intervention</li>
-                    <li style="margin-bottom: 0.75rem;">Healthcare access and equity</li>
-                    <li style="margin-bottom: 0.75rem;">Employment and workforce development</li>
-                    <li style="margin-bottom: 0.75rem;">Emergency preparedness and response</li>
-                </ul>
-            </div>
+                            <div>
+                                <h2 class="section-title">Enterprise Board and Commission Members</h2>
+                                <div style="display: flex; gap: 20px; margin-bottom: 30px;">
+                                    <div style="flex: 1; padding: 20px; background: white; border-radius: var(--radius-card); box-shadow: var(--shadow-card); text-align: center;">
+                                        <h4 class="section-sub-subtitle">Enterprise Board Members</h4>
+                                    </div>
+                                    <div style="flex: 1; padding: 20px; background: white; border-radius: var(--radius-card); box-shadow: var(--shadow-card); text-align: center;">
+                                        <h4 class="section-sub-subtitle">Commissioners</h4>
+                                    </div>
+                                </div>
+                                <p>You can contact the commissioners at <a href="mailto:commission.cddhhdb@state.co.us">commission.cddhhdb@state.co.us</a></p>
+                                
+                                <h3 class="section-subtitle">Enterprise Board</h3>
+                                <p>House Bill 25-1154 created a Communication Services for People with Disabilities Enterprise. The enterprise is a type 1 entity (has rulemaking authority and sets fees) and is administered by an enterprise board, which was established on June 30, 2025. The board has up to seven governor-appointed members who serve staggered three-year terms. Members may not serve more than two consecutive terms.</p>
+                                <p>Email: <a href="mailto:enterprise.cddhhdb@state.co.us">enterprise.cddhhdb@state.co.us</a></p>
+                                <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 30px;">
+                                    <a href="#" class="btn btn-secondary">Meeting Agendas</a>
+                                    <a href="#" class="btn btn-secondary">Meeting Minutes</a>
+                                </div>
 
-            <div style="background: #f9fafb; padding: 30px; border-radius: var(--radius-card);">
-                <h3 style="font-family: var(--font-heading); font-size: 26px; color: #353535; margin-bottom: 1rem;">Get Involved</h3>
-                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.85; margin-bottom: 1.5rem;">Interested in learning more about System Engagement or need consultation on accessibility and inclusion? Contact our team.</p>
-                <div style="display: flex; gap: 20px; flex-wrap: wrap;">
-                    <a href="mailto:system.engagement@state.co.us" class="btn btn-primary">Email System Engagement</a>
-                    <a href="tel:+1-303-866-4824" class="btn btn-secondary" style="border: 1px solid #001970; color: #001970; background: transparent; padding: 10px 20px; text-decoration: none; border-radius: 2px; display: inline-block; text-transform: capitalize; font-weight: 600;">Call Us</a>
+                                <h4 class="section-sub-subtitle" style="margin-top: 40px;">Board Members</h4>
+                                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 20px;">
+                                    <!-- Enterprise Board member cards - placeholder for now -->
+                                    <div class="team-member-card">
+                                        <div class="team-member-card__image">
+                                            <p style="color: var(--color-text-gray);">Photo</p>
+                                        </div>
+                                        <div class="team-member-card__body">
+                                            <p class="team-member-card__name">VACANT</p>
+                                            <p class="team-member-card__term">First term expires July 1, 2026</p>
+                                        </div>
+                                    </div>
+                                    <!-- Additional board member cards would go here -->
+                                </div>
+
+                                <h3 class="section-subtitle" style="margin-top: 40px;">Commissioners</h3>
+                                <p>This advisory council is required by statute. As stated in section 26-21-104(1), C.R.S. the commission, along with the division, shall advise the enterprise and state agencies regarding the provision of services and resources for the deaf, hard of hearing, and deafblind communities. All seven members are governor-appointed with the following membership requirements:</p>
+                                <ul>
+                                    <li>A member who is deaf</li>
+                                    <li>A member who is hard of hearing</li>
+                                    <li>A member who is a professional working with individuals in the DHHDB communities</li>
+                                    <li>A member who is a parent of a DHHDB person</li>
+                                    <li>A member who is late-deafened</li>
+                                    <li>A member who is a communication access services provider for DHHDB consumers</li>
+                                    <li>A member who is deafblind</li>
+                                </ul>
+                                <p>Email: <a href="mailto:commission.cddhhdb@state.co.us">commission.cddhhdb@state.co.us</a></p>
+                                <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 30px;">
+                                    <a href="#" class="btn btn-secondary">Meeting Agendas</a>
+                                    <a href="#" class="btn btn-secondary">Meeting Minutes</a>
+                                </div>
+
+                                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 30px;">
+                                    <!-- Commissioner cards - placeholder for now -->
+                                    <div class="team-member-card">
+                                        <div class="team-member-card__image">
+                                            <p style="color: var(--color-text-gray);">Photo</p>
+                                        </div>
+                                        <div class="team-member-card__body">
+                                            <p class="team-member-card__name">Dr. Julie Basler</p>
+                                            <p class="team-member-card__role">Represents: Hard of Hearing</p>
+                                            <p class="team-member-card__term">First term expires July 1, 2026</p>
+                                        </div>
+                                    </div>
+                                    <div class="team-member-card">
+                                        <div class="team-member-card__image">
+                                            <p style="color: var(--color-text-gray);">Photo</p>
+                                        </div>
+                                        <div class="team-member-card__body">
+                                            <p class="team-member-card__name">Jill Bradshaw</p>
+                                            <p class="team-member-card__role">Represents: Parents</p>
+                                            <p class="team-member-card__term">First term expires July 1, 2028</p>
+                                        </div>
+                                    </div>
+                                    <div class="team-member-card">
+                                        <div class="team-member-card__image">
+                                            <p style="color: var(--color-text-gray);">Photo</p>
+                                        </div>
+                                        <div class="team-member-card__body">
+                                            <p class="team-member-card__name">Rebecca Herr</p>
+                                            <p class="team-member-card__role">Represents: Late-Deafened</p>
+                                            <p class="team-member-card__term">Second term expires July 1, 2028</p>
+                                        </div>
+                                    </div>
+                                    <div class="team-member-card">
+                                        <div class="team-member-card__image">
+                                            <p style="color: var(--color-text-gray);">Photo</p>
+                                        </div>
+                                        <div class="team-member-card__body">
+                                            <p class="team-member-card__name">Jennifer Hills</p>
+                                            <p class="team-member-card__role">Represents: Professionals</p>
+                                            <p class="team-member-card__term">First term expires July 1, 2028</p>
+                                        </div>
+                                    </div>
+                                    <div class="team-member-card">
+                                        <div class="team-member-card__image">
+                                            <p style="color: var(--color-text-gray);">Photo</p>
+                                        </div>
+                                        <div class="team-member-card__body">
+                                            <p class="team-member-card__name">Jordann Hoelzel</p>
+                                            <p class="team-member-card__role">Represents: Auxiliary Service Providers</p>
+                                            <p class="team-member-card__term">First term expires July 1, 2026</p>
+                                        </div>
+                                    </div>
+                                    <div class="team-member-card">
+                                        <div class="team-member-card__image">
+                                            <p style="color: var(--color-text-gray);">Photo</p>
+                                        </div>
+                                        <div class="team-member-card__body">
+                                            <p class="team-member-card__name">VACANT</p>
+                                            <p class="team-member-card__role">Represents: DeafBlind</p>
+                                            <p class="team-member-card__term">First term expires July 1, 2026</p>
+                                        </div>
+                                    </div>
+                                    <div class="team-member-card" style="margin: 0 auto;">
+                                        <div class="team-member-card__image">
+                                            <p style="color: var(--color-text-gray);">Photo</p>
+                                        </div>
+                                        <div class="team-member-card__body">
+                                            <p class="team-member-card__name">VACANT</p>
+                                            <p class="team-member-card__role">Represents: Deaf</p>
+                                            <p class="team-member-card__term">First term expires July 1, 2026</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h2 class="section-title">Meeting Materials</h2>
+                                <p>The Division facilitates a variety of advisory councils and groups. All meetings are open to the public and posted at least 24 hours in advance. You can find information about each group as well as agendas and minutes for each.</p>
+                            </div>
+
+                            <div>
+                                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
+                                    <div class="advisory-group-card">
+                                        <h4>ASL Signing Community Advisory Group</h4>
+                                        <p>The ASL Signing Community Advisory Group is made up of community members that share the lived experience of using sign language to communicate and navigate their environment.</p>
+                                        <div class="card-buttons">
+                                            <a href="#" class="btn btn-secondary">Meeting Agendas</a>
+                                            <a href="#" class="btn btn-secondary">Meeting Minutes</a>
+                                        </div>
+                                    </div>
+                                    <div class="advisory-group-card">
+                                        <h4>Colorado Daylight Partnership</h4>
+                                        <p>Co-led by Wellpower, the Colorado Daylight Partnership assists local community health centers throughout Colorado in enhancing the services they offer to the deaf, hard of hearing, and deafblind communities.</p>
+                                        <div class="card-buttons">
+                                            <a href="#" class="btn btn-secondary">Meeting Agendas</a>
+                                            <a href="#" class="btn btn-secondary">Meeting Minutes</a>
+                                        </div>
+                                    </div>
+                                    <div class="advisory-group-card">
+                                        <h4>Community Intervener Program Advisory Group</h4>
+                                        <p>The Community Intervener Program Advisory Group is made up of individuals who participate in the CIP, including family members, interveners, community members, and deafblind individuals. The group meets bimonthly to advise the division on how to best meet the needs of deafblind children and adults.</p>
+                                        <div class="card-buttons">
+                                            <a href="#" class="btn btn-secondary">Meeting Agendas</a>
+                                            <a href="#" class="btn btn-secondary">Meeting Minutes</a>
+                                        </div>
+                                    </div>
+                                    <div class="advisory-group-card">
+                                        <h4>DeafBlind Advisory Council (DBAC)</h4>
+                                        <p>The DeafBlind Advisory Council (previously encoded in statute and known as the DeafBlind Citizens Council) has seven members who advise the division on deafblind needs and priorities.</p>
+                                        <div class="card-buttons">
+                                            <a href="#" class="btn btn-secondary">Meeting Agendas</a>
+                                            <a href="#" class="btn btn-secondary">Meeting Minutes</a>
+                                        </div>
+                                    </div>
+                                    <div class="advisory-group-card">
+                                        <h4>Hard of Hearing Advisory Group</h4>
+                                        <p>The hard of hearing group is made up of community members that share the lived experience of using spoken language and listening technologies to navigate their environment.</p>
+                                        <div class="card-buttons">
+                                            <a href="#" class="btn btn-secondary">Meeting Agendas</a>
+                                            <a href="#" class="btn btn-secondary">Meeting Minutes</a>
+                                        </div>
+                                    </div>
+                                    <div class="advisory-group-card">
+                                        <h4>Legal Community Access Services Advisory Group</h4>
+                                        <p>The LCAS Advisory Group reviews program rules and procedures, and makes recommendations to the division.</p>
+                                        <div class="card-buttons">
+                                            <a href="#" class="btn btn-secondary">Meeting Agendas</a>
+                                            <a href="#" class="btn btn-secondary">Meeting Minutes</a>
+                                        </div>
+                                    </div>
+                                    <div class="advisory-group-card">
+                                        <h4>Professionals Supporting DHHDB Individuals</h4>
+                                        <p>Professionals Supporting DHHDB Individuals is an organizational resource network of professionals that serve deaf, hard of hearing, and deafblind Coloradans. Members collaborate, exchange resources, and share organizational updates with one another. This group was formerly known as Advocacy Coalition for Equality (ACE).</p>
+                                        <div class="card-buttons">
+                                            <a href="#" class="btn btn-secondary">Meeting Agendas</a>
+                                            <a href="#" class="btn btn-secondary">Meeting Minutes</a>
+                                        </div>
+                                    </div>
+                                    <div class="advisory-group-card">
+                                        <h4>Rural Communication Access Services Advisory Group</h4>
+                                        <p>The RCAS Advisory Group is a five-member group that advises the division on the priorities and specific needs of deaf, hard of hearing, and deafblind people living in rural areas of Colorado.</p>
+                                        <div class="card-buttons">
+                                            <a href="#" class="btn btn-secondary">Meeting Agendas</a>
+                                            <a href="#" class="btn btn-secondary">Meeting Minutes</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="background: white; padding: 20px; border-radius: var(--radius-card); box-shadow: var(--shadow-card);">
+                                <h3 class="section-subtitle">Interested in joining?</h3>
+                                <p>If you are interested in joining any listed board, commission or advisory group, please reach out to <a href="mailto:outreach.cddhhdb@state.co.us">outreach.cddhhdb@state.co.us</a>.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Grants Tab Content -->
+                    <div id="grants" class="system-engagement-tab-content">
+                        <div style="display: flex; flex-direction: column; gap: 40px;">
+                            <div>
+                                <h2 class="section-title">Grant Program</h2>
+                                <p>The Grant Program was created by the Colorado legislature, and grant recipients are selected based on the recommendations of the division's Grant Program Committee. Priorities for grant funding include:</p>
+                                <ul>
+                                    <li>Community-based planning to improve coordination and access to services</li>
+                                    <li>Start-up programs that are currently lacking at the state level</li>
+                                    <li>Support for existing services and programs</li>
+                                    <li>Communication or environmental access services (for exceptional cases, as this funding is not intended to supplant organizations' ADA obligations), and</li>
+                                    <li>Other projects that meet the overall purpose of the grant program, as determined by the grant selection subcommittee.</li>
+                                </ul>
+                                <p><strong>NEW!</strong> Starting in the state fiscal year 2025-2026 (July 1, 2025, to June 30, 2026), the total amount of funding available to grant applicants is $50,000. Organizations are no longer limited to a single grant of $9,999 - instead, organizations may apply for funding in any amount up to $50,000.</p>
+                            </div>
+
+                            <div>
+                                <h3 class="section-subtitle">Eligibility and Timeline</h3>
+                                
+                                <h4 class="section-sub-subtitle">Eligibility</h4>
+                                <p>Organizations eligible to apply for funding are identified in statute (C.R.S. §§ 26-21-107.7) and are strictly limited to:</p>
+                                <ul>
+                                    <li>private nonprofit or not-for-profit organizations</li>
+                                    <li>local governments (municipal, county, etc.)</li>
+                                    <li>state agencies</li>
+                                    <li>state-operated programs</li>
+                                </ul>
+
+                                <h4 class="section-sub-subtitle">Timeline</h4>
+                                <table class="timeline-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Annual Deadlines</th>
+                                            <th>Event</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>May 1</td>
+                                            <td>Application link available</td>
+                                        </tr>
+                                        <tr>
+                                            <td>June 30</td>
+                                            <td>Application deadline</td>
+                                        </tr>
+                                        <tr>
+                                            <td>July 15</td>
+                                            <td>Grant Recipient Reports due for past year</td>
+                                        </tr>
+                                        <tr>
+                                            <td>July 31</td>
+                                            <td>Subcommittee reviews all applications and makes recommendations to the Division</td>
+                                        </tr>
+                                        <tr>
+                                            <td>September 1</td>
+                                            <td>Award announcements</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div>
+                                <h3 class="section-subtitle">Application Packet</h3>
+                                <p>All grant materials are available via Vendor Self Service.</p>
+                            </div>
+
+                            <div>
+                                <h3 class="section-subtitle">This Year Grant Awardees</h3>
+                                <h4 class="section-sub-subtitle">Fiscal Year 24-25 Grant Awardees</h4>
+                                <p>A total of ten applications were considered for the Fiscal Year 24-25 grant application cycle, totaling $92,690. Five applications were approved for funding, totaling $49,945.</p>
+
+                                <div class="grant-awardee-card">
+                                    <h4>Colorado Cross Disability Coalition</h4>
+                                    <p class="grant-amount">Support for the DeafBlind Action Team $9,999</p>
+                                    <p>This project will support a new functional deafblind-led group, the DeafBlind Action Team (DBAT), to promote awareness of the available resources and services, i.e., Medicaid waivers, facilitate accessible webinars and in-person events, and enhance participants' involvement in government. Costs will include facilitation of the webinars and in-person events, as well as accommodations. Support will be provided to DBAT by the Colorado Cross-Disability Coalition. <a href="#">Visit the Colorado Cross Disability Coalition online</a></p>
+                                </div>
+
+                                <div class="grant-awardee-card">
+                                    <h4>Deaf Overcoming Violence through Empowerment</h4>
+                                    <p class="grant-amount">Direct Victim Advocacy Program Sustainability $9,999</p>
+                                    <p>This funding will provide Deaf Overcoming Violence through Empowerment (DOVE) partial sustainability for their direct victim advocacy program with its Emergency Victim Assistance funding. The Colorado Office of Victims of Crime, which has been funding DOVE for this program, has been preparing for a 45% cut in federal funding in 2025. The Emergency Victim Assistance includes but is not limited to moving expenses, rental assistance, emergency hotel stays, utility assistance, etc. <a href="#">Visit DOVE online</a></p>
+                                </div>
+
+                                <div class="grant-awardee-card">
+                                    <h4>Rocky Mountain Deaf School</h4>
+                                    <p class="grant-amount">Operations of the Toddler Program $9,999</p>
+                                    <p>The Rocky Mountain Deaf School (RMDS) Toddler Program will continue to offer personalized support and American Sign Language (ASL) resources to families who have deaf or hard of hearing children ages birth through three. The activities include development of ASL early literacy videos for take-home activities, literacy-based programming for families at home, connection with deaf community, and promotion of the Toddler Program through dissemination of printed materials and revised web page regarding the program. <a href="#">Visit the Rocky Mountain Deaf School online</a></p>
+                                </div>
+
+                                <div class="grant-awardee-card">
+                                    <h4>The Resource Exchange</h4>
+                                    <p class="grant-amount">Early Intervention Programming for Deaf and Hard of Hearing Infants and Toddlers $9,949</p>
+                                    <p>The main objectives of the Resource Exchange's grant project will be to 1) build capacity of the early intervention providers/facilitators who work with children with hearing differences ages birth through three, 2) make American Sign Language training available to families, and 3) purchase and disseminate deaf and hard of hearing-specific resources for deaf and hard of hearing infants and toddlers. <a href="#">Visit the Resource Exchange online</a></p>
+                                </div>
+
+                                <div class="grant-awardee-card">
+                                    <h4>Your Hearing Dog, Inc.</h4>
+                                    <p class="grant-amount">Start-up Dog Training $9,999</p>
+                                    <p>This funding opportunity will ensure the start-up operation of a new service dog business, Your Hearing Dog, Inc. (YHD). This will partially fund the training of YHD's initial hearing service dog with a hearing dog from a breeder and a qualified local dog trainer. <a href="#">Visit Your Hearing Dog, Inc. online</a></p>
+                                </div>
+
+                                <div style="margin-top: 30px;">
+                                    <a href="#" class="btn btn-secondary">View Past Grant Winners</a>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h3 class="section-subtitle">Grants Program Contact:</h3>
+                                <p>Email: <a href="mailto:grants.cddhhdb@state.co.us">grants.cddhhdb@state.co.us</a></p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -101,68 +590,90 @@
 
     <!-- Contact Band -->
     <section id="contact" class="homepage-section--contact">
-        <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px;">
-            <div class="contact-band" style="display: flex; justify-content: space-between; align-items: center; gap: 2rem;">
+        <div class="page-wrapper">
+            <div class="contact-band">
                 <div class="contact-band__content">
-                    <h2 class="contact-band__title" style="font-family: var(--font-heading); font-size: var(--font-size-h2); color: white; margin-bottom: 1rem;">Need help or have a question?</h2>
-                    <p class="contact-band__summary" style="font-size: var(--font-size-body); color: rgba(255,255,255,0.9);">We're here to help. Reach out to our team for support, information, or to get connected with resources.</p>
+                    <h2 class="contact-band__title">Need help or have a question?</h2>
+                    <p class="contact-band__summary">We're here to help. Reach out to our team for support, information, or to get connected with resources.</p>
                 </div>
-                <div class="contact-band__actions" style="display: flex; flex-direction: column; gap: 0.5rem;">
-                    <a href="tel:+1-303-866-4824" class="contact-band__phone" style="display: flex; align-items: center; gap: 8px; color: white; text-decoration: none;">
-                        <img src="../images/icon-phone.svg" alt="Phone icon" style="width: 20px; height: 20px;">
-                        303-866-4824
-                    </a>
-                    <a href="mailto:office.cddhhdb@state.co.us" class="contact-band__email" style="display: flex; align-items: center; gap: 8px; color: white; text-decoration: none; margin-bottom: 1rem;">
-                        <img src="../images/icon-mail.svg" alt="Email icon" style="width: 20px; height: 20px;">
-                        office.cddhhdb@state.co.us
-                    </a>
-                    <a href="../index.html#contact" class="btn btn-primary">Contact Us</a>
+                <div class="contact-band__actions">
+                    <a href="../index.html#contact-form" class="btn btn-primary">Contact Us</a>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="cdrd-footer" style="background: white; padding: 3rem 0 1rem;">
-        <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px;">
-            <div class="cdrd-footer-content" style="display: flex; gap: 136px; align-items: flex-start; margin-bottom: 1.5rem; flex-wrap: wrap;">
+    <footer class="cdrd-footer">
+        <div class="page-wrapper">
+            <div class="cdrd-footer-content">
                 <div class="cdrd-footer-logo">
-                    <img src="../images/logo-cddhhdb-horizontal.png" alt="CDDHHDB Logo" style="max-width: 480px; height: auto;">
+                    <img src="../images/logo-cddhhdb-horizontal.png" alt="CDDHHDB Logo">
                 </div>
-                <div class="cdrd-footer-contact" style="display: flex; flex-direction: column; gap: 26px; width: 320px;">
-                    <h5 style="margin: 0; font-family: var(--font-heading); font-size: var(--font-size-h5); color: var(--color-text-primary);">Contact Us</h5>
-                    <div class="cdrd-footer-contact-item" style="display: flex; gap: 10px; align-items: center;">
-                        <img src="../images/icon-phone.svg" alt="Phone icon" style="width: 16px; height: 16px;">
-                        <a href="tel:+1-303-866-4824" style="color: var(--color-text-gray); text-decoration: none;">303-866-4824</a>
+                <div class="cdrd-footer-contact">
+                    <h5>Contact Us</h5>
+                    <div class="cdrd-footer-contact-item">
+                        <img src="../images/icon-mail.svg" alt="Email icon">
+                        <a href="mailto:office.cddhhdb@state.co.us">office.cddhhdb@state.co.us</a>
                     </div>
-                    <div class="cdrd-footer-contact-item" style="display: flex; gap: 10px; align-items: center;">
-                        <img src="../images/icon-mail.svg" alt="Email icon" style="width: 16px; height: 16px;">
-                        <a href="mailto:office.cddhhdb@state.co.us" style="color: var(--color-text-gray); text-decoration: none;">office.cddhhdb@state.co.us</a>
+                    <div class="cdrd-footer-contact-item">
+                        <img src="../images/icon-phone.svg" alt="Phone icon">
+                        <p>720-457-3679</p>
+                    </div>
+                    <div class="cdrd-footer-contact-item">
+                        <img src="../images/icon-location.svg" alt="Location icon">
+                        <p>1575 Sherman Street, Denver, CO 80203</p>
+                    </div>
+                    <div class="cdrd-footer-contact-item">
+                        <img src="../images/icon-fax.svg" alt="Fax icon">
+                        <p>303-866-4831</p>
+                    </div>
+                    <div class="cdrd-footer-socials">
+                        <a href="https://facebook.com/cddhhdb" aria-label="Facebook"><img src="../images/icon-facebook.svg" alt="Facebook"></a>
+                        <a href="https://linkedin.com/cddhhdb" aria-label="LinkedIn"><img src="../images/icon-linkedin.svg" alt="LinkedIn"></a>
+                        <a href="https://instagram.com/cddhhdb" aria-label="Instagram"><img src="../images/icon-instagram.svg" alt="Instagram"></a>
+                        <a href="https://youtube.com/cddhhdb" aria-label="YouTube"><img src="../images/icon-youtube.svg" alt="YouTube"></a>
                     </div>
                 </div>
-                <div class="cdrd-footer-links" style="display: flex; flex-direction: column; gap: 14px; width: 280px;">
-                    <a href="../about-us.html" style="color: var(--color-text-primary); text-decoration: none;">About Us</a>
-                    <a href="../programs.html" style="color: var(--color-text-primary); text-decoration: none;">Programs</a>
-                    <a href="../resources.html" style="color: var(--color-text-primary); text-decoration: none;">Resources</a>
-                    <a href="../index.html#contact" style="color: var(--color-text-primary); text-decoration: none;">Contact</a>
-                </div>
-                <div class="cdrd-footer-socials" style="display: flex; gap: 20px; align-items: center;">
-                    <a href="https://facebook.com/cddhhdb" aria-label="Facebook">
-                        <img src="../images/icon-facebook.svg" alt="Facebook" style="width: 24px; height: 24px;">
-                    </a>
-                    <a href="https://youtube.com/cddhhdb" aria-label="YouTube">
-                        <img src="../images/icon-youtube.svg" alt="YouTube" style="width: 24px; height: 24px;">
-                    </a>
-                    <a href="https://instagram.com/cddhhdb" aria-label="Instagram">
-                        <img src="../images/icon-instagram.svg" alt="Instagram" style="width: 24px; height: 24px;">
-                    </a>
+                <div class="cdrd-footer-links">
+                    <a href="../about-us.html" class="cdrd-footer-link">About Us</a>
+                    <a href="../programs.html" class="cdrd-footer-link">Programs</a>
+                    <a href="../vendors.html" class="cdrd-footer-link">Vendors</a>
+                    <a href="../resources.html" class="cdrd-footer-link">Resources</a>
+                    <a href="../stay-connected.html" class="cdrd-footer-link">News</a>
+                    <a href="../service-provider-lookup.html" class="cdrd-footer-link">Service Provider Lookup</a>
+                    <a href="../resource-directory.html" class="cdrd-footer-link">Resource Directory</a>
+                    <a href="../contact.html" class="cdrd-footer-link">Contact</a>
+                    <a href="../complaints-feedback.html" class="cdrd-footer-link">Complaints & Feedback</a>
+                    <a href="../accessibility.html" class="cdrd-footer-link">Accessibility Statement</a>
                 </div>
             </div>
-            <div class="cdrd-footer-copyright" style="border-top: 1px solid var(--color-border-gray); padding: 20px 0; display: flex; justify-content: space-between;">
-                <p style="margin: 0; color: var(--color-text-gray); font-size: var(--font-size-tag);">&copy; 2025 Colorado Division for the Deaf, Hard of Hearing, and DeafBlind. All rights reserved.</p>
+            <div class="cdrd-footer-copyright">
+                <p class="cdrd-footer-copyright-text">&copy; 2023 CDDHHDB. All rights reserved.</p>
             </div>
         </div>
     </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabButtons = document.querySelectorAll('.system-engagement-tab-button');
+            const tabContents = document.querySelectorAll('.system-engagement-tab-content');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons and hide all content
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+
+                    // Add active class to clicked button
+                    this.classList.add('active');
+
+                    // Show corresponding content
+                    const targetTab = this.dataset.tab;
+                    document.getElementById(targetTab).classList.add('active');
+                });
+            });
+        });
+    </script>
 </body>
 </html>
-

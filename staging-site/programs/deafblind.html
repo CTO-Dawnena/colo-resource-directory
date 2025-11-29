@@ -5,93 +5,497 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DeafBlind Programs - Colorado Division for the Deaf, Hard of Hearing, and DeafBlind</title>
     <link rel="stylesheet" href="../css/cdrd-combined.css">
+    <style>
+        .deafblind-tab-content {
+            display: none;
+        }
+        .deafblind-tab-content.active {
+            display: block;
+        }
+        .deafblind-tab-button {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .deafblind-tab-button.active {
+            background-color: #252b69;
+            color: white;
+        }
+        .deafblind-tab-button:not(.active) {
+            background-color: white;
+            color: #393939;
+        }
+        .deafblind-tab-button:not(.active):hover {
+            background-color: #f9fafb;
+        }
+        .contact-email-box {
+            background-color: var(--color-primary-blue);
+            padding: 20px 40px;
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+            color: white;
+        }
+        .contact-email-box__title {
+            font-family: var(--font-heading);
+            font-size: var(--font-size-h5);
+            color: white;
+            margin: 0 0 20px 0;
+            text-transform: capitalize;
+        }
+        .contact-email-box__email {
+            font-family: var(--font-body);
+            font-size: var(--font-size-body);
+            color: white;
+            margin: 0;
+        }
+        .contact-email-box__email a {
+            color: white;
+            text-decoration: underline;
+        }
+        .breadcrumbs {
+            font-family: var(--font-body);
+            font-size: 12px;
+            color: var(--color-text-gray);
+            margin: 0;
+        }
+        .breadcrumbs a {
+            color: var(--color-text-gray);
+            text-decoration: none;
+        }
+        .breadcrumbs span {
+            color: var(--color-primary-blue);
+        }
+        .provider-card {
+            background: white;
+            padding: 20px;
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            height: 220px;
+            justify-content: flex-end;
+        }
+        .provider-card h3 {
+            font-family: var(--font-heading);
+            font-size: var(--font-size-h5);
+            color: var(--color-text-primary);
+            margin: 0;
+        }
+        .provider-card p {
+            font-family: var(--font-body);
+            font-size: 14px;
+            color: var(--color-primary-blue);
+            margin: 0;
+        }
+        .provider-card .provider-contact {
+            font-family: var(--font-body);
+            font-size: 12px;
+            color: var(--color-text-dark-gray);
+            margin: 0;
+        }
+        .provider-card .provider-contact a {
+            color: var(--color-text-dark-gray);
+            text-decoration: underline;
+        }
+        .pagination {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(37, 43, 105, 0.15);
+        }
+        .pagination-button {
+            padding: 8px 12px;
+            border: none;
+            background: transparent;
+            color: var(--color-text-gray);
+            font-family: var(--font-body);
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .pagination-button.active {
+            color: var(--color-primary-blue);
+            font-weight: var(--font-weight-bold);
+        }
+        .pagination-button:hover {
+            color: var(--color-primary-blue);
+        }
+    </style>
 </head>
 <body>
     <!-- Header -->
     <header class="cdrd-header-wrapper">
         <!-- Top Bar -->
         <div class="cdrd-header-top">
-            <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px; display: flex; justify-content: space-between; align-items: center; width: 100%;">
-                <div style="display: flex; gap: 30px; align-items: center;">
-                    <div style="display: flex; gap: 10px; align-items: center;">
-                        <img src="../images/icon-phone.svg" alt="Phone icon" style="width: 16px; height: 16px;">
-                        <p style="margin: 0; color: white; font-size: 12px; font-weight: 500;">Call us : 720-457-3679</p>
+            <div class="page-wrapper">
+                <div class="cdrd-header-contact-info">
+                    <div class="cdrd-header-contact-item">
+                        <img src="../images/icon-phone.svg" alt="Phone icon">
+                        <p>Call us : 720-457-3679</p>
                     </div>
-                    <div style="display: flex; gap: 10px; align-items: center;">
-                        <img src="../images/icon-mail.svg" alt="Email icon" style="width: 16px; height: 16px;">
-                        <p style="margin: 0; color: white; font-size: 12px; font-weight: 500;">Email us : office.cddhhdb@state.co.us</p>
+                    <div class="cdrd-header-contact-item">
+                        <img src="../images/icon-mail.svg" alt="Email icon">
+                        <p>Email us : office.cddhhdb@state.co.us</p>
                     </div>
                 </div>
             </div>
         </div>
         <!-- Main Header -->
         <div class="cdrd-header">
-            <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px; display: flex; justify-content: space-between; align-items: center; width: 100%;">
-                <a href="../index.html" class="cdrd-header__logo" style="text-decoration: none;">
-                    <img src="../images/logo-cddhhdb-horizontal.png" alt="CDDHHDB Logo" style="max-height: 45px; width: auto;">
+            <div class="page-wrapper">
+                <a href="../index.html" class="cdrd-header__logo">
+                    <img src="../images/logo-cddhhdb-horizontal.png" alt="CDDHHDB Logo">
                 </a>
-                <nav class="cdrd-header__nav" style="display: flex; gap: 40px; align-items: center;">
-                    <a href="../programs.html" Programs</a>
-                    <a href="../about-us.html" About us</a>
-                    <a href="../vendors.html" Vendors</a>
-                    <a href="../resources.html" Resources</a>
-                    <a href="../index.html#find-provider" Find Service Provider</a>
-                    <a href="../index.html#directory" Directory</a>
+                <nav class="cdrd-header__nav">
+                    <a href="../programs.html" class="active">Programs</a>
+                    <a href="../about-us.html">About us</a>
+                    <a href="../vendors.html">Vendors</a>
+                    <a href="../resources.html">Resources</a>
+                    <a href="../index.html#find-provider">Find Service Provider</a>
+                    <a href="../index.html#directory">Directory</a>
                 </nav>
             </div>
         </div>
     </header>
 
     <!-- Hero Section -->
-    <section class="cdrd-hero" style="background-image: url('../images/hero-tem.jpg');">
-        <div class="cdrd-hero__content" style="max-width: 1280px; margin: 0 auto; padding: 0 80px;">
-            <h1 class="cdrd-hero-title">DeafBlind Programs</h1>
-            <p class="cdrd-hero-summary">Specialized services and support for Coloradans who are deafblind, including SSP services, training, and community connections.</p>
+    <section class="cdrd-hero-deafblind">
+        <div class="cdrd-hero-deafblind__image"></div>
+        <div class="cdrd-hero-deafblind__overlay"></div>
+        <div class="cdrd-hero-deafblind__content">
+            <h1 class="cdrd-hero-deafblind__title">DeafBlind Programs</h1>
         </div>
     </section>
 
-    <!-- Main Content -->
+    <!-- Breadcrumbs -->
+    <div class="page-wrapper" style="padding: 20px 80px 0;">
+        <p class="breadcrumbs">Home / Services / <span>DeafBlind Services</span></p>
+    </div>
+
+    <!-- Main Content with Tabs -->
     <section class="homepage-section" style="padding: 3rem 0; background: white;">
-        <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px;">
-            <div style="display: flex; gap: 100px; margin-bottom: 3rem;">
-                <div style="flex: 0 0 600px;">
-                    <h2 style="font-family: var(--font-heading); font-size: 42px; color: #353535; margin-bottom: 1.5rem;">About DeafBlind Programs</h2>
-                    <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.85; margin-bottom: 1.5rem;">Our DeafBlind Programs provide specialized services and support for Coloradans who are deafblind. We recognize that deafblindness is a unique experience that requires specialized approaches to communication, access, and support.</p>
-                    <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.85; margin-bottom: 1.5rem;">We work to ensure that deafblind individuals have access to the services, resources, and community connections they need to live full, independent lives.</p>
+        <div class="page-wrapper">
+            <div style="display: flex; gap: 130px; align-items: flex-start;">
+                <!-- Left Sidebar Navigation (Tabs) -->
+                <div style="flex: 0 0 413px;">
+                    <div class="program-sidebar-nav">
+                        <div class="deafblind-tab-button active" data-tab="cip">
+                            Community Intervener Program
+                        </div>
+                        <div class="deafblind-tab-button" data-tab="spl">
+                            Service Provider Lookup
+                        </div>
+                        <div class="deafblind-tab-button" data-tab="ssp-om">
+                            SSP / O&M Guidelines
+                        </div>
+                        <a href="../programs.html" class="program-sidebar-nav__item program-sidebar-nav__item--back">
+                            ← Back to Programs
+                        </a>
+                    </div>
                 </div>
+
+                <!-- Main Content Area -->
                 <div style="flex: 1;">
-                    <img src="../images/card-deafblind-programs.jpg" alt="DeafBlind individual receiving support and services" style="width: 100%; height: auto; border-radius: var(--radius-card);">
-                </div>
-            </div>
+                    <!-- Community Intervener Program Tab Content -->
+                    <div id="cip" class="deafblind-tab-content active">
+                        <div style="display: flex; flex-direction: column; gap: 40px;">
+                            <div>
+                                <h2 class="section-title">DeafBlind Programs</h2>
+                                <p class="section-intro">Our DeafBlind programs help individuals gain equitable access to information in their environment and everyday life.</p>
+                                <ul>
+                                    <li><strong>Community Interveners</strong> provide ongoing communication and access support to help build connections and understanding.</li>
+                                    <li><strong>Orientation & Mobility (O&M) Specialists</strong> teach safe and independent travel skills.</li>
+                                    <li><strong>Support Service Providers (SSPs)</strong> assist with communication and environmental information during community activities.</li>
+                                </ul>
+                            </div>
 
-            <div style="background: #f9fafb; padding: 30px; border-radius: var(--radius-card); margin-bottom: 2rem;">
-                <h3 style="font-family: var(--font-heading); font-size: 26px; color: #353535; margin-bottom: 1rem;">Services We Provide</h3>
-                <ul style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.85; margin-left: 1.5rem;">
-                    <li style="margin-bottom: 0.75rem;"><strong>Support Service Providers (SSPs):</strong> Trained SSPs provide visual and environmental information, communication support, and assistance with daily activities</li>
-                    <li style="margin-bottom: 0.75rem;"><strong>DeafBlind Interpreting:</strong> Specialized interpreting services for deafblind individuals</li>
-                    <li style="margin-bottom: 0.75rem;"><strong>Training & Education:</strong> Training for individuals, families, and service providers</li>
-                    <li style="margin-bottom: 0.75rem;"><strong>Community Connections:</strong> Support groups, social events, and community activities</li>
-                    <li style="margin-bottom: 0.75rem;"><strong>Resource Navigation:</strong> Help accessing services, benefits, and resources</li>
-                </ul>
-            </div>
+                            <div class="contact-email-box">
+                                <h5 class="contact-email-box__title">Contact Email</h5>
+                                <p class="contact-email-box__email">Email: <a href="mailto:dbp.cddhhdb@state.co.us">dbp.cddhhdb@state.co.us</a></p>
+                            </div>
 
-            <div style="background: white; border: 1px solid #e5e7eb; border-radius: var(--radius-card); padding: 30px; margin-bottom: 2rem;">
-                <h3 style="font-family: var(--font-heading); font-size: 26px; color: #353535; margin-bottom: 1rem;">What is an SSP?</h3>
-                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.85; margin-bottom: 1rem;">Support Service Providers (SSPs) are trained professionals who provide visual and environmental information to deafblind individuals. SSPs help with:</p>
-                <ul style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.85; margin-left: 1.5rem;">
-                    <li style="margin-bottom: 0.75rem;">Visual and environmental description</li>
-                    <li style="margin-bottom: 0.75rem;">Communication facilitation</li>
-                    <li style="margin-bottom: 0.75rem;">Assistance with daily activities and errands</li>
-                    <li style="margin-bottom: 0.75rem;">Navigation and orientation</li>
-                </ul>
-            </div>
+                            <div>
+                                <h2 class="section-title">Community Intervener Program</h2>
+                                <p>Community Interveners work one-on-one with deafblind infants, children, and youth, and with deafblind adults who have additional intellectual or developmental disabilities. They provide consistent support with communication, social activities, and community involvement.</p>
+                                <p>Eligible deafblind individuals can receive up to 14 hours of Community Intervener Program support each month.</p>
+                                <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 30px;">
+                                    <a href="#" class="btn btn-secondary">Apply for support</a>
+                                    <a href="#" class="btn btn-secondary">Become a Community Intervener</a>
+                                </div>
+                            </div>
 
-            <div style="background: #f9fafb; padding: 30px; border-radius: var(--radius-card);">
-                <h3 style="font-family: var(--font-heading); font-size: 26px; color: #353535; margin-bottom: 1rem;">Get Connected</h3>
-                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.85; margin-bottom: 1.5rem;">To learn more about DeafBlind Programs or to request services, please contact our DeafBlind Programs coordinator.</p>
-                <div style="display: flex; gap: 20px; flex-wrap: wrap;">
-                    <a href="mailto:deafblind@state.co.us" class="btn btn-primary">Email DeafBlind Programs</a>
-                    <a href="tel:+1-303-866-4824" class="btn btn-secondary" style="border: 1px solid #001970; color: #001970; background: transparent; padding: 10px 20px; text-decoration: none; border-radius: 2px; display: inline-block; text-transform: capitalize; font-weight: 600;">Call Us</a>
+                            <div>
+                                <h3 class="section-subtitle">Who qualifies for this program?</h3>
+                                <p>Children under 22 with a documented combined vision and hearing loss, and Colorado residency. Adults over 21 with a documented combined vision and hearing loss, and Colorado residency who need assistance with:</p>
+                                <ul>
+                                    <li>Making independent decisions</li>
+                                    <li>Accessing the community independently</li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <h3 class="section-subtitle">What is a Community Intervener?</h3>
+                                <p>A community intervener is a professional who:</p>
+                                <ul>
+                                    <li>Has specialized skills and training to support the empowerment, social skill development, communication skill development, and concept development of deafblind children, youth, and adults with additional intellectual disabilities</li>
+                                    <li>Works consistently one-to-one with a deafblind individual on goals set by the individual or their family members and support team</li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <h3 class="section-subtitle">Become a Community Intervener</h3>
+                                <p>Community Interveners do WITH, not for!</p>
+                                
+                                <h4 class="section-sub-subtitle">Things community interveners do:</h4>
+                                <ul>
+                                    <li>Share visual and/or auditory information that might be missing or incomplete</li>
+                                    <li>Support the individual in developing a communication system that is accessible to them</li>
+                                    <li>Promote community integration and participation</li>
+                                    <li>Grow a trusting relationship and promote social and emotional well-being</li>
+                                </ul>
+
+                                <h4 class="section-sub-subtitle">Community Interveners are NOT for:</h4>
+                                <ul>
+                                    <li>Respite care</li>
+                                    <li>Medical care or nursing</li>
+                                    <li>Housekeeping or cleaning</li>
+                                    <li>Transportation or driving</li>
+                                    <li>Chores or errands</li>
+                                </ul>
+
+                                <h4 class="section-sub-subtitle">Community Interveners can provide access in many areas, including but not limited to:</h4>
+                                <ul>
+                                    <li>Home</li>
+                                    <li>Recreation center</li>
+                                    <li>Religious services</li>
+                                    <li>Community events</li>
+                                    <li>Physical therapy</li>
+                                    <li>Occupational therapy</li>
+                                    <li>Family outings</li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <h3 class="section-subtitle">Community Intervener Program Advisory Group</h3>
+                                <p>Interested in sharing your thoughts and helping shape the future of the Community Intervener Program? Contact us here to join the CIP Advisory Group, which meets bimonthly on Zoom.</p>
+                                <div>
+                                    <h4 class="section-sub-subtitle">Program Contact:</h4>
+                                    <p>Email: <a href="mailto:dbp.cddhhdb@state.co.us">DBP.CDDHHDB@state.co.us</a></p>
+                                    <p>Phone: 720-457-3679</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service Provider Lookup Tab Content -->
+                    <div id="spl" class="deafblind-tab-content">
+                        <div style="display: flex; flex-direction: column; gap: 40px;">
+                            <div>
+                                <h2 class="section-title">Service Provider Lookup</h2>
+                                <p>Community Interveners provide ongoing communication and access support for deafblind children and adults with additional cognitive disabilities. Orientation and Mobility specialists provide focused training on navigation skills that promote independence. Support Service Providers are vendors that assist deafblind individuals, allowing them to perform their essential daily activities. Use the spreadsheet to find a DeafBlind Programs provider that fits your needs.</p>
+                            </div>
+
+                            <div style="display: flex; gap: 50px;">
+                                <div style="flex: 1;">
+                                    <h3 class="section-subtitle">Become a DeafBlind Programs Vendor</h3>
+                                    <p>Please see our <a href="../vendors.html">Vendor page</a> for the most up-to-date information on becoming a vendor for DeafBlind Programs.</p>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h4 class="section-sub-subtitle">Viewing options</h4>
+                                <p>If you are not able to view the spreadsheet embedded on this page, <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vRubTVPhPiD6boJrHFUnfjQctOXDn0iRN8Cl8hDIcsNeVrpppjhatDf1wM-yq7pGLaa7ExMAzS1mXZk/pubhtml" target="_blank">view this Google Sheet in your browser</a> instead. This will open the spreadsheet in a new tab or window. The current window will remain open in your browser.</p>
+                            </div>
+
+                            <div>
+                                <div style="background: rgba(37, 43, 105, 0.15); padding: 20px; border-radius: var(--radius-card); margin-bottom: 20px;">
+                                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                                        <p style="font-family: var(--font-heading); font-size: var(--font-size-h5); color: var(--color-text-dark-gray); margin: 0;">Use the drop-down menu to Filter</p>
+                                        <div style="background: white; padding: 12px 20px; border-radius: var(--radius-small); display: flex; align-items: center; gap: 10px;">
+                                            <p style="margin: 0; font-family: var(--font-body); font-size: 14px; color: var(--color-text-primary);">Filter by...</p>
+                                            <img src="../images/icon-chevron-down.svg" alt="Dropdown" style="width: 9px; height: 4.5px;">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 20px;">
+                                    <!-- Provider cards will be populated dynamically or via embedded spreadsheet -->
+                                    <div class="provider-card">
+                                        <div>
+                                            <h3>Provider Name</h3>
+                                            <p>Location</p>
+                                            <p>Identity & Communication Modalities</p>
+                                        </div>
+                                        <div class="provider-contact">
+                                            <p>Email: <a href="#">Email address</a></p>
+                                            <p>Phone: (123)123-4567</p>
+                                        </div>
+                                    </div>
+                                    <div class="provider-card">
+                                        <div>
+                                            <h3>Provider Name</h3>
+                                            <p>Location</p>
+                                            <p>Identity & Communication Modalities</p>
+                                        </div>
+                                        <div class="provider-contact">
+                                            <p>Email: <a href="#">Email address</a></p>
+                                            <p>Phone: (123)123-4567</p>
+                                        </div>
+                                    </div>
+                                    <div class="provider-card">
+                                        <div>
+                                            <h3>Provider Name</h3>
+                                            <p>Location</p>
+                                            <p>Identity & Communication Modalities</p>
+                                        </div>
+                                        <div class="provider-contact">
+                                            <p>Email: <a href="#">Email address</a></p>
+                                            <p>Phone: (123)123-4567</p>
+                                        </div>
+                                    </div>
+                                    <div class="provider-card">
+                                        <div>
+                                            <h3>Provider Name</h3>
+                                            <p>Location</p>
+                                            <p>Identity & Communication Modalities</p>
+                                        </div>
+                                        <div class="provider-contact">
+                                            <p>Email: <a href="#">Email address</a></p>
+                                            <p>Phone: (123)123-4567</p>
+                                        </div>
+                                    </div>
+                                    <div class="provider-card">
+                                        <div>
+                                            <h3>Provider Name</h3>
+                                            <p>Location</p>
+                                            <p>Identity & Communication Modalities</p>
+                                        </div>
+                                        <div class="provider-contact">
+                                            <p>Email: <a href="#">Email address</a></p>
+                                            <p>Phone: (123)123-4567</p>
+                                        </div>
+                                    </div>
+                                    <div class="provider-card">
+                                        <div>
+                                            <h3>Provider Name</h3>
+                                            <p>Location</p>
+                                            <p>Identity & Communication Modalities</p>
+                                        </div>
+                                        <div class="provider-contact">
+                                            <p>Email: <a href="#">Email address</a></p>
+                                            <p>Phone: (123)123-4567</p>
+                                        </div>
+                                    </div>
+                                    <div class="provider-card">
+                                        <div>
+                                            <h3>Provider Name</h3>
+                                            <p>Location</p>
+                                            <p>Identity & Communication Modalities</p>
+                                        </div>
+                                        <div class="provider-contact">
+                                            <p>Email: <a href="#">Email address</a></p>
+                                            <p>Phone: (123)123-4567</p>
+                                        </div>
+                                    </div>
+                                    <div class="provider-card">
+                                        <div>
+                                            <h3>Provider Name</h3>
+                                            <p>Location</p>
+                                            <p>Identity & Communication Modalities</p>
+                                        </div>
+                                        <div class="provider-contact">
+                                            <p>Email: <a href="#">Email address</a></p>
+                                            <p>Phone: (123)123-4567</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pagination">
+                                    <button class="pagination-button">
+                                        <img src="../images/icon-chevron-left.svg" alt="Previous" style="width: 24px; height: 24px;">
+                                        Previous
+                                    </button>
+                                    <button class="pagination-button">1</button>
+                                    <button class="pagination-button active">2</button>
+                                    <button class="pagination-button">3</button>
+                                    <button class="pagination-button">4</button>
+                                    <button class="pagination-button">5</button>
+                                    <button class="pagination-button">...</button>
+                                    <button class="pagination-button">11</button>
+                                    <button class="pagination-button">
+                                        Next
+                                        <img src="../images/icon-chevron-right.svg" alt="Next" style="width: 24px; height: 24px;">
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SSP / O&M Guidelines Tab Content -->
+                    <div id="ssp-om" class="deafblind-tab-content">
+                        <div style="display: flex; flex-direction: column; gap: 40px;">
+                            <div>
+                                <h2 class="section-title">Orientation and Mobility (O&M) Guidelines</h2>
+                                <p>The Colorado Division for the Deaf, Hard of Hearing, and DeafBlind (CDDHHDB) Orientation & Mobility (O&M) Program supports deafblind people in learning how to travel safely and independently.</p>
+                                <ul>
+                                    <li>Orientation means knowing where you are and understanding your surroundings.</li>
+                                    <li>Mobility means being able to move safely and efficiently from one place to another.</li>
+                                </ul>
+                                <p>The goal of the program is to support deafblind people's independence and confidence while traveling.</p>
+                            </div>
+
+                            <div>
+                                <h3 class="section-subtitle">Role, responsibilities and Code of Ethics of the O&M Specialists</h3>
+                                <p>O&M specialists work with deafblind people to support them in learning to travel safely and independently. They do this by:</p>
+                                <ul>
+                                    <li>Doing assessments to understand what skills the person might need to develop.</li>
+                                    <li>Creating a travel training plan.</li>
+                                    <li>Teaching basic travel skills, like using a white cane, traveling with a guide dog, or moving safely in familiar areas.</li>
+                                    <li>Working with people to learn how to use buses, trains, and other community transportation.</li>
+                                </ul>
+                                <p>O&M specialists believe that being able to move independently is very important for a person's growth and independence. They are committed to helping each person reach their full potential.</p>
+                                <p>O&M specialists agree to follow a professional Code of Ethics. CDDHHDB uses the Code of Ethics from the book <em>Foundations of Orientation and Mobility, Third Edition, Appendix A: "Code of Ethics for Orientation and Mobility Specialists."</em></p>
+                            </div>
+
+                            <div>
+                                <h4 class="section-sub-subtitle">Qualifications of O&M specialists</h4>
+                                <p>O&M specialists must:</p>
+                                <ol>
+                                    <li>Be at least 18 years old.</li>
+                                    <li>Be able to use the deafblind person's preferred way of communicating.</li>
+                                    <li>Pass a background check (no criminal record).</li>
+                                    <li>Have a valid driver's license.</li>
+                                    <li>Have professional liability insurance.</li>
+                                    <li>Be an approved vendor in good standing.</li>
+                                    <li>Have a current O&M certification, such as the ACVREP COMS certification.</li>
+                                </ol>
+                                <p>O&M specialists must also keep their certification active by completing continuing education classes.</p>
+                            </div>
+
+                            <div>
+                                <h4 class="section-sub-subtitle">How to Request Orientation and Mobility (O&M) Training</h4>
+                                <ol>
+                                    <li>The consumer contacts either the DeafBlind Programs Manager or an O&M specialist directly to ask for services.</li>
+                                    <li>The DeafBlind Programs Manager checks to make sure the person meets the eligibility requirements as deafblind. If approved, they notify the O&M specialist and share the consumer's contact information.</li>
+                                    <li>The O&M specialist reaches out to the consumer to talk about their goals and set up a time for training.</li>
+                                    <li>Either the consumer or the O&M specialist shares the training schedule with the Scheduling Team. A confirmation email will be sent to the O&M Specialist and the deafblind consumer.</li>
+                                </ol>
+                            </div>
+
+                            <div>
+                                <p>Even though SSPs and deafblind consumers may enjoy working together and building positive relationships, the SSP's role is different from that of a friend. If an SSP and consumer are also friends, they can meet outside of SSP work hours. However, this is separate from the SSP assignment.</p>
+                            </div>
+
+                            <div>
+                                <h2 class="section-title">Support Service Provider (SSP) Guidelines</h2>
+                                <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 30px;">
+                                    <a href="#" class="btn btn-secondary">Download the Deafblind Consumer Guidelines</a>
+                                    <a href="#" class="btn btn-secondary">Download the Support service provider guidelines</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -99,68 +503,90 @@
 
     <!-- Contact Band -->
     <section id="contact" class="homepage-section--contact">
-        <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px;">
-            <div class="contact-band" style="display: flex; justify-content: space-between; align-items: center; gap: 2rem;">
+        <div class="page-wrapper">
+            <div class="contact-band">
                 <div class="contact-band__content">
-                    <h2 class="contact-band__title" style="font-family: var(--font-heading); font-size: var(--font-size-h2); color: white; margin-bottom: 1rem;">Need help or have a question?</h2>
-                    <p class="contact-band__summary" style="font-size: var(--font-size-body); color: rgba(255,255,255,0.9);">We're here to help. Reach out to our team for support, information, or to get connected with resources.</p>
+                    <h2 class="contact-band__title">Need help or have a question?</h2>
+                    <p class="contact-band__summary">We're here to help. Reach out to our team for support, information, or to get connected with resources.</p>
                 </div>
-                <div class="contact-band__actions" style="display: flex; flex-direction: column; gap: 0.5rem;">
-                    <a href="tel:+1-303-866-4824" class="contact-band__phone" style="display: flex; align-items: center; gap: 8px; color: white; text-decoration: none;">
-                        <img src="../images/icon-phone.svg" alt="Phone icon" style="width: 20px; height: 20px;">
-                        303-866-4824
-                    </a>
-                    <a href="mailto:office.cddhhdb@state.co.us" class="contact-band__email" style="display: flex; align-items: center; gap: 8px; color: white; text-decoration: none; margin-bottom: 1rem;">
-                        <img src="../images/icon-mail.svg" alt="Email icon" style="width: 20px; height: 20px;">
-                        office.cddhhdb@state.co.us
-                    </a>
-                    <a href="../index.html#contact" class="btn btn-primary">Contact Us</a>
+                <div class="contact-band__actions">
+                    <a href="../index.html#contact-form" class="btn btn-primary">Contact Us</a>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="cdrd-footer" style="background: white; padding: 3rem 0 1rem;">
-        <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px;">
-            <div class="cdrd-footer-content" style="display: flex; gap: 136px; align-items: flex-start; margin-bottom: 1.5rem; flex-wrap: wrap;">
+    <footer class="cdrd-footer">
+        <div class="page-wrapper">
+            <div class="cdrd-footer-content">
                 <div class="cdrd-footer-logo">
-                    <img src="../images/logo-cddhhdb-horizontal.png" alt="CDDHHDB Logo" style="max-width: 480px; height: auto;">
+                    <img src="../images/logo-cddhhdb-horizontal.png" alt="CDDHHDB Logo">
                 </div>
-                <div class="cdrd-footer-contact" style="display: flex; flex-direction: column; gap: 26px; width: 320px;">
-                    <h5 style="margin: 0; font-family: var(--font-heading); font-size: var(--font-size-h5); color: var(--color-text-primary);">Contact Us</h5>
-                    <div class="cdrd-footer-contact-item" style="display: flex; gap: 10px; align-items: center;">
-                        <img src="../images/icon-phone.svg" alt="Phone icon" style="width: 16px; height: 16px;">
-                        <a href="tel:+1-303-866-4824" style="color: var(--color-text-gray); text-decoration: none;">303-866-4824</a>
+                <div class="cdrd-footer-contact">
+                    <h5>Contact Us</h5>
+                    <div class="cdrd-footer-contact-item">
+                        <img src="../images/icon-mail.svg" alt="Email icon">
+                        <a href="mailto:office.cddhhdb@state.co.us">office.cddhhdb@state.co.us</a>
                     </div>
-                    <div class="cdrd-footer-contact-item" style="display: flex; gap: 10px; align-items: center;">
-                        <img src="../images/icon-mail.svg" alt="Email icon" style="width: 16px; height: 16px;">
-                        <a href="mailto:office.cddhhdb@state.co.us" style="color: var(--color-text-gray); text-decoration: none;">office.cddhhdb@state.co.us</a>
+                    <div class="cdrd-footer-contact-item">
+                        <img src="../images/icon-phone.svg" alt="Phone icon">
+                        <p>720-457-3679</p>
+                    </div>
+                    <div class="cdrd-footer-contact-item">
+                        <img src="../images/icon-location.svg" alt="Location icon">
+                        <p>1575 Sherman Street, Denver, CO 80203</p>
+                    </div>
+                    <div class="cdrd-footer-contact-item">
+                        <img src="../images/icon-fax.svg" alt="Fax icon">
+                        <p>303-866-4831</p>
+                    </div>
+                    <div class="cdrd-footer-socials">
+                        <a href="https://facebook.com/cddhhdb" aria-label="Facebook"><img src="../images/icon-facebook.svg" alt="Facebook"></a>
+                        <a href="https://linkedin.com/cddhhdb" aria-label="LinkedIn"><img src="../images/icon-linkedin.svg" alt="LinkedIn"></a>
+                        <a href="https://instagram.com/cddhhdb" aria-label="Instagram"><img src="../images/icon-instagram.svg" alt="Instagram"></a>
+                        <a href="https://youtube.com/cddhhdb" aria-label="YouTube"><img src="../images/icon-youtube.svg" alt="YouTube"></a>
                     </div>
                 </div>
-                <div class="cdrd-footer-links" style="display: flex; flex-direction: column; gap: 14px; width: 280px;">
-                    <a href="../about-us.html" style="color: var(--color-text-primary); text-decoration: none;">About Us</a>
-                    <a href="../programs.html" style="color: var(--color-text-primary); text-decoration: none;">Programs</a>
-                    <a href="../resources.html" style="color: var(--color-text-primary); text-decoration: none;">Resources</a>
-                    <a href="../index.html#contact" style="color: var(--color-text-primary); text-decoration: none;">Contact</a>
-                </div>
-                <div class="cdrd-footer-socials" style="display: flex; gap: 20px; align-items: center;">
-                    <a href="https://facebook.com/cddhhdb" aria-label="Facebook">
-                        <img src="../images/icon-facebook.svg" alt="Facebook" style="width: 24px; height: 24px;">
-                    </a>
-                    <a href="https://youtube.com/cddhhdb" aria-label="YouTube">
-                        <img src="../images/icon-youtube.svg" alt="YouTube" style="width: 24px; height: 24px;">
-                    </a>
-                    <a href="https://instagram.com/cddhhdb" aria-label="Instagram">
-                        <img src="../images/icon-instagram.svg" alt="Instagram" style="width: 24px; height: 24px;">
-                    </a>
+                <div class="cdrd-footer-links">
+                    <a href="../about-us.html" class="cdrd-footer-link">About Us</a>
+                    <a href="../programs.html" class="cdrd-footer-link">Programs</a>
+                    <a href="../vendors.html" class="cdrd-footer-link">Vendors</a>
+                    <a href="../resources.html" class="cdrd-footer-link">Resources</a>
+                    <a href="../stay-connected.html" class="cdrd-footer-link">News</a>
+                    <a href="../service-provider-lookup.html" class="cdrd-footer-link">Service Provider Lookup</a>
+                    <a href="../resource-directory.html" class="cdrd-footer-link">Resource Directory</a>
+                    <a href="../contact.html" class="cdrd-footer-link">Contact</a>
+                    <a href="../complaints-feedback.html" class="cdrd-footer-link">Complaints & Feedback</a>
+                    <a href="../accessibility.html" class="cdrd-footer-link">Accessibility Statement</a>
                 </div>
             </div>
-            <div class="cdrd-footer-copyright" style="border-top: 1px solid var(--color-border-gray); padding: 20px 0; display: flex; justify-content: space-between;">
-                <p style="margin: 0; color: var(--color-text-gray); font-size: var(--font-size-tag);">&copy; 2025 Colorado Division for the Deaf, Hard of Hearing, and DeafBlind. All rights reserved.</p>
+            <div class="cdrd-footer-copyright">
+                <p class="cdrd-footer-copyright-text">&copy; 2023 CDDHHDB. All rights reserved.</p>
             </div>
         </div>
     </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabButtons = document.querySelectorAll('.deafblind-tab-button');
+            const tabContents = document.querySelectorAll('.deafblind-tab-content');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons and hide all content
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+
+                    // Add active class to clicked button
+                    this.classList.add('active');
+
+                    // Show corresponding content
+                    const targetTab = this.dataset.tab;
+                    document.getElementById(targetTab).classList.add('active');
+                });
+            });
+        });
+    </script>
 </body>
 </html>
-

@@ -3,8 +3,119 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Community Relations - Colorado Division for the Deaf, Hard of Hearing, and DeafBlind</title>
+    <title>Community Relations Program - Colorado Division for the Deaf, Hard of Hearing, and DeafBlind</title>
     <link rel="stylesheet" href="../css/cdrd-combined.css">
+    <style>
+        .cr-tab-content {
+            display: none;
+        }
+        .cr-tab-content.active {
+            display: block;
+        }
+        .cr-tab-button {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .cr-tab-button.active {
+            background-color: #252b69;
+            color: white;
+        }
+        .cr-tab-button:not(.active) {
+            background-color: white;
+            color: #393939;
+        }
+        .cr-tab-button:not(.active):hover {
+            background-color: #f9fafb;
+        }
+        .form-field {
+            margin-bottom: 20px;
+        }
+        .form-field label {
+            display: block;
+            font-family: var(--font-body);
+            font-size: 16px;
+            color: #353535;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .form-field input[type="text"],
+        .form-field input[type="email"],
+        .form-field input[type="tel"],
+        .form-field textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #e5e7eb;
+            border-radius: 2px;
+            font-family: var(--font-body);
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        .form-field textarea {
+            resize: vertical;
+            min-height: 96px;
+        }
+        .form-field-group {
+            display: flex;
+            gap: 20px;
+        }
+        .form-field-group .form-field {
+            flex: 1;
+        }
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 10px;
+        }
+        .checkbox-group-column {
+            flex: 1;
+            min-width: 300px;
+        }
+        .checkbox-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        .checkbox-item input[type="checkbox"] {
+            margin-top: 2px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        .checkbox-item label {
+            font-weight: 400;
+            cursor: pointer;
+            margin: 0;
+        }
+        .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 10px;
+        }
+        .radio-group-column {
+            flex: 1;
+            min-width: 300px;
+        }
+        .radio-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        .radio-item input[type="radio"] {
+            margin-top: 2px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        .radio-item label {
+            font-weight: 400;
+            cursor: pointer;
+            margin: 0;
+        }
+    </style>
 </head>
 <body>
     <!-- Header -->
@@ -30,68 +141,261 @@
                 <a href="../index.html" class="cdrd-header__logo" style="text-decoration: none;">
                     <img src="../images/logo-cddhhdb-horizontal.png" alt="CDDHHDB Logo" style="max-height: 45px; width: auto;">
                 </a>
-                <nav class="cdrd-header__nav" style="display: flex; gap: 40px; align-items: center;">
-                    <a href="../programs.html" Programs</a>
-                    <a href="../about-us.html" About us</a>
-                    <a href="../vendors.html" Vendors</a>
-                    <a href="../resources.html" Resources</a>
-                    <a href="../index.html#find-provider" Find Service Provider</a>
-                    <a href="../index.html#directory" Directory</a>
+                <nav class="cdrd-header__nav">
+                    <a href="../programs.html">Programs</a>
+                    <a href="../about-us.html">About us</a>
+                    <a href="../vendors.html">Vendors</a>
+                    <a href="../resources.html">Resources</a>
+                    <a href="../index.html#find-provider">Find Service Provider</a>
+                    <a href="../index.html#directory">Directory</a>
                 </nav>
             </div>
         </div>
     </header>
 
     <!-- Hero Section -->
-    <section class="cdrd-hero" style="background-image: url('../images/hero-tem.jpg');">
-        <div class="cdrd-hero__content" style="max-width: 1280px; margin: 0 auto; padding: 0 80px;">
-            <h1 class="cdrd-hero-title">Community Relations</h1>
-            <p class="cdrd-hero-summary">We build bridges between communities, provide outreach, training, and support to help create a more inclusive Colorado.</p>
+    <section class="cdrd-hero-community-relations">
+        <div class="cdrd-hero-community-relations__image"></div>
+        <div class="cdrd-hero-community-relations__overlay"></div>
+        <div class="cdrd-hero-community-relations__content">
+            <h1 class="cdrd-hero-community-relations__title">Community Relations Program</h1>
         </div>
     </section>
 
-    <!-- Main Content -->
+    <!-- Breadcrumb -->
+    <section style="padding: 1rem 0; background: white;">
+        <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px;">
+            <p style="font-family: var(--font-body); font-size: 12px; color: #3a3a3a; margin: 0; line-height: 1.85;">
+                <a href="../index.html" style="color: #3a3a3a; text-decoration: none;">Home</a> / 
+                <a href="../programs.html" style="color: #3a3a3a; text-decoration: none;">Programs</a> / 
+                <span style="color: #001970;">Community Relations</span>
+            </p>
+        </div>
+    </section>
+
+    <!-- Intro Section -->
+    <section class="homepage-section" style="padding: 3rem 0; background: #f9fafb;">
+        <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px;">
+            <div style="display: flex; gap: 130px; align-items: flex-start; margin-bottom: 60px;">
+                <div style="flex: 0 0 737px;">
+                    <h1 style="font-family: var(--font-heading); font-size: 58px; color: #353535; margin-bottom: 10px; line-height: 1;">Community Relations Program</h1>
+                    <p style="font-family: var(--font-body); font-size: 16px; color: #353535; margin-bottom: 20px; line-height: 1.3;">(formally known as Outreach and Consultative Services)</p>
+                    <p style="font-family: var(--font-body); font-size: 16px; color: #4b4b4b; line-height: 1.3; margin: 0;">The division provides a wide variety of training, outreach, presentations, and panel participation (TOPP) free of charge. Topics are focused on serving the deaf, hard of hearing, and deafblind communities, their families, and the professionals who work with them. We have a curriculum of training that is customized to each request. If you are interested, please contact us!</p>
+                </div>
+                <div style="flex: 0 0 410px;">
+                    <div style="background: #252b69; padding: 20px 40px; border-radius: var(--radius-card); box-shadow: 0px 4px 20px rgba(0,0,0,0.08);">
+                        <h3 style="font-family: var(--font-heading); font-size: 20px; color: white; margin-bottom: 20px; text-transform: capitalize;">Contact Email</h3>
+                        <p style="font-family: var(--font-body); font-size: 16px; color: white; margin: 0; line-height: 1.85;">
+                            Email: <a href="mailto:outreach.cddhhdb@state.co.us" style="color: white; text-decoration: underline;">outreach.cddhhdb@state.co.us</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content with Tabs -->
     <section class="homepage-section" style="padding: 3rem 0; background: white;">
         <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px;">
-            <div style="display: flex; gap: 100px; margin-bottom: 3rem;">
-                <div style="flex: 0 0 600px;">
-                    <h2 style="font-family: var(--font-heading); font-size: 42px; color: #353535; margin-bottom: 1.5rem;">About Community Relations</h2>
-                    <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.85; margin-bottom: 1.5rem;">The Community Relations program works to build connections, provide outreach, and create understanding between Colorado's deaf, hard of hearing, and deafblind communities and the broader community.</p>
-                    <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.85; margin-bottom: 1.5rem;">We offer training, workshops, and support to help organizations, businesses, and individuals better understand and serve our communities.</p>
+            <div style="display: flex; gap: 130px; align-items: flex-start;">
+                <!-- Left Sidebar Navigation -->
+                <div style="flex: 0 0 399px;">
+                    <div class="program-sidebar-nav">
+                        <div class="cr-tab-button active" data-tab="topp">
+                            Training, Outreach, Presentations, or Panels
+                        </div>
+                        <div class="cr-tab-button" data-tab="infoguides">
+                            InfoGuides
+                        </div>
+                        <div class="cr-tab-button" data-tab="directory">
+                            Resource Directory
+                        </div>
+                        <a href="../programs.html" class="program-sidebar-nav__item program-sidebar-nav__item--back">
+                            ← Back to Programs
+                        </a>
+                    </div>
                 </div>
+                <!-- Main Content Area -->
                 <div style="flex: 1;">
-                    <img src="../images/card-community-relations.jpg" alt="Community members connecting and building relationships" style="width: 100%; height: auto; border-radius: var(--radius-card);">
-                </div>
-            </div>
+                    <!-- TOPP Tab Content -->
+                    <div id="topp-content" class="cr-tab-content active">
+                        <div style="margin-bottom: 40px;">
+                            <h2 style="font-family: var(--font-heading); font-size: 42px; color: #353535; margin-bottom: 30px; text-transform: capitalize;">Training, Outreach, Presentations, or Panels (TOPP)</h2>
+                            
+                            <div style="margin-bottom: 30px;">
+                                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin: 0;">We provide training, outreach, and presentations, and are frequently invited to participate on panels. Our audience ranges from individuals, state or local governmental agencies, private businesses, law enforcement entities, schools, and non-profit organizations. The only requirement is a shared goal to remove barriers, increase access, ensure effective communication, and collaborate to support the needs of our deaf, hard of hearing, and deafblind communities. We have a curriculum of training materials and resources that can be customized to the needs of your audience. All training is provided by subject matter experts along with community members with lived experiences.</p>
+                            </div>
 
-            <div style="background: #f9fafb; padding: 30px; border-radius: var(--radius-card); margin-bottom: 2rem;">
-                <h3 style="font-family: var(--font-heading); font-size: 26px; color: #353535; margin-bottom: 1rem;">What We Do</h3>
-                <ul style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.85; margin-left: 1.5rem;">
-                    <li style="margin-bottom: 0.75rem;">Provide outreach and education to communities across Colorado</li>
-                    <li style="margin-bottom: 0.75rem;">Offer training on deaf culture, accessibility, and communication</li>
-                    <li style="margin-bottom: 0.75rem;">Connect individuals and families with resources and support</li>
-                    <li style="margin-bottom: 0.75rem;">Build partnerships with organizations and businesses</li>
-                    <li style="margin-bottom: 0.75rem;">Support community events and activities</li>
-                </ul>
-            </div>
+                            <div style="margin-bottom: 30px;">
+                                <h3 style="font-family: var(--font-heading); font-size: 24px; color: #393939; margin-bottom: 20px;">TOPP Request</h3>
+                                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 30px;">If you are interested in utilizing TOPP resources free of charge, please fill out the request form below to contact us. Questions? Please email us at <a href="mailto:outreach.cddhhdb@state.co.us" style="color: #3a3a3a; text-decoration: underline;">outreach.cddhhdb@state.co.us</a> or call us at <a href="tel:+1-720-457-3679" style="color: #3a3a3a; text-decoration: underline;">720-457-3679</a>.</p>
+                                
+                                <form style="background: #f9fafb; padding: 30px; border-radius: var(--radius-card);">
+                                    <div class="form-field-group">
+                                        <div class="form-field">
+                                            <label for="topp-name">Your Name *</label>
+                                            <input type="text" id="topp-name" name="name" required>
+                                        </div>
+                                        <div class="form-field">
+                                            <label for="topp-title">Title</label>
+                                            <input type="text" id="topp-title" name="title">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-field">
+                                        <label for="topp-organization">Organization *</label>
+                                        <input type="text" id="topp-organization" name="organization" required>
+                                    </div>
+                                    
+                                    <div class="form-field-group">
+                                        <div class="form-field">
+                                            <label for="topp-email">Email Address *</label>
+                                            <input type="email" id="topp-email" name="email" required>
+                                        </div>
+                                        <div class="form-field">
+                                            <label for="topp-phone">Phone Number</label>
+                                            <input type="tel" id="topp-phone" name="phone">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-field">
+                                        <label>Type of Training or Presentation</label>
+                                        <div class="radio-group">
+                                            <div class="radio-group-column">
+                                                <div class="radio-item">
+                                                    <input type="radio" id="type-virtual-presentation" name="type" value="virtual-presentation">
+                                                    <label for="type-virtual-presentation">Virtual Meeting Presentation</label>
+                                                </div>
+                                                <div class="radio-item">
+                                                    <input type="radio" id="type-virtual-panel" name="type" value="virtual-panel">
+                                                    <label for="type-virtual-panel">Virtual Meeting Panel</label>
+                                                </div>
+                                            </div>
+                                            <div class="radio-group-column">
+                                                <div class="radio-item">
+                                                    <input type="radio" id="type-inperson-workshop" name="type" value="inperson-workshop">
+                                                    <label for="type-inperson-workshop">In-Person Workshop</label>
+                                                </div>
+                                                <div class="radio-item">
+                                                    <input type="radio" id="type-other" name="type" value="other">
+                                                    <label for="type-other">Other</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-field">
+                                        <label>Topics</label>
+                                        <div class="checkbox-group">
+                                            <div class="checkbox-group-column">
+                                                <div class="checkbox-item">
+                                                    <input type="checkbox" id="topic-ada" name="topics" value="ada">
+                                                    <label for="topic-ada">American with Disabilities Act Rights</label>
+                                                </div>
+                                                <div class="checkbox-item">
+                                                    <input type="checkbox" id="topic-communication" name="topics" value="communication">
+                                                    <label for="topic-communication">Communication and Language Accessibility</label>
+                                                </div>
+                                                <div class="checkbox-item">
+                                                    <input type="checkbox" id="topic-cultural" name="topics" value="cultural">
+                                                    <label for="topic-cultural">Cultural Affirmation</label>
+                                                </div>
+                                                <div class="checkbox-item">
+                                                    <input type="checkbox" id="topic-environmental" name="topics" value="environmental">
+                                                    <label for="topic-environmental">Environmental Access</label>
+                                                </div>
+                                            </div>
+                                            <div class="checkbox-group-column">
+                                                <div class="checkbox-item">
+                                                    <input type="checkbox" id="topic-rules" name="topics" value="rules">
+                                                    <label for="topic-rules">Rules & Regulations</label>
+                                                </div>
+                                                <div class="checkbox-item">
+                                                    <input type="checkbox" id="topic-legal" name="topics" value="legal">
+                                                    <label for="topic-legal">Legal Rights in Court</label>
+                                                </div>
+                                                <div class="checkbox-item">
+                                                    <input type="checkbox" id="topic-advocacy" name="topics" value="advocacy">
+                                                    <label for="topic-advocacy">Self Advocacy</label>
+                                                </div>
+                                                <div class="checkbox-item">
+                                                    <input type="checkbox" id="topic-workplace" name="topics" value="workplace">
+                                                    <label for="topic-workplace">Workplace Accommodations</label>
+                                                </div>
+                                                <div class="checkbox-item">
+                                                    <input type="checkbox" id="topic-other" name="topics" value="other">
+                                                    <label for="topic-other">Other (please specify)</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-field">
+                                        <label for="topp-comments">Additional Comments</label>
+                                        <textarea id="topp-comments" name="comments" rows="4"></textarea>
+                                    </div>
+                                    
+                                    <div style="text-align: center; margin-top: 30px;">
+                                        <button type="submit" class="btn btn-primary" style="padding: 18px 24px; border: none; border-radius: 2px; font-family: var(--font-body); font-size: 16px; font-weight: 600; cursor: pointer;">Submit</button>
+                                    </div>
+                                </form>
+                            </div>
 
-            <div style="background: white; border: 1px solid #e5e7eb; border-radius: var(--radius-card); padding: 30px; margin-bottom: 2rem;">
-                <h3 style="font-family: var(--font-heading); font-size: 26px; color: #353535; margin-bottom: 1rem;">Training & Workshops</h3>
-                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.85; margin-bottom: 1rem;">We offer a variety of training opportunities, including:</p>
-                <ul style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.85; margin-left: 1.5rem;">
-                    <li style="margin-bottom: 0.75rem;">Deaf culture and awareness training</li>
-                    <li style="margin-bottom: 0.75rem;">Communication access best practices</li>
-                    <li style="margin-bottom: 0.75rem;">Accessibility compliance training</li>
-                    <li style="margin-bottom: 0.75rem;">Customized workshops for your organization</li>
-                </ul>
-            </div>
+                            <div style="display: flex; gap: 30px; margin-bottom: 30px;">
+                                <div style="flex: 1;">
+                                    <h4 style="font-family: var(--font-heading); font-size: 18px; color: #353535; margin-bottom: 20px;">Topics that we present on</h4>
+                                    <ul style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; list-style: none; padding-left: 0;">
+                                        <li style="margin-bottom: 8px;">Accessibility</li>
+                                        <li style="margin-bottom: 8px;">ADA Rights</li>
+                                        <li style="margin-bottom: 8px;">Communication</li>
+                                        <li style="margin-bottom: 8px;">Cultural affirmation</li>
+                                        <li style="margin-bottom: 8px;">Environmental access</li>
+                                        <li style="margin-bottom: 8px;">Legal rights in court</li>
+                                        <li style="margin-bottom: 8px;">Linguistic accessibility</li>
+                                        <li style="margin-bottom: 8px;">Self Advocacy</li>
+                                        <li style="margin-bottom: 8px;">Workplace accommodations</li>
+                                        <li>Other topics available upon request</li>
+                                    </ul>
+                                </div>
+                                <div style="flex: 1;">
+                                    <h4 style="font-family: var(--font-heading); font-size: 18px; color: #353535; margin-bottom: 20px;">Trainings and presentation types</h4>
+                                    <ul style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; list-style: none; padding-left: 0;">
+                                        <li style="margin-bottom: 8px;">Virtual or In-Person Meeting</li>
+                                        <li style="margin-bottom: 8px;">Virtual or In-Person Panel</li>
+                                        <li style="margin-bottom: 8px;">In-Person or Virtual Workshop</li>
+                                        <li style="margin-bottom: 8px;">Public presentations</li>
+                                        <li style="margin-bottom: 8px;">Workshops</li>
+                                        <li style="margin-bottom: 8px;">Seminars</li>
+                                        <li style="margin-bottom: 8px;">Webinars</li>
+                                        <li style="margin-bottom: 8px;">Town Hall Meetings</li>
+                                        <li>Exhibits</li>
+                                    </ul>
+                                </div>
+                            </div>
 
-            <div style="background: #f9fafb; padding: 30px; border-radius: var(--radius-card);">
-                <h3 style="font-family: var(--font-heading); font-size: 26px; color: #353535; margin-bottom: 1rem;">Request Training or Outreach</h3>
-                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.85; margin-bottom: 1.5rem;">Interested in training for your organization or community group? Contact our Community Relations team to learn more.</p>
-                <div style="display: flex; gap: 20px; flex-wrap: wrap;">
-                    <a href="mailto:community.relations@state.co.us" class="btn btn-primary">Email Community Relations</a>
-                    <a href="tel:+1-303-866-4824" class="btn btn-secondary" style="border: 1px solid #001970; color: #001970; background: transparent; padding: 10px 20px; text-decoration: none; border-radius: 2px; display: inline-block; text-transform: capitalize; font-weight: 600;">Call Us</a>
+                            <div style="margin-bottom: 30px;">
+                                <h3 style="font-family: var(--font-heading); font-size: 24px; color: #393939; margin-bottom: 10px;">The Navigator newsletter</h3>
+                                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 20px;">We give our subscribers a monthly review of the essentials happening in our office and out in the community.</p>
+                                <a href="#" class="btn btn-secondary" style="border: 1px solid #001970; color: #393939; background: white; padding: 18px 24px; text-decoration: none; border-radius: 2px; display: inline-block; text-transform: capitalize; font-weight: 600;">Sign up to receive The Navigator newsletter</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- InfoGuides Tab Content -->
+                    <div id="infoguides-content" class="cr-tab-content">
+                        <div style="margin-bottom: 40px;">
+                            <h2 style="font-family: var(--font-heading); font-size: 42px; color: #353535; margin-bottom: 30px; text-transform: capitalize;">InfoGuides</h2>
+                            <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin: 0;">InfoGuides content will be added here.</p>
+                        </div>
+                    </div>
+
+                    <!-- Resource Directory Tab Content -->
+                    <div id="directory-content" class="cr-tab-content">
+                        <div style="margin-bottom: 40px;">
+                            <h2 style="font-family: var(--font-heading); font-size: 42px; color: #353535; margin-bottom: 30px; text-transform: capitalize;">Resource Directory</h2>
+                            <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin: 0;">Resource Directory content will be added here.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -100,67 +404,96 @@
     <!-- Contact Band -->
     <section id="contact" class="homepage-section--contact">
         <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px;">
-            <div class="contact-band" style="display: flex; justify-content: space-between; align-items: center; gap: 2rem;">
+            <div class="contact-band" style="display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem;">
                 <div class="contact-band__content">
-                    <h2 class="contact-band__title" style="font-family: var(--font-heading); font-size: var(--font-size-h2); color: white; margin-bottom: 1rem;">Need help or have a question?</h2>
-                    <p class="contact-band__summary" style="font-size: var(--font-size-body); color: rgba(255,255,255,0.9);">We're here to help. Reach out to our team for support, information, or to get connected with resources.</p>
+                    <h2 class="contact-band__title" style="font-family: var(--font-heading); font-size: var(--font-size-h2); color: white; margin-bottom: 1rem; text-align: left;">Need help or have a question?</h2>
+                    <p class="contact-band__summary" style="font-size: var(--font-size-body); color: rgba(255,255,255,0.9); text-align: left;">We're here to help. Reach out to our team for support, information, or to get connected with resources.</p>
                 </div>
                 <div class="contact-band__actions" style="display: flex; flex-direction: column; gap: 0.5rem;">
-                    <a href="tel:+1-303-866-4824" class="contact-band__phone" style="display: flex; align-items: center; gap: 8px; color: white; text-decoration: none;">
-                        <img src="../images/icon-phone.svg" alt="Phone icon" style="width: 20px; height: 20px;">
-                        303-866-4824
-                    </a>
-                    <a href="mailto:office.cddhhdb@state.co.us" class="contact-band__email" style="display: flex; align-items: center; gap: 8px; color: white; text-decoration: none; margin-bottom: 1rem;">
-                        <img src="../images/icon-mail.svg" alt="Email icon" style="width: 20px; height: 20px;">
-                        office.cddhhdb@state.co.us
-                    </a>
-                    <a href="../index.html#contact" class="btn btn-primary">Contact Us</a>
+                    <a href="#contact-form" class="btn btn-primary">Contact Us</a>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="cdrd-footer" style="background: white; padding: 3rem 0 1rem;">
+    <footer class="cdrd-footer">
         <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px;">
-            <div class="cdrd-footer-content" style="display: flex; gap: 136px; align-items: flex-start; margin-bottom: 1.5rem; flex-wrap: wrap;">
+            <div class="cdrd-footer-content">
                 <div class="cdrd-footer-logo">
-                    <img src="../images/logo-cddhhdb-horizontal.png" alt="CDDHHDB Logo" style="max-width: 480px; height: auto;">
+                    <img src="../images/logo-cddhhdb-horizontal.png" alt="CDDHHDB Logo" class="cdrd-footer-logo-img">
                 </div>
-                <div class="cdrd-footer-contact" style="display: flex; flex-direction: column; gap: 26px; width: 320px;">
-                    <h5 style="margin: 0; font-family: var(--font-heading); font-size: var(--font-size-h5); color: var(--color-text-primary);">Contact Us</h5>
-                    <div class="cdrd-footer-contact-item" style="display: flex; gap: 10px; align-items: center;">
-                        <img src="../images/icon-phone.svg" alt="Phone icon" style="width: 16px; height: 16px;">
-                        <a href="tel:+1-303-866-4824" style="color: var(--color-text-gray); text-decoration: none;">303-866-4824</a>
+                <div class="cdrd-footer-contact">
+                    <h5 class="cdrd-footer-contact-title">Contact Us</h5>
+                    <div class="cdrd-footer-contact-item">
+                        <img src="../images/icon-mail.svg" alt="Email icon" class="cdrd-footer-icon">
+                        <a href="mailto:office.cddhhdb@state.co.us" class="cdrd-footer-link">office.cddhhdb@state.co.us</a>
                     </div>
-                    <div class="cdrd-footer-contact-item" style="display: flex; gap: 10px; align-items: center;">
-                        <img src="../images/icon-mail.svg" alt="Email icon" style="width: 16px; height: 16px;">
-                        <a href="mailto:office.cddhhdb@state.co.us" style="color: var(--color-text-gray); text-decoration: none;">office.cddhhdb@state.co.us</a>
+                    <div class="cdrd-footer-contact-item">
+                        <img src="../images/icon-phone.svg" alt="Phone icon" class="cdrd-footer-icon">
+                        <a href="tel:+1-720-457-3679" class="cdrd-footer-link">720-457-3679</a>
+                    </div>
+                    <div class="cdrd-footer-contact-item">
+                        <span class="cdrd-footer-link">1575 Sherman Street, Denver, CO 80203</span>
+                    </div>
+                    <div class="cdrd-footer-contact-item">
+                        <img src="../images/icon-fax.svg" alt="Fax icon" class="cdrd-footer-icon">
+                        <span class="cdrd-footer-link" style="text-transform: capitalize;">Fax: 303-866-4831</span>
+                    </div>
+                    <div class="cdrd-footer-socials">
+                        <a href="https://facebook.com/cddhhdb" aria-label="Facebook" class="cdrd-footer-social-link">
+                            <img src="../images/icon-facebook.svg" alt="Facebook" class="cdrd-footer-social-icon">
+                        </a>
+                        <a href="https://linkedin.com/cddhhdb" aria-label="LinkedIn" class="cdrd-footer-social-link">
+                            <img src="../images/icon-linkedin.svg" alt="LinkedIn" class="cdrd-footer-social-icon">
+                        </a>
+                        <a href="https://instagram.com/cddhhdb" aria-label="Instagram" class="cdrd-footer-social-link">
+                            <img src="../images/icon-instagram.svg" alt="Instagram" class="cdrd-footer-social-icon">
+                        </a>
+                        <a href="https://youtube.com/cddhhdb" aria-label="YouTube" class="cdrd-footer-social-link">
+                            <img src="../images/icon-youtube.svg" alt="YouTube" class="cdrd-footer-social-icon">
+                        </a>
                     </div>
                 </div>
-                <div class="cdrd-footer-links" style="display: flex; flex-direction: column; gap: 14px; width: 280px;">
-                    <a href="../about-us.html" style="color: var(--color-text-primary); text-decoration: none;">About Us</a>
-                    <a href="../programs.html" style="color: var(--color-text-primary); text-decoration: none;">Programs</a>
-                    <a href="../resources.html" style="color: var(--color-text-primary); text-decoration: none;">Resources</a>
-                    <a href="../index.html#contact" style="color: var(--color-text-primary); text-decoration: none;">Contact</a>
-                </div>
-                <div class="cdrd-footer-socials" style="display: flex; gap: 20px; align-items: center;">
-                    <a href="https://facebook.com/cddhhdb" aria-label="Facebook">
-                        <img src="../images/icon-facebook.svg" alt="Facebook" style="width: 24px; height: 24px;">
-                    </a>
-                    <a href="https://youtube.com/cddhhdb" aria-label="YouTube">
-                        <img src="../images/icon-youtube.svg" alt="YouTube" style="width: 24px; height: 24px;">
-                    </a>
-                    <a href="https://instagram.com/cddhhdb" aria-label="Instagram">
-                        <img src="../images/icon-instagram.svg" alt="Instagram" style="width: 24px; height: 24px;">
-                    </a>
+                <div class="cdrd-footer-links">
+                    <a href="../about-us.html" class="cdrd-footer-link">About us</a>
+                    <a href="../programs.html" class="cdrd-footer-link">Programs</a>
+                    <a href="../vendors.html" class="cdrd-footer-link">Vendors</a>
+                    <a href="../resources.html" class="cdrd-footer-link">Resources</a>
+                    <a href="#" class="cdrd-footer-link">News</a>
+                    <a href="#find-provider" class="cdrd-footer-link">Service Provider Lookup</a>
+                    <a href="#directory" class="cdrd-footer-link">Resource Directory</a>
+                    <a href="#contact" class="cdrd-footer-link">Contact</a>
+                    <a href="#" class="cdrd-footer-link">Complaints & Feedback</a>
+                    <a href="../accessibility.html" class="cdrd-footer-link">Accessibility Statement</a>
                 </div>
             </div>
-            <div class="cdrd-footer-copyright" style="border-top: 1px solid var(--color-border-gray); padding: 20px 0; display: flex; justify-content: space-between;">
-                <p style="margin: 0; color: var(--color-text-gray); font-size: var(--font-size-tag);">&copy; 2025 Colorado Division for the Deaf, Hard of Hearing, and DeafBlind. All rights reserved.</p>
+            <div class="cdrd-footer-copyright">
+                <p class="cdrd-footer-copyright-text">&copy; 2023 CDDHHDB. All rights reserved.</p>
             </div>
         </div>
     </footer>
+
+    <script>
+        // Tab switching functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabButtons = document.querySelectorAll('.cr-tab-button');
+            const tabContents = document.querySelectorAll('.cr-tab-content');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const targetTab = this.getAttribute('data-tab');
+
+                    // Remove active class from all buttons and contents
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+
+                    // Add active class to clicked button and corresponding content
+                    this.classList.add('active');
+                    document.getElementById(targetTab + '-content').classList.add('active');
+                });
+            });
+        });
+    </script>
 </body>
 </html>
-

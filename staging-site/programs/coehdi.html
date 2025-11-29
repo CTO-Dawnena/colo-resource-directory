@@ -5,92 +5,398 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Colorado Early Hearing Detection & Intervention (COEHDI) - Colorado Division for the Deaf, Hard of Hearing, and DeafBlind</title>
     <link rel="stylesheet" href="../css/cdrd-combined.css">
+    <style>
+        .coehdi-tab-content {
+            display: none;
+        }
+        .coehdi-tab-content.active {
+            display: block;
+        }
+        .coehdi-tab-button {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .coehdi-tab-button.active {
+            background-color: #252b69;
+            color: white;
+        }
+        .coehdi-tab-button:not(.active) {
+            background-color: white;
+            color: #393939;
+        }
+        .coehdi-tab-button:not(.active):hover {
+            background-color: #f9fafb;
+        }
+        .contact-email-box {
+            background-color: var(--color-primary-blue);
+            padding: 20px 40px;
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+            color: white;
+        }
+        .contact-email-box__title {
+            font-family: var(--font-heading);
+            font-size: var(--font-size-h5);
+            color: white;
+            margin: 0 0 20px 0;
+            text-transform: capitalize;
+        }
+        .contact-email-box__email {
+            font-family: var(--font-body);
+            font-size: var(--font-size-body);
+            color: white;
+            margin: 0;
+        }
+        .contact-email-box__email a {
+            color: white;
+            text-decoration: underline;
+        }
+        .breadcrumbs {
+            font-family: var(--font-body);
+            font-size: 12px;
+            color: var(--color-text-gray);
+            margin: 0;
+        }
+        .breadcrumbs a {
+            color: var(--color-text-gray);
+            text-decoration: none;
+        }
+        .breadcrumbs span {
+            color: var(--color-primary-blue);
+        }
+    </style>
 </head>
 <body>
     <!-- Header -->
     <header class="cdrd-header-wrapper">
         <!-- Top Bar -->
         <div class="cdrd-header-top">
-            <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px; display: flex; justify-content: space-between; align-items: center; width: 100%;">
-                <div style="display: flex; gap: 30px; align-items: center;">
-                    <div style="display: flex; gap: 10px; align-items: center;">
-                        <img src="../images/icon-phone.svg" alt="Phone icon" style="width: 16px; height: 16px;">
-                        <p style="margin: 0; color: white; font-size: 12px; font-weight: 500;">Call us : 720-457-3679</p>
+            <div class="page-wrapper">
+                <div class="cdrd-header-contact-info">
+                    <div class="cdrd-header-contact-item">
+                        <img src="../images/icon-phone.svg" alt="Phone icon">
+                        <p>Call us : 720-457-3679</p>
                     </div>
-                    <div style="display: flex; gap: 10px; align-items: center;">
-                        <img src="../images/icon-mail.svg" alt="Email icon" style="width: 16px; height: 16px;">
-                        <p style="margin: 0; color: white; font-size: 12px; font-weight: 500;">Email us : office.cddhhdb@state.co.us</p>
+                    <div class="cdrd-header-contact-item">
+                        <img src="../images/icon-mail.svg" alt="Email icon">
+                        <p>Email us : office.cddhhdb@state.co.us</p>
                     </div>
                 </div>
             </div>
         </div>
         <!-- Main Header -->
         <div class="cdrd-header">
-            <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px; display: flex; justify-content: space-between; align-items: center; width: 100%;">
-                <a href="../index.html" class="cdrd-header__logo" style="text-decoration: none;">
-                    <img src="../images/logo-cddhhdb-horizontal.png" alt="CDDHHDB Logo" style="max-height: 45px; width: auto;">
+            <div class="page-wrapper">
+                <a href="../index.html" class="cdrd-header__logo">
+                    <img src="../images/logo-cddhhdb-horizontal.png" alt="CDDHHDB Logo">
                 </a>
-                <nav class="cdrd-header__nav" style="display: flex; gap: 40px; align-items: center;">
-                    <a href="../programs.html" Programs</a>
-                    <a href="../about-us.html" About us</a>
-                    <a href="../vendors.html" Vendors</a>
-                    <a href="../resources.html" Resources</a>
-                    <a href="../index.html#find-provider" Find Service Provider</a>
-                    <a href="../index.html#directory" Directory</a>
+                <nav class="cdrd-header__nav">
+                    <a href="../programs.html" class="active">Programs</a>
+                    <a href="../about-us.html">About us</a>
+                    <a href="../vendors.html">Vendors</a>
+                    <a href="../resources.html">Resources</a>
+                    <a href="../index.html#find-provider">Find Service Provider</a>
+                    <a href="../index.html#directory">Directory</a>
                 </nav>
             </div>
         </div>
     </header>
 
     <!-- Hero Section -->
-    <section class="cdrd-hero" style="background-image: url('../images/hero-tem.jpg');">
-        <div class="cdrd-hero__content" style="max-width: 1280px; margin: 0 auto; padding: 0 80px;">
-            <h1 class="cdrd-hero-title">Colorado Early Hearing Detection & Intervention (COEHDI)</h1>
-            <p class="cdrd-hero-summary">We support families with babies and young children who are deaf or hard of hearing through early identification, intervention, and family support.</p>
+    <section class="cdrd-hero-coehdi">
+        <div class="cdrd-hero-coehdi__image"></div>
+        <div class="cdrd-hero-coehdi__overlay"></div>
+        <div class="cdrd-hero-coehdi__content">
+            <h1 class="cdrd-hero-coehdi__title">Colorado Early Hearing Detection & Intervention (COEHDI)</h1>
         </div>
     </section>
 
-    <!-- Main Content -->
+    <!-- Breadcrumbs -->
+    <div class="page-wrapper" style="padding: 20px 80px 0;">
+        <p class="breadcrumbs">Home / Programs / <span>COEHDI</span></p>
+    </div>
+
+    <!-- Main Content with Tabs -->
     <section class="homepage-section" style="padding: 3rem 0; background: white;">
-        <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px;">
-            <div style="display: flex; gap: 100px; margin-bottom: 3rem;">
-                <div style="flex: 0 0 600px;">
-                    <h2 style="font-family: var(--font-heading); font-size: 42px; color: #353535; margin-bottom: 1.5rem;">About COEHDI</h2>
-                    <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.85; margin-bottom: 1.5rem;">The Colorado Early Hearing Detection & Intervention (COEHDI) program ensures that all babies born in Colorado receive hearing screening, and that families of babies identified as deaf or hard of hearing receive timely support, information, and access to early intervention services.</p>
-                    <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.85; margin-bottom: 1.5rem;">Early identification and intervention are critical for language development and future success. COEHDI works to ensure no family navigates this journey alone.</p>
+        <div class="page-wrapper">
+            <div style="display: flex; gap: 130px; align-items: flex-start;">
+                <!-- Left Sidebar Navigation (Tabs) -->
+                <div style="flex: 0 0 413px;">
+                    <div class="program-sidebar-nav">
+                        <div class="coehdi-tab-button active" data-tab="coehdi">
+                            Colorado Early Hearing Detection & Intervention (COEHDI)
+                        </div>
+                        <div class="coehdi-tab-button" data-tab="ascent">
+                            Ascent Program
+                        </div>
+                        <a href="../programs.html" class="program-sidebar-nav__item program-sidebar-nav__item--back">
+                            ← Back to Programs
+                        </a>
+                    </div>
                 </div>
+
+                <!-- Main Content Area -->
                 <div style="flex: 1;">
-                    <img src="../images/card-coehdi.jpg" alt="Family with young child receiving early intervention support" style="width: 100%; height: auto; border-radius: var(--radius-card);">
-                </div>
-            </div>
+                    <!-- COEHDI Tab Content -->
+                    <div id="coehdi" class="coehdi-tab-content active">
+                        <div style="display: flex; flex-direction: column; gap: 40px;">
+                            <div>
+                                <h2 class="section-title">Colorado Early Hearing Detection & Intervention (COEHDI)</h2>
+                                <p class="section-intro">The Colorado Early Hearing Detection and Intervention (COEHDI) program collaborates with other state agencies and EHDI partners statewide to support a coordinated system of care for deaf and hard of hearing children, aged birth to 36 months, and their families. Priorities include: support for hearing screening, diagnosis/identification, and early intervention efforts to ensure appropriate language, communication, and social development for children with hearing differences.</p>
+                            </div>
 
-            <div style="background: #f9fafb; padding: 30px; border-radius: var(--radius-card); margin-bottom: 2rem;">
-                <h3 style="font-family: var(--font-heading); font-size: 26px; color: #353535; margin-bottom: 1rem;">Program Components</h3>
-                <ul style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.85; margin-left: 1.5rem;">
-                    <li style="margin-bottom: 0.75rem;"><strong>Newborn Hearing Screening:</strong> All babies born in Colorado receive hearing screening before leaving the hospital</li>
-                    <li style="margin-bottom: 0.75rem;"><strong>Diagnostic Follow-up:</strong> Babies who don't pass screening receive follow-up diagnostic testing</li>
-                    <li style="margin-bottom: 0.75rem;"><strong>Early Intervention:</strong> Families receive support and access to early intervention services</li>
-                    <li style="margin-bottom: 0.75rem;"><strong>Family Support:</strong> Connection to resources, support groups, and information</li>
-                    <li style="margin-bottom: 0.75rem;"><strong>Data Tracking:</strong> Monitoring and tracking to ensure all babies receive appropriate services</li>
-                </ul>
-            </div>
+                            <div class="contact-email-box">
+                                <h5 class="contact-email-box__title">Contact Email</h5>
+                                <p class="contact-email-box__email">Email: <a href="mailto:coehdi.cddhhdb@state.co.us">coehdi.cddhhdb@state.co.us</a></p>
+                            </div>
 
-            <div style="background: white; border: 1px solid #e5e7eb; border-radius: var(--radius-card); padding: 30px; margin-bottom: 2rem;">
-                <h3 style="font-family: var(--font-heading); font-size: 26px; color: #353535; margin-bottom: 1rem;">1-3-6 Goals</h3>
-                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.85; margin-bottom: 1rem;">COEHDI follows the national 1-3-6 goals:</p>
-                <ul style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.85; margin-left: 1.5rem;">
-                    <li style="margin-bottom: 0.75rem;"><strong>1:</strong> All babies screened for hearing loss by 1 month of age</li>
-                    <li style="margin-bottom: 0.75rem;"><strong>3:</strong> All babies who don't pass screening receive diagnostic evaluation by 3 months of age</li>
-                    <li style="margin-bottom: 0.75rem;"><strong>6:</strong> All babies identified with hearing loss receive early intervention services by 6 months of age</li>
-                </ul>
-            </div>
+                            <div>
+                                <h3 class="section-subtitle">What is COEHDI?</h3>
+                                <p>COEHDI stands for Colorado Early Hearing Detection and Intervention. This program helps make sure babies and young children in Colorado get their hearing checked early, and that they get the support they need for language, communication, and social development if they have hearing differences.</p>
+                            </div>
 
-            <div style="background: #f9fafb; padding: 30px; border-radius: var(--radius-card);">
-                <h3 style="font-family: var(--font-heading); font-size: 26px; color: #353535; margin-bottom: 1rem;">For Families</h3>
-                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.85; margin-bottom: 1.5rem;">If your baby was recently identified as deaf or hard of hearing, we're here to help. Contact COEHDI to learn about available resources, support services, and early intervention options.</p>
-                <div style="display: flex; gap: 20px; flex-wrap: wrap;">
-                    <a href="mailto:coehdi@state.co.us" class="btn btn-primary">Email COEHDI</a>
-                    <a href="tel:+1-303-866-4824" class="btn btn-secondary" style="border: 1px solid #001970; color: #001970; background: transparent; padding: 10px 20px; text-decoration: none; border-radius: 2px; display: inline-block; text-transform: capitalize; font-weight: 600;">Call Us</a>
+                            <div>
+                                <h3 class="section-subtitle">What are the goals of COEHDI?</h3>
+                                <p>COEHDI follows national goals called the "1-3-6 Benchmarks":</p>
+                                <ul>
+                                    <li>1 month – Hearing screened</li>
+                                    <li>3 months – Hearing differences identified</li>
+                                    <li>6 months – Enrolled in early intervention services</li>
+                                </ul>
+                                <p>COEHDI also follows Colorado's expanded "1-3-6-6-9 Benchmarks":</p>
+                                <ul>
+                                    <li>6 months – Connected with Family-to-Family support</li>
+                                    <li>9 months – Connected with a deaf or hard of hearing adult</li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <h3 class="section-subtitle">How does COEHDI offer support?</h3>
+                                <p>The Ascent Program helps meet the last two goals by:</p>
+                                <ul>
+                                    <li>Connecting families with other families who have DHH children</li>
+                                    <li>Connecting families with adults who are Deaf, Hard of Hearing, or DeafBlind (DHHDB)</li>
+                                </ul>
+                                <p>These connections give families support, encouragement, and real-life experience as they raise their child.</p>
+                                <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 30px;">
+                                    <a href="#" class="btn btn-secondary">Family Request Form</a>
+                                    <a href="#" class="btn btn-secondary">Informational Meeting Deck (PDF)</a>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h3 class="section-subtitle">COEHDI Alliance and Work Groups</h3>
+                                <p>The COEHDI Alliance is an advisory committee of EHDI system partners, family members, DHH adults, professionals, and community members who work together to improve services for DHH children. All meetings are posted on our calendar and open to the public.</p>
+                                <p>In addition to Alliance meetings, COEHDI has several work groups that focus on system priorities. They provide input, advice, and recommendations to the Alliance. Anyone can join a work group — including parents of DHH children, DHH adults, community members, and professionals. These work groups give advice to the COEHDI Alliance.</p>
+                                <p>Anyone is welcome to participate in and contribute to Work Group or Alliance efforts!</p>
+                                <a href="#" class="btn btn-secondary" style="margin-top: 30px;">Meet the COEDHI Alliance members</a>
+                            </div>
+
+                            <div>
+                                <h3 class="section-subtitle">Get Our Newsletters</h3>
+                                <p>We offer two free newsletters:</p>
+                                <ul>
+                                    <li><em>The EHDItion</em>: This monthly newsletter shares updates, stories, and news from COEHDI.</li>
+                                    <li>Newborn Hearing Screening Monthly: This newsletter is for professionals who do hearing screenings with newborns. It includes updates, tips, and support for best practices.</li>
+                                </ul>
+                                <p>To sign up for either newsletter, please choose from the following buttons:</p>
+                                <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 30px;">
+                                    <a href="#" class="btn btn-secondary">Sign up to receive <em>The EHDItion</em> newsletter</a>
+                                    <a href="#" class="btn btn-secondary">Sign up to receive the Newborn Hearing Screening Monthly Newsletter</a>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h3 class="section-subtitle">More Resources</h3>
+                                <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 30px;">
+                                    <a href="#" class="btn btn-secondary">Newborn Hearing Screening Brochures</a>
+                                    <a href="#" class="btn btn-secondary">Unilateral Hearing Loss</a>
+                                    <a href="#" class="btn btn-secondary">Data</a>
+                                    <a href="#" class="btn btn-secondary">Alliance Documents</a>
+                                    <a href="#" class="btn btn-secondary">Task Force Documents</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ascent Program Tab Content -->
+                    <div id="ascent" class="coehdi-tab-content">
+                        <div style="display: flex; flex-direction: column; gap: 40px;">
+                            <div>
+                                <h2 class="section-title">Ascent Program</h2>
+                                <p class="section-intro">The Ascent Program is a free program for Colorado families with DHHDB children and youth, ages birth to 21 years of age, to connect with deaf, hard of hearing, and deafblind (DHHDB) adults. For families of DHHDB children older than 36 months, please contact our Community Relations team (outreach.cddhhdb@state.co.us) to receive expanded Ascent Program support.</p>
+                            </div>
+
+                            <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 30px;">
+                                <a href="#" class="btn btn-secondary">Service Provider Lookup</a>
+                                <a href="#" class="btn btn-secondary">Become a Vendor</a>
+                            </div>
+
+                            <div>
+                                <h3 class="section-subtitle">Guiding principles</h3>
+                                <p>The Ascent Program helps families with young deaf, hard of hearing, and deafblind (DHHDB) children connect with adults who are also DHHDB. This is important because most babies and toddlers who are DHHDB are the only ones in their family with that experience.</p>
+                                <p>The program creates a space where DHHDB adults can share their real-life stories and positive outlooks. These may include:</p>
+                                <ul>
+                                    <li>What it was like growing up DHHDB</li>
+                                    <li>School and learning experiences</li>
+                                    <li>Work and careers</li>
+                                    <li>Communicating with others</li>
+                                    <li>Advocating for themselves</li>
+                                    <li>Finding support and resources</li>
+                                    <li>Building a strong, healthy DHHDB identity</li>
+                                </ul>
+                                <p>By talking with DHHDB adults, families can learn what's possible for their children. Many parents have questions that only someone with lived experience can truly answer. While some families may worry about what their child might miss out on, DHHDB adults can offer a hopeful and empowering point of view. They help families bond with their child and support them in seeing the future with confidence.</p>
+                                <p>DHHDB adults in the program are trained and knowledgeable about different ways DHHDB children can learn language and communicate. They stay up to date on best practices so they can support families, answer questions, and share helpful information. While they may share their own stories, they also respect that each family will make their own decisions. Their goal is to support each family in a way that fits their unique needs.</p>
+                            </div>
+
+                            <div>
+                                <h4 class="section-sub-subtitle">What we value</h4>
+                                <ul>
+                                    <li><strong>Access:</strong> Families get clear, helpful information and learn from the real-life experiences of DHHDB adults.</li>
+                                    <li><strong>Community:</strong> Families build meaningful connections with DHHDB adults who understand their journey.</li>
+                                    <li><strong>Empowerment:</strong> Families grow more confident in making decisions that are right for them and their child.</li>
+                                    <li><strong>Inclusivity & Diversity:</strong> All families and DHHDB adults are welcomed and respected. Every family's differences are honored.</li>
+                                    <li><strong>Informed Decision-Making:</strong> Families get the tools and support they need to make good decisions for their child.</li>
+                                    <li><strong>Relationships:</strong> Families and DHHDB adults learn from one another and build strong connections along the way.</li>
+                                </ul>
+                            </div>
+
+                            <div style="display: flex; gap: 40px;">
+                                <div style="flex: 1;">
+                                    <h4 class="section-sub-subtitle">Our mission</h4>
+                                    <p>We connect deaf, hard of hearing, and deafblind adults with families of young DHHDB children. Through these connections, we build relationships, share support, and help families make informed decisions about their child's future.</p>
+                                </div>
+                                <div style="flex: 1;">
+                                    <h4 class="section-sub-subtitle">Our vision</h4>
+                                    <p>DHHDB adults helping families imagine all the possibilities for their children.</p>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h3 class="section-subtitle">DHHDB adults in the Ascent Program</h3>
+                                <p>List coming soon.</p>
+                            </div>
+
+                            <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 30px;">
+                                <a href="#" class="btn btn-secondary">Want to become a Mentor? (DHHDB adults only)</a>
+                                <a href="#" class="btn btn-secondary">Want a visit from a DHHDB adult?</a>
+                            </div>
+
+                            <div>
+                                <h3 class="section-subtitle">Ascent Program - Frequently Asked Questions</h3>
+                                
+                                <div style="margin-bottom: 30px;">
+                                    <h4 class="section-sub-subtitle">What is the Ascent Program?</h4>
+                                    <p>The Ascent Program helps families with young children who are Deaf, Hard of Hearing, or DeafBlind (DHHDB) connect with DHHDB adults. Most babies and toddlers who are DHHDB are the only DHHDB person in their family. This program gives families a chance to meet DHHDB adults and learn from their real-life experiences. These might include:</p>
+                                    <ul>
+                                        <li>Growing up DHHDB</li>
+                                        <li>Going to school</li>
+                                        <li>Working and career stories</li>
+                                        <li>How they communicate</li>
+                                        <li>Self-advocacy</li>
+                                        <li>Finding resources</li>
+                                        <li>Building a positive DHHDB identity</li>
+                                    </ul>
+                                </div>
+
+                                <div style="margin-bottom: 30px;">
+                                    <h4 class="section-sub-subtitle">Why is this program important?</h4>
+                                    <p>DHHDB adults can help families see what's possible for their child's future. Parents often have questions that DHHDB adults can answer best, based on their own lived experience. While it's natural for some families to worry about what their child might miss out on, DHHDB adults help shift the focus to what their child can do. They offer encouragement and support, helping parents build strong bonds with their DHHDB child.</p>
+                                    <p>All DHHDB adults in the program are trained and stay up-to-date on communication options, language development, and family support. They share their own experiences—but always respect each family's unique decisions.</p>
+                                </div>
+
+                                <div style="margin-bottom: 30px;">
+                                    <h4 class="section-sub-subtitle">What does the Ascent Program value?</h4>
+                                    <ul>
+                                        <li><strong>Access:</strong> Families get information, support, and community connections.</li>
+                                        <li><strong>Community:</strong> Families build relationships with DHHDB adults.</li>
+                                        <li><strong>Empowerment:</strong> Families gain confidence in making decisions.</li>
+                                        <li><strong>Inclusivity & Diversity:</strong> All families are welcome and celebrated.</li>
+                                        <li><strong>Informed Decision-Making:</strong> Families get what they need to decide what's best for them.</li>
+                                        <li><strong>Relationships:</strong> Families and DHHDB adults learn from each other and grow together.</li>
+                                    </ul>
+                                </div>
+
+                                <div style="margin-bottom: 30px;">
+                                    <h4 class="section-sub-subtitle">Who can participate in the Ascent Program?</h4>
+                                    <ul>
+                                        <li>Families who live in Colorado</li>
+                                        <li>Children ages birth to 21 years</li>
+                                        <li>Families with a child who is deaf, hard of hearing, and deafblind</li>
+                                    </ul>
+                                </div>
+
+                                <div style="margin-bottom: 30px;">
+                                    <h4 class="section-sub-subtitle">What does it take to work with the program as a DHHDB adult?</h4>
+                                    <p>We seek:</p>
+                                    <ul>
+                                        <li>A diverse group of individuals;</li>
+                                        <li>Who enjoy working with children and families;</li>
+                                        <li>Live in various geographic regions throughout the state;</li>
+                                        <li>Who honor family values and family decision-making; and</li>
+                                        <li>Are willing to collaborate with a variety of people from diverse backgrounds</li>
+                                    </ul>
+                                </div>
+
+                                <div>
+                                    <h3 class="section-subtitle">What We're looking for in DHHDB adults</h3>
+                                    
+                                    <div style="margin-bottom: 30px;">
+                                        <h4 class="section-sub-subtitle">Main responsibilities (what you'll do):</h4>
+                                        <ul>
+                                            <li>Visit families at home or meet them at events (in person or online) to share your experiences and support them.</li>
+                                            <li>Work together with the Ascent Program team.</li>
+                                            <li>Help families connect with services and resources in the community.</li>
+                                            <li>Talk with families in ways that work for them—with or without an interpreter.</li>
+                                            <li>Support each family's personal choices and goals for their child.</li>
+                                            <li>Keep information private and follow all federal and state privacy laws.</li>
+                                            <li>Take part in yearly trainings to continue learning and growing.</li>
+                                        </ul>
+                                    </div>
+
+                                    <div style="margin-bottom: 30px;">
+                                        <h4 class="section-sub-subtitle">What you should know</h4>
+                                        <ul>
+                                            <li>How the Colorado EHDI Program works.</li>
+                                            <li>The rules and procedures of the Ascent Program.</li>
+                                            <li>That every family is unique, with their own values, beliefs, and ways of doing things.</li>
+                                        </ul>
+                                    </div>
+
+                                    <div style="margin-bottom: 30px;">
+                                        <h4 class="section-sub-subtitle">Personal qualities we value</h4>
+                                        <ul>
+                                            <li>Understanding different points of view.</li>
+                                            <li>Being organized and able to plan ahead.</li>
+                                            <li>Enjoying time with children and families.</li>
+                                            <li>Being reliable and on time.</li>
+                                            <li>Being friendly and easy to talk to.</li>
+                                        </ul>
+                                    </div>
+
+                                    <div style="margin-bottom: 30px;">
+                                        <h4 class="section-sub-subtitle">Skills you'll need</h4>
+                                        <ul>
+                                            <li>Be able to clearly share information so families understand.</li>
+                                            <li>Feel comfortable working with people from different cultures and language backgrounds.</li>
+                                            <li>Write clear reports and emails.</li>
+                                            <li>Be a good team player with families and other professionals.</li>
+                                        </ul>
+                                    </div>
+
+                                    <div>
+                                        <h4 class="section-sub-subtitle">Requirements</h4>
+                                        <ul>
+                                            <li>Must pass State background checks.</li>
+                                            <li>Must be deaf, hard of hearing, or deafblind.</li>
+                                            <li>Must be at least 18 years old.</li>
+                                            <li>Must live in Colorado.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -98,68 +404,90 @@
 
     <!-- Contact Band -->
     <section id="contact" class="homepage-section--contact">
-        <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px;">
-            <div class="contact-band" style="display: flex; justify-content: space-between; align-items: center; gap: 2rem;">
+        <div class="page-wrapper">
+            <div class="contact-band">
                 <div class="contact-band__content">
-                    <h2 class="contact-band__title" style="font-family: var(--font-heading); font-size: var(--font-size-h2); color: white; margin-bottom: 1rem;">Need help or have a question?</h2>
-                    <p class="contact-band__summary" style="font-size: var(--font-size-body); color: rgba(255,255,255,0.9);">We're here to help. Reach out to our team for support, information, or to get connected with resources.</p>
+                    <h2 class="contact-band__title">Need help or have a question?</h2>
+                    <p class="contact-band__summary">We're here to help. Reach out to our team for support, information, or to get connected with resources.</p>
                 </div>
-                <div class="contact-band__actions" style="display: flex; flex-direction: column; gap: 0.5rem;">
-                    <a href="tel:+1-303-866-4824" class="contact-band__phone" style="display: flex; align-items: center; gap: 8px; color: white; text-decoration: none;">
-                        <img src="../images/icon-phone.svg" alt="Phone icon" style="width: 20px; height: 20px;">
-                        303-866-4824
-                    </a>
-                    <a href="mailto:office.cddhhdb@state.co.us" class="contact-band__email" style="display: flex; align-items: center; gap: 8px; color: white; text-decoration: none; margin-bottom: 1rem;">
-                        <img src="../images/icon-mail.svg" alt="Email icon" style="width: 20px; height: 20px;">
-                        office.cddhhdb@state.co.us
-                    </a>
-                    <a href="../index.html#contact" class="btn btn-primary">Contact Us</a>
+                <div class="contact-band__actions">
+                    <a href="../index.html#contact-form" class="btn btn-primary">Contact Us</a>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="cdrd-footer" style="background: white; padding: 3rem 0 1rem;">
-        <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px;">
-            <div class="cdrd-footer-content" style="display: flex; gap: 136px; align-items: flex-start; margin-bottom: 1.5rem; flex-wrap: wrap;">
+    <footer class="cdrd-footer">
+        <div class="page-wrapper">
+            <div class="cdrd-footer-content">
                 <div class="cdrd-footer-logo">
-                    <img src="../images/logo-cddhhdb-horizontal.png" alt="CDDHHDB Logo" style="max-width: 480px; height: auto;">
+                    <img src="../images/logo-cddhhdb-horizontal.png" alt="CDDHHDB Logo">
                 </div>
-                <div class="cdrd-footer-contact" style="display: flex; flex-direction: column; gap: 26px; width: 320px;">
-                    <h5 style="margin: 0; font-family: var(--font-heading); font-size: var(--font-size-h5); color: var(--color-text-primary);">Contact Us</h5>
-                    <div class="cdrd-footer-contact-item" style="display: flex; gap: 10px; align-items: center;">
-                        <img src="../images/icon-phone.svg" alt="Phone icon" style="width: 16px; height: 16px;">
-                        <a href="tel:+1-303-866-4824" style="color: var(--color-text-gray); text-decoration: none;">303-866-4824</a>
+                <div class="cdrd-footer-contact">
+                    <h5>Contact Us</h5>
+                    <div class="cdrd-footer-contact-item">
+                        <img src="../images/icon-mail.svg" alt="Email icon">
+                        <a href="mailto:office.cddhhdb@state.co.us">office.cddhhdb@state.co.us</a>
                     </div>
-                    <div class="cdrd-footer-contact-item" style="display: flex; gap: 10px; align-items: center;">
-                        <img src="../images/icon-mail.svg" alt="Email icon" style="width: 16px; height: 16px;">
-                        <a href="mailto:office.cddhhdb@state.co.us" style="color: var(--color-text-gray); text-decoration: none;">office.cddhhdb@state.co.us</a>
+                    <div class="cdrd-footer-contact-item">
+                        <img src="../images/icon-phone.svg" alt="Phone icon">
+                        <p>720-457-3679</p>
+                    </div>
+                    <div class="cdrd-footer-contact-item">
+                        <img src="../images/icon-location.svg" alt="Location icon">
+                        <p>1575 Sherman Street, Denver, CO 80203</p>
+                    </div>
+                    <div class="cdrd-footer-contact-item">
+                        <img src="../images/icon-fax.svg" alt="Fax icon">
+                        <p>303-866-4831</p>
+                    </div>
+                    <div class="cdrd-footer-socials">
+                        <a href="https://facebook.com/cddhhdb" aria-label="Facebook"><img src="../images/icon-facebook.svg" alt="Facebook"></a>
+                        <a href="https://linkedin.com/cddhhdb" aria-label="LinkedIn"><img src="../images/icon-linkedin.svg" alt="LinkedIn"></a>
+                        <a href="https://instagram.com/cddhhdb" aria-label="Instagram"><img src="../images/icon-instagram.svg" alt="Instagram"></a>
+                        <a href="https://youtube.com/cddhhdb" aria-label="YouTube"><img src="../images/icon-youtube.svg" alt="YouTube"></a>
                     </div>
                 </div>
-                <div class="cdrd-footer-links" style="display: flex; flex-direction: column; gap: 14px; width: 280px;">
-                    <a href="../about-us.html" style="color: var(--color-text-primary); text-decoration: none;">About Us</a>
-                    <a href="../programs.html" style="color: var(--color-text-primary); text-decoration: none;">Programs</a>
-                    <a href="../resources.html" style="color: var(--color-text-primary); text-decoration: none;">Resources</a>
-                    <a href="../index.html#contact" style="color: var(--color-text-primary); text-decoration: none;">Contact</a>
-                </div>
-                <div class="cdrd-footer-socials" style="display: flex; gap: 20px; align-items: center;">
-                    <a href="https://facebook.com/cddhhdb" aria-label="Facebook">
-                        <img src="../images/icon-facebook.svg" alt="Facebook" style="width: 24px; height: 24px;">
-                    </a>
-                    <a href="https://youtube.com/cddhhdb" aria-label="YouTube">
-                        <img src="../images/icon-youtube.svg" alt="YouTube" style="width: 24px; height: 24px;">
-                    </a>
-                    <a href="https://instagram.com/cddhhdb" aria-label="Instagram">
-                        <img src="../images/icon-instagram.svg" alt="Instagram" style="width: 24px; height: 24px;">
-                    </a>
+                <div class="cdrd-footer-links">
+                    <a href="../about-us.html" class="cdrd-footer-link">About Us</a>
+                    <a href="../programs.html" class="cdrd-footer-link">Programs</a>
+                    <a href="../vendors.html" class="cdrd-footer-link">Vendors</a>
+                    <a href="../resources.html" class="cdrd-footer-link">Resources</a>
+                    <a href="../stay-connected.html" class="cdrd-footer-link">News</a>
+                    <a href="../service-provider-lookup.html" class="cdrd-footer-link">Service Provider Lookup</a>
+                    <a href="../resource-directory.html" class="cdrd-footer-link">Resource Directory</a>
+                    <a href="../contact.html" class="cdrd-footer-link">Contact</a>
+                    <a href="../complaints-feedback.html" class="cdrd-footer-link">Complaints & Feedback</a>
+                    <a href="../accessibility.html" class="cdrd-footer-link">Accessibility Statement</a>
                 </div>
             </div>
-            <div class="cdrd-footer-copyright" style="border-top: 1px solid var(--color-border-gray); padding: 20px 0; display: flex; justify-content: space-between;">
-                <p style="margin: 0; color: var(--color-text-gray); font-size: var(--font-size-tag);">&copy; 2025 Colorado Division for the Deaf, Hard of Hearing, and DeafBlind. All rights reserved.</p>
+            <div class="cdrd-footer-copyright">
+                <p class="cdrd-footer-copyright-text">&copy; 2023 CDDHHDB. All rights reserved.</p>
             </div>
         </div>
     </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabButtons = document.querySelectorAll('.coehdi-tab-button');
+            const tabContents = document.querySelectorAll('.coehdi-tab-content');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons and hide all content
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+
+                    // Add active class to clicked button
+                    this.classList.add('active');
+
+                    // Show corresponding content
+                    const targetTab = this.dataset.tab;
+                    document.getElementById(targetTab).classList.add('active');
+                });
+            });
+        });
+    </script>
 </body>
 </html>
-
