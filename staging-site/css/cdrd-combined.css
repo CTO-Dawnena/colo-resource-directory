@@ -486,12 +486,19 @@ a.program-card:hover {
   text-decoration: underline;
 }
 
+.cdrd-header-wrapper {
+  position: relative;
+  z-index: 100;
+}
+
 .cdrd-header {
   background-color: var(--color-bg-white);
   padding: 25px var(--spacing-page-gutter);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  position: relative;
+  z-index: 100;
 }
 
 .cdrd-header__inner {
@@ -538,21 +545,81 @@ a.program-card:hover {
 .cdrd-hero {
   background-image: url('../images/hero-tem.jpg');
   background-size: cover;
-  background-position: center top;
+  background-position: center center;
+  background-attachment: scroll;
   position: relative;
-  padding: 8rem 0 3rem; /* Increased top padding significantly to move content down */
-  min-height: 600px; /* Increased min-height to provide more space */
+  padding: 4rem 0 3rem; /* Reduced top padding to move content up */
+  /* Use aspect ratio to maintain parity - prevents cropping on resize */
+  aspect-ratio: 16 / 9;
+  min-height: 500px; /* Fallback for older browsers */
+  max-height: 800px; /* Prevent excessive height on very wide screens */
   display: flex;
-  align-items: flex-end; /* Position content at the bottom */
+  align-items: center; /* Center content vertically to make it visible without scrolling */
   justify-content: flex-start; /* Align content to the left */
+  /* Optimize image loading */
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  will-change: background-image;
+  /* Prevent cropping on resize - maintain image parity */
+  background-repeat: no-repeat;
+  overflow: hidden; /* Ensure content doesn't overflow */
+}
+
+/* Responsive hero image - maintain parity on resize */
+@media (max-width: 1200px) {
+  .cdrd-hero {
+    background-position: center center;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 768px) {
+  .cdrd-hero {
+    background-size: cover;
+    background-position: center center;
+    aspect-ratio: 16 / 9;
+    min-height: 400px;
+    max-height: 600px;
+  }
+}
+
+@media (min-width: 1400px) {
+  .cdrd-hero {
+    background-size: cover;
+    background-position: center center;
+    aspect-ratio: 16 / 9;
+    max-height: 900px;
+  }
+}
+
+/* Fallback for browsers that don't support aspect-ratio */
+@supports not (aspect-ratio: 16 / 9) {
+  .cdrd-hero {
+    height: 56.25vw; /* 16:9 aspect ratio using viewport width */
+    min-height: 500px;
+    max-height: 800px;
+  }
+  
+  @media (max-width: 768px) {
+    .cdrd-hero {
+      min-height: 400px;
+      max-height: 600px;
+    }
+  }
+  
+  @media (min-width: 1400px) {
+    .cdrd-hero {
+      max-height: 900px;
+    }
+  }
 }
 
 .cdrd-hero::before {
   content: '';
   position: absolute;
   inset: 0;
-  /* Updated to 30% opacity overlay (70% image visibility) */
-  background: linear-gradient(90deg, rgba(27, 31, 76, 0.3) 0%, rgba(27, 31, 76, 0.3) 100%), linear-gradient(90deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.15) 100%);
+  /* 80% opacity overlay using #1B1F4C (rgb(27, 31, 76)) */
+  background: rgba(27, 31, 76, 0.8);
   z-index: 0;
 }
 
@@ -560,15 +627,18 @@ a.program-card:hover {
   position: relative;
   z-index: 1;
   color: white;
-  padding-bottom: 4rem; /* Increased bottom padding to position content lower on the image */
-  margin-top: auto; /* Push content to bottom */
+  padding-bottom: 0; /* Removed bottom padding since content is now centered */
+  margin-top: 0; /* Removed margin-top since content is centered */
 }
 
 /* About Us Hero Section */
 .cdrd-hero-about {
-  height: 475px;
   position: relative;
   overflow: hidden;
+  /* Use aspect ratio to maintain parity - prevents cropping on resize */
+  aspect-ratio: 16 / 9;
+  min-height: 500px;
+  max-height: 800px;
 }
 
 .cdrd-hero-about__image {
@@ -576,16 +646,76 @@ a.program-card:hover {
   inset: 0;
   background-image: url('../images/about-us/about-us-hero.jpg');
   background-size: cover;
-  background-position: center;
+  background-position: center center;
   background-repeat: no-repeat;
+  background-attachment: scroll;
   z-index: 0;
+  /* Optimize image loading */
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  will-change: background-image;
+}
+
+/* Responsive about hero image - maintain parity on resize */
+@media (max-width: 1200px) {
+  .cdrd-hero-about {
+    aspect-ratio: 16 / 9;
+  }
+  .cdrd-hero-about__image {
+    background-position: center center;
+  }
+}
+
+@media (max-width: 768px) {
+  .cdrd-hero-about {
+    aspect-ratio: 16 / 9;
+    min-height: 400px;
+    max-height: 600px;
+  }
+  .cdrd-hero-about__image {
+    background-size: cover;
+    background-position: center center;
+  }
+}
+
+@media (min-width: 1400px) {
+  .cdrd-hero-about {
+    aspect-ratio: 16 / 9;
+    max-height: 900px;
+  }
+  .cdrd-hero-about__image {
+    background-size: cover;
+    background-position: center center;
+  }
+}
+
+/* Fallback for browsers that don't support aspect-ratio */
+@supports not (aspect-ratio: 16 / 9) {
+  .cdrd-hero-about {
+    height: 56.25vw; /* 16:9 aspect ratio using viewport width */
+    min-height: 500px;
+    max-height: 800px;
+  }
+  
+  @media (max-width: 768px) {
+    .cdrd-hero-about {
+      min-height: 400px;
+      max-height: 600px;
+    }
+  }
+  
+  @media (min-width: 1400px) {
+    .cdrd-hero-about {
+      max-height: 900px;
+    }
+  }
 }
 
 .cdrd-hero-about__overlay {
   position: absolute;
   inset: 0;
-  /* 30% opacity overlay (70% image visibility) */
-  background: linear-gradient(90deg, rgba(27, 31, 76, 0.3) 0%, rgba(27, 31, 76, 0.3) 100%), linear-gradient(90deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.15) 100%);
+  /* 80% opacity overlay using #1B1F4C (rgb(27, 31, 76)) */
+  background: rgba(27, 31, 76, 0.8);
   z-index: 1;
 }
 
@@ -1004,7 +1134,8 @@ a.program-card:hover {
 .cdrd-hero-vendors__overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(27, 31, 76, 0.5) 0%, rgba(27, 31, 76, 0.5) 100%), linear-gradient(90deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.25) 100%);
+  /* 80% opacity overlay using #1B1F4C (rgb(27, 31, 76)) */
+  background: rgba(27, 31, 76, 0.8);
   z-index: 1;
 }
 
@@ -1236,7 +1367,8 @@ a.program-card:hover {
 .cdrd-hero-stay-connected__overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(27, 31, 76, 0.5) 0%, rgba(27, 31, 76, 0.5) 100%), linear-gradient(90deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.25) 100%);
+  /* 80% opacity overlay using #1B1F4C (rgb(27, 31, 76)) */
+  background: rgba(27, 31, 76, 0.8);
   z-index: 1;
 }
 
@@ -1601,6 +1733,8 @@ a.program-card:hover {
 /* Homepage Sections */
 .homepage-section {
   padding: 3rem 0;
+  position: relative;
+  z-index: 1;
 }
 
 .homepage-section--programs {
@@ -1667,21 +1801,15 @@ a.program-card:hover {
 
 /* Contact Band */
 .homepage-section--contact {
-  background-color: var(--color-bg-dark);
-  background-image: url('../images/bg-got-question.jpg');
-  background-size: cover;
-  background-position: center bottom; /* Changed to show faces instead of midsections */
+  background-color: #1B1F4C; /* Solid blue background */
+  background-image: none; /* Remove background image */
   position: relative;
-  padding: 4rem 0; /* Increased padding to move content down */
+  padding: 4rem 0;
 }
 
+/* Remove overlay for solid blue background */
 .homepage-section--contact::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  /* 70% opacity overlay (30% image visibility) */
-  background: linear-gradient(90deg, rgba(27, 31, 76, 0.7) 0%, rgba(27, 31, 76, 0.7) 100%), linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.35) 100%);
-  z-index: 0;
+  display: none;
 }
 
 .homepage-section--contact .contact-band {
@@ -1710,6 +1838,7 @@ a.program-card:hover {
   line-height: var(--line-height-heading);
   color: var(--color-text-white);
   margin-bottom: var(--spacing-element-gap);
+  text-transform: none; /* Ensure text stays as written, no capitalization */
 }
 
 .contact-band__summary {
@@ -1723,13 +1852,20 @@ a.program-card:hover {
   gap: 0.5rem;
 }
 
-.contact-band__phone {
+.contact-band__phone,
+.contact-band__email {
   font-weight: 500;
   text-decoration: none;
-  color: var(--color-text-primary, #111827);
+  color: var(--color-text-white) !important;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-.contact-band__phone:hover, .contact-band__phone:focus {
+.contact-band__phone:hover, 
+.contact-band__phone:focus,
+.contact-band__email:hover,
+.contact-band__email:focus {
   text-decoration: underline;
 }
 
@@ -1754,9 +1890,14 @@ a.program-card:hover {
 }
 
 .cdrd-footer-logo-img {
-  max-width: 480px;
+  max-width: 300px;
   height: auto;
   /* Logo in original colors - no filter */
+}
+
+.cdrd-footer-logo img {
+  max-width: 300px;
+  height: auto;
 }
 
 .cdrd-footer-contact {
@@ -1791,7 +1932,8 @@ a.program-card:hover {
 .cdrd-footer-icon {
   width: 16px;
   height: 16px;
-  filter: brightness(0) saturate(100%) invert(78%) sepia(98%) saturate(1352%) hue-rotate(1deg) brightness(102%) contrast(101%) !important; /* Yellow icons */
+  /* All footer icons are blue to match email icon */
+  filter: brightness(0) saturate(100%) invert(27%) sepia(98%) saturate(2000%) hue-rotate(220deg) brightness(0.9) contrast(1.2) !important;
 }
 
 .cdrd-footer-link {
@@ -1821,7 +1963,8 @@ a.program-card:hover {
 .cdrd-footer-social-icon {
   width: 24px;
   height: 24px;
-  filter: brightness(0) saturate(100%) invert(78%) sepia(98%) saturate(1352%) hue-rotate(1deg) brightness(102%) contrast(101%) !important; /* Yellow social icons */
+  /* All footer icons are blue to match email icon */
+  filter: brightness(0) saturate(100%) invert(27%) sepia(98%) saturate(2000%) hue-rotate(220deg) brightness(0.9) contrast(1.2) !important;
 }
 
 .cdrd-footer-links {
@@ -1919,10 +2062,28 @@ a.program-card:hover {
   }
   
   /* Header - mobile layout */
+  .cdrd-header {
+    position: relative;
+    z-index: 10;
+  }
+  
   .cdrd-header > div[style*="max-width: 1280px"] {
     flex-direction: column !important;
     align-items: flex-start !important;
     padding: 0 20px !important;
+  }
+  
+  .cdrd-header__logo {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    margin-bottom: 1rem;
+    max-width: 100%;
+  }
+  
+  .cdrd-header__logo img {
+    max-width: 100%;
+    height: auto;
   }
   
   .cdrd-header__nav {
@@ -1931,6 +2092,8 @@ a.program-card:hover {
     align-items: flex-start !important;
     gap: 15px !important;
     margin-top: 1rem;
+    position: relative;
+    z-index: 10;
   }
   
   .cdrd-header__nav a {
@@ -2072,19 +2235,41 @@ a.program-card:hover {
 
 /* Phone and Email Icons - Yellow Color (#fed107) */
 /* Footer contact icons */
+/* Footer icons - all blue to match email icon */
 .cdrd-footer-contact-item img[src*="icon-phone"],
 .cdrd-footer-contact-item img[src*="icon-mail"],
+.cdrd-footer-contact-item img[src*="icon-location"],
+.cdrd-footer-contact-item img[src*="icon-fax"],
 .cdrd-footer-contact-item img[alt*="Phone icon"],
-.cdrd-footer-contact-item img[alt*="Email icon"] {
-  filter: brightness(0) saturate(100%) invert(78%) sepia(98%) saturate(1352%) hue-rotate(1deg) brightness(102%) contrast(101%) !important;
+.cdrd-footer-contact-item img[alt*="Email icon"],
+.cdrd-footer-contact-item img[alt*="Location icon"],
+.cdrd-footer-contact-item img[alt*="Fax icon"] {
+  filter: brightness(0) saturate(100%) invert(27%) sepia(98%) saturate(2000%) hue-rotate(220deg) brightness(0.9) contrast(1.2) !important; /* Blue color */
+}
+
+/* Social media icons - all blue to match email icon */
+.cdrd-footer-socials img[src*="icon-facebook"],
+.cdrd-footer-socials img[src*="icon-linkedin"],
+.cdrd-footer-socials img[src*="icon-instagram"],
+.cdrd-footer-socials img[src*="icon-twitter"],
+.cdrd-footer-socials img[src*="icon-x"],
+.cdrd-footer-socials img[src*="icon-youtube"],
+.cdrd-footer-socials img[alt*="Facebook"],
+.cdrd-footer-socials img[alt*="LinkedIn"],
+.cdrd-footer-socials img[alt*="Instagram"],
+.cdrd-footer-socials img[alt*="Twitter"],
+.cdrd-footer-socials img[alt*="X"],
+.cdrd-footer-socials img[alt*="YouTube"] {
+  filter: brightness(0) saturate(100%) invert(27%) sepia(98%) saturate(2000%) hue-rotate(220deg) brightness(0.9) contrast(1.2) !important; /* Blue color */
 }
 
 /* Contact band icons */
+/* Contact band icons - Yellow color (#fed107) for "Need help or have a question?" section only */
 .contact-band__phone img[src*="icon-phone"],
 .contact-band__email img[src*="icon-mail"],
 .contact-band__phone img[alt*="Phone icon"],
 .contact-band__email img[alt*="Email icon"] {
-  filter: brightness(0) saturate(100%) invert(78%) sepia(98%) saturate(1352%) hue-rotate(1deg) brightness(102%) contrast(101%) !important;
+  filter: brightness(0) saturate(100%) invert(78%) sepia(98%) saturate(1352%) hue-rotate(1deg) brightness(102%) contrast(101%) !important; /* Yellow color (#fed107) */
 }
 
 /* Header contact icons (if they exist) */
@@ -2397,6 +2582,12 @@ body, html {
   
   .cdrd-footer-content > div {
     width: 100% !important;
+  }
+  
+  .cdrd-footer-logo img,
+  .cdrd-footer-logo-img {
+    max-width: 250px !important;
+    height: auto !important;
   }
 }
 
@@ -2898,6 +3089,15 @@ body {
 /* Ensure sufficient color contrast for all text */
 p, span, div, a {
   color: var(--color-text-primary);
+}
+
+/* Footer logo responsive sizing */
+@media (max-width: 768px) {
+  .cdrd-footer-logo img,
+  .cdrd-footer-logo-img {
+    max-width: 250px !important;
+    height: auto !important;
+  }
 }
 
 /* Links must be distinguishable */

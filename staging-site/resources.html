@@ -140,43 +140,60 @@
     </section>
 
     <!-- Footer -->
-    <footer class="cdrd-footer" style="background: white; padding: 3rem 0 1rem;">
+    <footer class="cdrd-footer" role="contentinfo">
         <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px;">
-            <div class="cdrd-footer-content" style="display: flex; gap: 136px; align-items: flex-start; margin-bottom: 1.5rem; flex-wrap: wrap;">
+            <div class="cdrd-footer-content">
                 <div class="cdrd-footer-logo">
-                    <img src="images/logo-cddhhdb-horizontal.png" alt="CDDHHDB Logo" style="max-width: 480px; height: auto;">
+                    <img src="images/logo-cddhhdb-horizontal.png" alt="CDDHHDB Logo" class="cdrd-footer-logo-img">
                 </div>
-                <div class="cdrd-footer-contact" style="display: flex; flex-direction: column; gap: 26px; width: 320px;">
-                    <h5 style="margin: 0; font-family: var(--font-heading); font-size: var(--font-size-h5); color: var(--color-text-primary);">Contact Us</h5>
-                    <div class="cdrd-footer-contact-item" style="display: flex; gap: 10px; align-items: center;">
-                        <img src="images/icon-phone.svg" alt="Phone icon" style="width: 16px; height: 16px;">
-                        <a href="tel:+1-303-866-4824" style="color: var(--color-text-gray); text-decoration: none;">303-866-4824</a>
+                <div class="cdrd-footer-contact">
+                    <h5 class="cdrd-footer-contact-title">Contact Us</h5>
+                    <div class="cdrd-footer-contact-item">
+                        <img src="images/icon-mail.svg" alt="Email icon" class="cdrd-footer-icon">
+                        <a href="mailto:office.cddhhdb@state.co.us" class="cdrd-footer-link">office.cddhhdb@state.co.us</a>
                     </div>
-                    <div class="cdrd-footer-contact-item" style="display: flex; gap: 10px; align-items: center;">
-                        <img src="images/icon-mail.svg" alt="Email icon" style="width: 16px; height: 16px;">
-                        <a href="mailto:office.cddhhdb@state.co.us" style="color: var(--color-text-gray); text-decoration: none;">office.cddhhdb@state.co.us</a>
+                    <div class="cdrd-footer-contact-item">
+                        <img src="images/icon-phone.svg" alt="Phone icon" class="cdrd-footer-icon">
+                        <a href="tel:+1-720-457-3679" class="cdrd-footer-link">720-457-3679</a>
+                    </div>
+                    <div class="cdrd-footer-contact-item">
+                        <img src="images/icon-location.svg" alt="Location icon" class="cdrd-footer-icon">
+                        <span class="cdrd-footer-link">1575 Sherman Street, Denver, CO 80203</span>
+                    </div>
+                    <div class="cdrd-footer-contact-item">
+                        <img src="images/icon-fax.svg" alt="Fax icon" class="cdrd-footer-icon">
+                        <span class="cdrd-footer-link">303-866-4831</span>
+                    </div>
+                    <div class="cdrd-footer-socials">
+                        <a href="https://facebook.com/cddhhdb" aria-label="Facebook" class="cdrd-footer-social-link">
+                            <img src="images/icon-facebook.svg" alt="Facebook" class="cdrd-footer-social-icon">
+                        </a>
+                        <a href="https://linkedin.com/cddhhdb" aria-label="LinkedIn" class="cdrd-footer-social-link">
+                            <img src="images/icon-linkedin.svg" alt="LinkedIn" class="cdrd-footer-social-icon">
+                        </a>
+                        <a href="https://youtube.com/cddhhdb" aria-label="YouTube" class="cdrd-footer-social-link">
+                            <img src="images/icon-youtube.svg" alt="YouTube" class="cdrd-footer-social-icon">
+                        </a>
+                        <a href="https://instagram.com/cddhhdb" aria-label="Instagram" class="cdrd-footer-social-link">
+                            <img src="images/icon-instagram.svg" alt="Instagram" class="cdrd-footer-social-icon">
+                        </a>
                     </div>
                 </div>
-                <div class="cdrd-footer-links" style="display: flex; flex-direction: column; gap: 14px; width: 280px;">
-                    <a href="about-us.html" style="color: var(--color-text-primary); text-decoration: none;">About Us</a>
-                    <a href="programs.html" style="color: var(--color-text-primary); text-decoration: none;">Programs</a>
-                    <a href="resources.html" style="color: var(--color-text-primary); text-decoration: none;">Resources</a>
-                    <a href="index.html#contact" style="color: var(--color-text-primary); text-decoration: none;">Contact</a>
-                </div>
-                <div class="cdrd-footer-socials" style="display: flex; gap: 20px; align-items: center;">
-                    <a href="https://facebook.com/cddhhdb" aria-label="Facebook">
-                        <img src="images/icon-facebook.svg" alt="Facebook" style="width: 24px; height: 24px;">
-                    </a>
-                    <a href="https://youtube.com/cddhhdb" aria-label="YouTube">
-                        <img src="images/icon-youtube.svg" alt="YouTube" style="width: 24px; height: 24px;">
-                    </a>
-                    <a href="https://instagram.com/cddhhdb" aria-label="Instagram">
-                        <img src="images/icon-instagram.svg" alt="Instagram" style="width: 24px; height: 24px;">
-                    </a>
+                <div class="cdrd-footer-links">
+                    <h5 class="cdrd-footer-contact-title" style="margin-bottom: 1rem;">About us</h5>
+                    <a href="programs.html" class="cdrd-footer-link">Programs</a>
+                    <a href="vendors.html" class="cdrd-footer-link">Vendors</a>
+                    <a href="resources.html" class="cdrd-footer-link">Resources</a>
+                    <a href="stay-connected.html" class="cdrd-footer-link">News</a>
+                    <a href="service-provider-lookup.html" class="cdrd-footer-link">Service Provider Lookup</a>
+                    <a href="resource-directory.html" class="cdrd-footer-link">Resource Directory</a>
+                    <a href="contact.html" class="cdrd-footer-link">Contact</a>
+                    <a href="complaints-feedback.html" class="cdrd-footer-link">Complaints & Feedback</a>
+                    <a href="accessibility.html" class="cdrd-footer-link">Accessibility Statement</a>
                 </div>
             </div>
-            <div class="cdrd-footer-copyright" style="border-top: 1px solid var(--color-border-gray); padding: 20px 0; display: flex; justify-content: space-between;">
-                <p style="margin: 0; color: var(--color-text-gray); font-size: var(--font-size-tag);">&copy; 2025 Colorado Division for the Deaf, Hard of Hearing, and DeafBlind. All rights reserved.</p>
+            <div class="cdrd-footer-copyright">
+                <p class="cdrd-footer-copyright-text">&copy; 2023 CDDHHDB. All rights reserved.</p>
             </div>
         </div>
     </footer>
