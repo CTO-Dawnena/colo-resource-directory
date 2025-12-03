@@ -2233,34 +2233,33 @@ a.program-card:hover {
   color: white !important;
 }
 
-/* Phone and Email Icons - Yellow Color (#fed107) */
-/* Footer contact icons */
-/* Footer icons - all blue to match email icon */
+/* Footer icons - Blue color (#252b69) for email, phone, Facebook, YouTube, Instagram */
+/* Footer contact icons - Email and Phone */
 .cdrd-footer-contact-item img[src*="icon-phone"],
 .cdrd-footer-contact-item img[src*="icon-mail"],
-.cdrd-footer-contact-item img[src*="icon-location"],
-.cdrd-footer-contact-item img[src*="icon-fax"],
 .cdrd-footer-contact-item img[alt*="Phone icon"],
-.cdrd-footer-contact-item img[alt*="Email icon"],
-.cdrd-footer-contact-item img[alt*="Location icon"],
-.cdrd-footer-contact-item img[alt*="Fax icon"] {
-  filter: brightness(0) saturate(100%) invert(27%) sepia(98%) saturate(2000%) hue-rotate(220deg) brightness(0.9) contrast(1.2) !important; /* Blue color */
+.cdrd-footer-contact-item img[alt*="Email icon"] {
+  filter: brightness(0) saturate(100%) invert(15%) sepia(95%) saturate(2000%) hue-rotate(230deg) brightness(0.85) contrast(1.1) !important; /* Brand blue #252b69 */
 }
 
-/* Social media icons - all blue to match email icon */
+/* Footer social media icons - Facebook, YouTube, Instagram */
 .cdrd-footer-socials img[src*="icon-facebook"],
-.cdrd-footer-socials img[src*="icon-linkedin"],
 .cdrd-footer-socials img[src*="icon-instagram"],
-.cdrd-footer-socials img[src*="icon-twitter"],
-.cdrd-footer-socials img[src*="icon-x"],
 .cdrd-footer-socials img[src*="icon-youtube"],
 .cdrd-footer-socials img[alt*="Facebook"],
-.cdrd-footer-socials img[alt*="LinkedIn"],
 .cdrd-footer-socials img[alt*="Instagram"],
-.cdrd-footer-socials img[alt*="Twitter"],
-.cdrd-footer-socials img[alt*="X"],
 .cdrd-footer-socials img[alt*="YouTube"] {
-  filter: brightness(0) saturate(100%) invert(27%) sepia(98%) saturate(2000%) hue-rotate(220deg) brightness(0.9) contrast(1.2) !important; /* Blue color */
+  filter: brightness(0) saturate(100%) invert(15%) sepia(95%) saturate(2000%) hue-rotate(230deg) brightness(0.85) contrast(1.1) !important; /* Brand blue #252b69 */
+}
+
+/* Other footer icons (location, fax, linkedin) - also blue */
+.cdrd-footer-contact-item img[src*="icon-location"],
+.cdrd-footer-contact-item img[src*="icon-fax"],
+.cdrd-footer-contact-item img[alt*="Location icon"],
+.cdrd-footer-contact-item img[alt*="Fax icon"],
+.cdrd-footer-socials img[src*="icon-linkedin"],
+.cdrd-footer-socials img[alt*="LinkedIn"] {
+  filter: brightness(0) saturate(100%) invert(15%) sepia(95%) saturate(2000%) hue-rotate(230deg) brightness(0.85) contrast(1.1) !important; /* Brand blue #252b69 */
 }
 
 /* Contact band icons */
