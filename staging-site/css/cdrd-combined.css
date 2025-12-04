@@ -1075,6 +1075,7 @@ a.program-card:hover {
 
 /* System Engagement Hero Section */
 .cdrd-hero-system-engagement {
+  width: 100%;
   height: 475px;
   position: relative;
   overflow: hidden;
@@ -1083,7 +1084,7 @@ a.program-card:hover {
 .cdrd-hero-system-engagement__image {
   position: absolute;
   inset: 0;
-  background-image: url('../images/programs/program-system-engagement-hero.jpg');
+  background-image: url('../images/programs/system-engagement/system-engagement-hero.png');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
