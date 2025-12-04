@@ -946,7 +946,7 @@ a.program-card:hover {
 .cdrd-hero-community-relations__image {
   position: absolute;
   inset: 0;
-  background-image: url('../images/programs/program-community-relations-hero.jpg');
+  background-image: url('../images/programs/community-relations/community-relations-hero.png');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
