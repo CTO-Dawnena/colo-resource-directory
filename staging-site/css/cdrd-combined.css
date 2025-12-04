@@ -2712,6 +2712,103 @@ body, html {
   }
 }
 
+/* ============================================
+   200% ZOOM ACCESSIBILITY FIXES
+   WCAG 2.1 Level AA requires content to be usable at 200% zoom
+   ============================================ */
+
+/* At 200% zoom, viewport effectively halves, so we need to handle narrower effective widths */
+@media (max-width: 1280px) {
+  /* Fix fixed flex-basis values that cause overflow at 200% zoom */
+  div[style*="flex: 0 0 630px"],
+  div[style*="flex: 0 0 530px"],
+  div[style*="flex: 0 0 738px"],
+  div[style*="flex: 0 0 438px"],
+  div[style*="flex: 0 0 420px"],
+  div[style*="flex: 0 0 400px"],
+  div[style*="flex: 0 0 413px"] {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  
+  /* Ensure flex containers wrap at 200% zoom */
+  div[style*="display: flex"][style*="gap:"] {
+    flex-wrap: wrap !important;
+  }
+  
+  /* Reduce padding at narrower widths for 200% zoom */
+  div[style*="padding: 0 80px"] {
+    padding-left: clamp(20px, 5vw, 80px) !important;
+    padding-right: clamp(20px, 5vw, 80px) !important;
+  }
+  
+  /* Fix max-width containers to prevent overflow */
+  div[style*="max-width: 1280px"] {
+    max-width: 100% !important;
+    padding-left: clamp(20px, 5vw, 80px) !important;
+    padding-right: clamp(20px, 5vw, 80px) !important;
+  }
+  
+  /* Ensure all fixed widths become flexible */
+  div[style*="width: 630px"],
+  div[style*="width: 530px"],
+  div[style*="width: 738px"],
+  div[style*="width: 438px"],
+  div[style*="width: 420px"],
+  div[style*="width: 400px"],
+  div[style*="width: 413px"] {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  
+  /* Fix gap values that might be too large at 200% zoom */
+  div[style*="gap: 120px"],
+  div[style*="gap: 129px"] {
+    gap: clamp(20px, 5vw, 60px) !important;
+  }
+  
+  /* Ensure images scale properly */
+  img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+  
+  /* Fix text containers with max-width */
+  p[style*="max-width: 680px"],
+  p[style*="max-width: 1122px"] {
+    max-width: 100% !important;
+  }
+}
+
+/* Additional fixes for effective widths at 200% zoom (640px effective = 1280px at 200%) */
+@media (max-width: 640px) {
+  /* Force single column layouts */
+  div[style*="display: flex"][style*="gap:"] {
+    flex-direction: column !important;
+  }
+  
+  /* Remove all fixed widths */
+  div[style*="flex: 0 0"] {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  
+  /* Reduce all padding */
+  div[style*="padding:"] {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+  
+  /* Ensure buttons are full width */
+  button[style*="width: 159px"],
+  .btn[style*="width:"] {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
 /* Fix newsletter subscribe form */
 @media (max-width: 768px) {
   .subscribe-form,
