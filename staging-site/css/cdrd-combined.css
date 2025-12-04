@@ -1029,6 +1029,7 @@ a.program-card:hover {
 
 /* DeafBlind Programs Hero Section */
 .cdrd-hero-deafblind {
+  width: 100%;
   height: 475px;
   position: relative;
   overflow: hidden;
@@ -1037,7 +1038,7 @@ a.program-card:hover {
 .cdrd-hero-deafblind__image {
   position: absolute;
   inset: 0;
-  background-image: url('../images/programs/program-deafblind-hero.jpg');
+  background-image: url('../images/programs/deafblind/deafblind-hero.png');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;

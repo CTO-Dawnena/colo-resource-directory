@@ -128,15 +128,15 @@
     <header class="cdrd-header-wrapper">
         <!-- Top Bar -->
         <div class="cdrd-header-top">
-            <div class="page-wrapper">
-                <div class="cdrd-header-contact-info">
-                    <div class="cdrd-header-contact-item">
-                        <img src="../images/icon-phone.svg" alt="Phone icon">
-                        <p>Call us : 720-457-3679</p>
+            <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px; display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                <div style="display: flex; gap: 30px; align-items: center;">
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <img src="../images/icon-phone.svg" alt="Phone icon" style="width: 16px; height: 16px;">
+                        <p style="margin: 0; color: white; font-size: 12px; font-weight: 500;">Call us : 720-457-3679</p>
                     </div>
-                    <div class="cdrd-header-contact-item">
-                        <img src="../images/icon-mail.svg" alt="Email icon">
-                        <p>Email us : office.cddhhdb@state.co.us</p>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <img src="../images/icon-mail.svg" alt="Email icon" style="width: 16px; height: 16px;">
+                        <p style="margin: 0; color: white; font-size: 12px; font-weight: 500;">Email us : office.cddhhdb@state.co.us</p>
                     </div>
                 </div>
             </div>
@@ -170,8 +170,35 @@
 
     <!-- Breadcrumbs -->
     <div class="page-wrapper" style="padding: 20px 80px 0;">
-        <p class="breadcrumbs">Home / Services / <span>DeafBlind Services</span></p>
+        <p class="breadcrumbs">Home / Programs / <span>DeafBlind Services</span></p>
     </div>
+
+    <!-- Intro Section -->
+    <section class="homepage-section" style="padding: 3rem 0; background: #f9fafb;">
+        <div class="page-wrapper">
+            <div style="display: flex; gap: 40px; align-items: flex-start; margin-bottom: 60px;">
+                <!-- Left side - Intro text -->
+                <div style="flex: 1;">
+                    <h1 style="font-family: var(--font-heading); font-size: 58px; color: #353535; margin-bottom: 20px; line-height: 1;">DeafBlind Programs</h1>
+                    <p style="font-family: var(--font-body); font-size: 16px; color: #4b4b4b; line-height: 1.3; margin-bottom: 20px;">Our DeafBlind programs help individuals gain equitable access to information in their environment and everyday life.</p>
+                    <ul style="font-family: var(--font-body); font-size: 16px; color: #4b4b4b; line-height: 1.3; margin: 0;">
+                        <li style="margin-bottom: 10px;"><strong>Community Interveners</strong> provide ongoing communication and access support to help build connections and understanding.</li>
+                        <li style="margin-bottom: 10px;"><strong>Orientation & Mobility (O&M) Specialists</strong> teach safe and independent travel skills.</li>
+                        <li><strong>Support Service Providers (SSPs)</strong> assist with communication and environmental information during community activities.</li>
+                    </ul>
+                </div>
+                <!-- Right side - Contact Email Box -->
+                <div style="flex: 0 0 400px;">
+                    <div style="background: #252b69; padding: 20px 40px; border-radius: var(--radius-card); box-shadow: 0px 4px 20px rgba(0,0,0,0.08);">
+                        <h3 style="font-family: var(--font-heading); font-size: 20px; color: white; margin-bottom: 20px; text-transform: capitalize;">Contact Email</h3>
+                        <p style="font-family: var(--font-body); font-size: 16px; color: white; margin: 0; line-height: 1.85;">
+                            Email: <a href="mailto:dbp.cddhhdb@state.co.us" style="color: white; text-decoration: underline;">dbp.cddhhdb@state.co.us</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- Main Content with Tabs -->
     <section class="homepage-section" style="padding: 3rem 0; background: white;">
@@ -200,20 +227,6 @@
                     <!-- Community Intervener Program Tab Content -->
                     <div id="cip" class="deafblind-tab-content active">
                         <div style="display: flex; flex-direction: column; gap: 40px;">
-                            <div>
-                                <h2 class="section-title">DeafBlind Programs</h2>
-                                <p class="section-intro">Our DeafBlind programs help individuals gain equitable access to information in their environment and everyday life.</p>
-                                <ul>
-                                    <li><strong>Community Interveners</strong> provide ongoing communication and access support to help build connections and understanding.</li>
-                                    <li><strong>Orientation & Mobility (O&M) Specialists</strong> teach safe and independent travel skills.</li>
-                                    <li><strong>Support Service Providers (SSPs)</strong> assist with communication and environmental information during community activities.</li>
-                                </ul>
-                            </div>
-
-                            <div class="contact-email-box">
-                                <h5 class="contact-email-box__title">Contact Email</h5>
-                                <p class="contact-email-box__email">Email: <a href="mailto:dbp.cddhhdb@state.co.us">dbp.cddhhdb@state.co.us</a></p>
-                            </div>
 
                             <div>
                                 <h2 class="section-title">Community Intervener Program</h2>
@@ -291,27 +304,33 @@
                     <!-- Service Provider Lookup Tab Content -->
                     <div id="spl" class="deafblind-tab-content">
                         <div style="display: flex; flex-direction: column; gap: 40px;">
-                            <div>
-                                <h2 class="section-title">Service Provider Lookup</h2>
-                                <p>Community Interveners provide ongoing communication and access support for deafblind children and adults with additional cognitive disabilities. Orientation and Mobility specialists provide focused training on navigation skills that promote independence. Support Service Providers are vendors that assist deafblind individuals, allowing them to perform their essential daily activities. Use the spreadsheet to find a DeafBlind Programs provider that fits your needs.</p>
-                            </div>
-
-                            <div style="display: flex; gap: 50px;">
+                            <div style="display: flex; gap: 40px; align-items: flex-start;">
+                                <!-- Left side - Intro text -->
                                 <div style="flex: 1;">
-                                    <h3 class="section-subtitle">Become a DeafBlind Programs Vendor</h3>
-                                    <p>Please see our <a href="../vendors.html">Vendor page</a> for the most up-to-date information on becoming a vendor for DeafBlind Programs.</p>
+                                    <h2 class="section-title">Service Provider Lookup</h2>
+                                    <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 20px;">Community Interveners provide ongoing communication and access support for deafblind children and adults with additional cognitive disabilities.</p>
+                                    <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 20px;">Orientation and Mobility specialists provide focused training on navigation skills that promote independence.</p>
+                                    <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 20px;">Support Service Providers are vendors that assist deafblind individuals, allowing them to perform their essential daily activities.</p>
+                                    <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 20px;">Use the spreadsheet to find a DeafBlind Programs provider that fits your needs.</p>
+                                    
+                                    <div style="margin-top: 30px;">
+                                        <h4 class="section-sub-subtitle">Viewing options</h4>
+                                        <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin: 0;">If you are not able to view the spreadsheet embedded on this page, <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vRubTVPhPiD6boJrHFUnfjQctOXDn0iRN8Cl8hDIcsNeVrpppjhatDf1wM-yq7pGLaa7ExMAzS1mXZk/pubhtml" target="_blank" style="color: #3a3a3a; text-decoration: underline;">view this Google Sheet in your browser</a> instead. This will open the spreadsheet in a new tab or window. The current window will remain open in your browser.</p>
+                                    </div>
                                 </div>
-                            </div>
-
-                            <div>
-                                <h4 class="section-sub-subtitle">Viewing options</h4>
-                                <p>If you are not able to view the spreadsheet embedded on this page, <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vRubTVPhPiD6boJrHFUnfjQctOXDn0iRN8Cl8hDIcsNeVrpppjhatDf1wM-yq7pGLaa7ExMAzS1mXZk/pubhtml" target="_blank">view this Google Sheet in your browser</a> instead. This will open the spreadsheet in a new tab or window. The current window will remain open in your browser.</p>
+                                <!-- Right side - Become A Vendor Box -->
+                                <div style="flex: 0 0 400px;">
+                                    <div style="background: #252b69; padding: 20px 40px; border-radius: var(--radius-card); box-shadow: 0px 4px 20px rgba(0,0,0,0.08);">
+                                        <h3 style="font-family: var(--font-heading); font-size: 20px; color: white; margin-bottom: 20px; text-transform: capitalize;">Become A DeafBlind Programs Vendor</h3>
+                                        <p style="font-family: var(--font-body); font-size: 16px; color: white; margin: 0; line-height: 1.85;">Please see our <a href="../vendors.html" style="color: white; text-decoration: underline;">Vendor page</a> for the most up-to-date information on becoming a vendor for DeafBlind Programs.</p>
+                                    </div>
+                                </div>
                             </div>
 
                             <div>
                                 <div style="background: rgba(37, 43, 105, 0.15); padding: 20px; border-radius: var(--radius-card); margin-bottom: 20px;">
                                     <div style="display: flex; justify-content: space-between; align-items: center;">
-                                        <p style="font-family: var(--font-heading); font-size: var(--font-size-h5); color: var(--color-text-dark-gray); margin: 0;">Use the drop-down menu to Filter</p>
+                                        <p style="font-family: var(--font-heading); font-size: var(--font-size-h5); color: var(--color-text-dark-gray); margin: 0; text-transform: capitalize;">Use The Drop-Down Menu To Filter</p>
                                         <div style="background: white; padding: 12px 20px; border-radius: var(--radius-small); display: flex; align-items: center; gap: 10px;">
                                             <p style="margin: 0; font-family: var(--font-body); font-size: 14px; color: var(--color-text-primary);">Filter by...</p>
                                             <img src="../images/icon-chevron-down.svg" alt="Dropdown" style="width: 9px; height: 4.5px;">
@@ -436,17 +455,17 @@
                     <div id="ssp-om" class="deafblind-tab-content">
                         <div style="display: flex; flex-direction: column; gap: 40px;">
                             <div>
-                                <h2 class="section-title">Orientation and Mobility (O&M) Guidelines</h2>
-                                <p>The Colorado Division for the Deaf, Hard of Hearing, and DeafBlind (CDDHHDB) Orientation & Mobility (O&M) Program supports deafblind people in learning how to travel safely and independently.</p>
-                                <ul>
-                                    <li>Orientation means knowing where you are and understanding your surroundings.</li>
-                                    <li>Mobility means being able to move safely and efficiently from one place to another.</li>
+                                <h2 class="section-title">Orientation And Mobility (O&M) Guidelines</h2>
+                                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 20px;">The Colorado Division for the Deaf, Hard of Hearing, and DeafBlind (CDDHHDB) Orientation & Mobility (O&M) Program supports deafblind people in learning how to travel safely and independently.</p>
+                                <ul style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin-bottom: 20px;">
+                                    <li style="margin-bottom: 10px;">Orientation means knowing where you are and understanding your surroundings.</li>
+                                    <li style="margin-bottom: 10px;">Mobility means being able to move safely and efficiently from one place to another.</li>
                                 </ul>
-                                <p>The goal of the program is to support deafblind people's independence and confidence while traveling.</p>
+                                <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.3; margin: 0;">The goal of the program is to support deafblind people's independence and confidence while traveling.</p>
                             </div>
 
                             <div>
-                                <h3 class="section-subtitle">Role, responsibilities and Code of Ethics of the O&M Specialists</h3>
+                                <h3 class="section-subtitle">Role, Responsibilities And Code Of Ethics Of The O&M Specialists</h3>
                                 <p>O&M specialists work with deafblind people to support them in learning to travel safely and independently. They do this by:</p>
                                 <ul>
                                     <li>Doing assessments to understand what skills the person might need to develop.</li>
@@ -459,7 +478,7 @@
                             </div>
 
                             <div>
-                                <h4 class="section-sub-subtitle">Qualifications of O&M specialists</h4>
+                                <h4 class="section-sub-subtitle">Qualifications Of O&M Specialists</h4>
                                 <p>O&M specialists must:</p>
                                 <ol>
                                     <li>Be at least 18 years old.</li>
@@ -474,7 +493,7 @@
                             </div>
 
                             <div>
-                                <h4 class="section-sub-subtitle">How to Request Orientation and Mobility (O&M) Training</h4>
+                                <h4 class="section-sub-subtitle">How To Request Orientation And Mobility (O&M) Training</h4>
                                 <ol>
                                     <li>The consumer contacts either the DeafBlind Programs Manager or an O&M specialist directly to ask for services.</li>
                                     <li>The DeafBlind Programs Manager checks to make sure the person meets the eligibility requirements as deafblind. If approved, they notify the O&M specialist and share the consumer's contact information.</li>
