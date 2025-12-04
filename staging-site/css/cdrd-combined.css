@@ -992,7 +992,7 @@ a.program-card:hover {
 .cdrd-hero-coehdi__image {
   position: absolute;
   inset: 0;
-  background-image: url('../images/programs/program-coehdi-hero.jpg');
+  background-image: url('../images/programs/coehdi/coehdi-hero.png');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
