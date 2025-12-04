@@ -1121,6 +1121,7 @@ a.program-card:hover {
 
 /* Vendors Hero Section */
 .cdrd-hero-vendors {
+  width: 100%;
   height: 475px;
   position: relative;
   overflow: hidden;
@@ -1129,7 +1130,7 @@ a.program-card:hover {
 .cdrd-hero-vendors__image {
   position: absolute;
   inset: 0;
-  background-image: url('../images/programs/program-vendors-hero.jpg');
+  background-image: url('../images/vendors/vendors-hero.png');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
