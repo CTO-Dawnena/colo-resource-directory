@@ -2581,6 +2581,57 @@ img, video, iframe, embed, object {
   .program-main-content {
     width: 100% !important;
   }
+  
+  /* Program detail cards - stack on tablet and smaller */
+  .program-detail-card {
+    flex-direction: column !important;
+    height: auto !important;
+    min-height: auto !important;
+  }
+  
+  .program-detail-card > div[style*="width: 536px"] {
+    width: 100% !important;
+    height: 300px !important;
+    min-height: 300px !important;
+    flex-shrink: 1 !important;
+  }
+  
+  .program-detail-card > div[style*="flex: 1"] {
+    flex: 1 1 auto !important;
+    padding: 40px !important;
+    min-width: 0 !important;
+  }
+}
+
+/* Program detail cards - responsive on smaller screens */
+@media (max-width: 768px) {
+  .program-detail-card {
+    flex-direction: column !important;
+    height: auto !important;
+    min-height: auto !important;
+  }
+  
+  .program-detail-card > div[style*="width: 536px"] {
+    width: 100% !important;
+    height: 250px !important;
+    min-height: 250px !important;
+    flex-shrink: 1 !important;
+    order: -1; /* Image first on mobile */
+  }
+  
+  .program-detail-card > div[style*="flex: 1"] {
+    flex: 1 1 auto !important;
+    padding: 30px 20px !important;
+    min-width: 0 !important;
+  }
+  
+  .program-detail-card h3 {
+    font-size: 24px !important;
+  }
+  
+  .program-detail-card p {
+    font-size: 14px !important;
+  }
 }
 
 /* Tab buttons - stack on mobile */
@@ -3054,6 +3105,35 @@ img, video, iframe, embed, object {
   /* Ensure flex containers wrap at 200% zoom */
   div[style*="display: flex"][style*="gap:"] {
     flex-wrap: wrap !important;
+  }
+  
+  /* Program detail cards - responsive at 200% zoom */
+  .program-detail-card {
+    flex-direction: column !important;
+    height: auto !important;
+    min-height: auto !important;
+  }
+  
+  .program-detail-card > div[style*="width: 536px"] {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 250px !important;
+    flex-shrink: 1 !important;
+    max-width: 100% !important;
+  }
+  
+  .program-detail-card > div[style*="flex: 1"] {
+    flex: 1 1 auto !important;
+    padding: clamp(20px, 5vw, 40px) !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  
+  .program-detail-card img {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 250px !important;
+    object-fit: cover !important;
   }
   
   /* Reduce padding at narrower widths for 200% zoom */
