@@ -799,7 +799,7 @@ a.program-card:hover {
 .cdrd-hero-about__title {
   font-family: var(--font-heading);
   font-size: 58px;
-  color: transparent;
+  color: white;
   line-height: 1;
   text-align: left;
   width: 585px;
@@ -857,7 +857,7 @@ a.program-card:hover {
 .cdrd-hero-legislation__title {
   font-family: var(--font-heading);
   font-size: 58px;
-  color: transparent;
+  color: white;
   line-height: 1;
   text-align: left;
   margin: 0;
@@ -903,7 +903,7 @@ a.program-card:hover {
 .cdrd-hero-cas__title {
   font-family: var(--font-heading);
   font-size: 58px;
-  color: transparent;
+  color: white;
   line-height: 1;
   text-align: left;
   margin: 0;
@@ -977,7 +977,7 @@ a.program-card:hover {
 .cdrd-hero-ctap__title {
   font-family: var(--font-heading);
   font-size: 58px;
-  color: transparent;
+  color: white;
   line-height: 1;
   text-align: left;
   margin: 0;
@@ -1051,7 +1051,7 @@ a.program-card:hover {
 .cdrd-hero-community-relations__title {
   font-family: var(--font-heading);
   font-size: 58px;
-  color: transparent;
+  color: white;
   line-height: 1;
   text-align: left;
   margin: 0;
@@ -1096,7 +1096,7 @@ a.program-card:hover {
 .cdrd-hero-coehdi__title {
   font-family: var(--font-heading);
   font-size: 58px;
-  color: transparent;
+  color: white;
   line-height: 1;
   text-align: left;
   margin: 0;
@@ -1142,7 +1142,7 @@ a.program-card:hover {
 .cdrd-hero-deafblind__title {
   font-family: var(--font-heading);
   font-size: 58px;
-  color: transparent;
+  color: white;
   line-height: 1;
   text-align: left;
   margin: 0;
@@ -1188,7 +1188,7 @@ a.program-card:hover {
 .cdrd-hero-system-engagement__title {
   font-family: var(--font-heading);
   font-size: 58px;
-  color: transparent;
+  color: white;
   line-height: 1;
   text-align: left;
   margin: 0;
@@ -1235,7 +1235,7 @@ a.program-card:hover {
 .cdrd-hero-vendors__title {
   font-family: var(--font-heading);
   font-size: 58px;
-  color: transparent;
+  color: white;
   line-height: 1;
   text-align: left;
   margin: 0;
@@ -1469,7 +1469,7 @@ a.program-card:hover {
 .cdrd-hero-stay-connected__title {
   font-family: var(--font-heading);
   font-size: 58px;
-  color: transparent;
+  color: white;
   line-height: 1;
   text-align: left;
   margin: 0;
@@ -1801,7 +1801,7 @@ a.program-card:hover {
   font-size: var(--font-size-h1);
   font-weight: var(--font-weight-normal);
   line-height: var(--line-height-heading);
-  color: transparent;
+  color: white;
   margin-bottom: 1rem;
 }
 
