@@ -4492,6 +4492,114 @@ a:focus {
   align-items: center;
 }
 
+/* Infoguides Grid */
+.infoguides-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), 1fr);
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.infoguide-button {
+  background: white;
+  border: 1px solid #e0e0e0;
+  padding: 20px;
+  border-radius: var(--radius-card);
+  text-align: center;
+  text-decoration: none;
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  transition: all 0.3s ease;
+  display: block;
+}
+
+.infoguide-button:hover {
+  background: #f9fafb;
+  border-color: var(--color-primary-blue);
+  box-shadow: var(--shadow-card);
+}
+
+.infoguide-button--active {
+  background: var(--color-primary-blue);
+  color: white;
+  border-color: var(--color-primary-blue);
+}
+
+/* Resource Directory Box */
+.resource-directory-cta {
+  background: var(--color-primary-blue);
+  padding: 20px 40px;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  color: white;
+}
+
+.resource-directory-cta p {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: white;
+  margin: 0 0 10px 0;
+  line-height: 1.85;
+}
+
+.resource-directory-cta a {
+  color: white;
+  text-decoration: underline;
+}
+
+/* Resources Hero */
+.cdrd-hero-resources {
+  width: 100%;
+  height: 475px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cdrd-hero-resources__image {
+  position: absolute;
+  inset: 0;
+  background-image: url('../images/resources/resources-hero.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 0;
+}
+
+.cdrd-hero-resources__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(27, 31, 76, 0.3);
+  z-index: 1;
+}
+
+.cdrd-hero-resources__content {
+  position: relative;
+  z-index: 2;
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 var(--spacing-page-gutter);
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 40px;
+}
+
+/* Content Row Layout */
+.content-row {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+.content-row__main {
+  flex: 1;
+}
+
+.content-row__sidebar {
+  flex: 0 0 400px;
+}
+
 /* Contact Band */
 .contact-band-container {
   display: flex;
@@ -4918,6 +5026,31 @@ a:focus {
 
   .resource-directory-card {
     min-height: 180px;
+  }
+}
+
+/* Responsive - Content Row */
+@media screen and (max-width: 900px) {
+  .content-row {
+    flex-direction: column;
+  }
+
+  .content-row__sidebar {
+    flex: none;
+    width: 100%;
+  }
+}
+
+/* Responsive - Resources Hero */
+@media screen and (max-width: 900px) {
+  .cdrd-hero-resources {
+    height: 350px;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .cdrd-hero-resources {
+    height: 250px;
   }
 }
 
