@@ -1973,6 +1973,13 @@ a.program-card:hover {
   align-items: center;
 }
 
+.cdrd-footer-contact-item img {
+  flex-shrink: 0 !important;
+  flex-grow: 0 !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
 .cdrd-footer-contact-item a.cdrd-footer-link,
 .cdrd-footer-contact-item span.cdrd-footer-link {
   color: var(--color-text-gray);
@@ -1981,8 +1988,18 @@ a.program-card:hover {
 }
 
 .cdrd-footer-icon {
-  width: 16px;
-  height: 16px;
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  min-height: 16px !important;
+  max-width: 16px !important;
+  max-height: 16px !important;
+  flex-shrink: 0 !important;
+  flex-grow: 0 !important;
+  display: block !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  aspect-ratio: 1 / 1 !important;
   /* All footer icons are blue to match email icon */
   filter: brightness(0) saturate(100%) invert(27%) sepia(98%) saturate(2000%) hue-rotate(220deg) brightness(0.9) contrast(1.2) !important;
 }
@@ -2007,13 +2024,30 @@ a.program-card:hover {
   margin-top: 1rem;
 }
 
+.cdrd-footer-socials img {
+  flex-shrink: 0 !important;
+  flex-grow: 0 !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
 .cdrd-footer-social-link {
   display: inline-block;
 }
 
 .cdrd-footer-social-icon {
-  width: 24px;
-  height: 24px;
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  min-height: 24px !important;
+  max-width: 24px !important;
+  max-height: 24px !important;
+  flex-shrink: 0 !important;
+  flex-grow: 0 !important;
+  display: block !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  aspect-ratio: 1 / 1 !important;
   /* All footer icons are blue to match email icon */
   filter: brightness(0) saturate(100%) invert(27%) sepia(98%) saturate(2000%) hue-rotate(220deg) brightness(0.9) contrast(1.2) !important;
 }
@@ -2324,6 +2358,14 @@ a.program-card:hover {
 .cdrd-footer-contact-item img[src*="icon-mail"],
 .cdrd-footer-contact-item img[alt*="Phone icon"],
 .cdrd-footer-contact-item img[alt*="Email icon"] {
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  min-height: 16px !important;
+  max-width: 16px !important;
+  max-height: 16px !important;
+  object-fit: contain !important;
+  aspect-ratio: 1 / 1 !important;
   filter: brightness(0) saturate(100%) invert(15%) sepia(95%) saturate(2000%) hue-rotate(230deg) brightness(0.85) contrast(1.1) !important; /* Brand blue #252b69 */
 }
 
@@ -2334,6 +2376,14 @@ a.program-card:hover {
 .cdrd-footer-socials img[alt*="Facebook"],
 .cdrd-footer-socials img[alt*="Instagram"],
 .cdrd-footer-socials img[alt*="YouTube"] {
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  min-height: 24px !important;
+  max-width: 24px !important;
+  max-height: 24px !important;
+  object-fit: contain !important;
+  aspect-ratio: 1 / 1 !important;
   filter: brightness(0) saturate(100%) invert(15%) sepia(95%) saturate(2000%) hue-rotate(230deg) brightness(0.85) contrast(1.1) !important; /* Brand blue #252b69 */
 }
 
@@ -2341,9 +2391,28 @@ a.program-card:hover {
 .cdrd-footer-contact-item img[src*="icon-location"],
 .cdrd-footer-contact-item img[src*="icon-fax"],
 .cdrd-footer-contact-item img[alt*="Location icon"],
-.cdrd-footer-contact-item img[alt*="Fax icon"],
+.cdrd-footer-contact-item img[alt*="Fax icon"] {
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  min-height: 16px !important;
+  max-width: 16px !important;
+  max-height: 16px !important;
+  object-fit: contain !important;
+  aspect-ratio: 1 / 1 !important;
+  filter: brightness(0) saturate(100%) invert(15%) sepia(95%) saturate(2000%) hue-rotate(230deg) brightness(0.85) contrast(1.1) !important; /* Brand blue #252b69 */
+}
+
 .cdrd-footer-socials img[src*="icon-linkedin"],
 .cdrd-footer-socials img[alt*="LinkedIn"] {
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  min-height: 24px !important;
+  max-width: 24px !important;
+  max-height: 24px !important;
+  object-fit: contain !important;
+  aspect-ratio: 1 / 1 !important;
   filter: brightness(0) saturate(100%) invert(15%) sepia(95%) saturate(2000%) hue-rotate(230deg) brightness(0.85) contrast(1.1) !important; /* Brand blue #252b69 */
 }
 
