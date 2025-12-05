@@ -754,7 +754,7 @@ a.program-card:hover {
 .cdrd-hero-legislation__image {
   position: absolute;
   inset: 0;
-  background-image: url('../images/legislation-hero.jpg');
+  background-image: url('../images/legislation/legislation-hero.png');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
