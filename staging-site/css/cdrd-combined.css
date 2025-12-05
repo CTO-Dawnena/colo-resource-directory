@@ -799,7 +799,7 @@ a.program-card:hover {
 .cdrd-hero-about__title {
   font-family: var(--font-heading);
   font-size: 58px;
-  color: white;
+  color: transparent;
   line-height: 1;
   text-align: left;
   width: 585px;
@@ -857,7 +857,7 @@ a.program-card:hover {
 .cdrd-hero-legislation__title {
   font-family: var(--font-heading);
   font-size: 58px;
-  color: white;
+  color: transparent;
   line-height: 1;
   text-align: left;
   margin: 0;
@@ -903,7 +903,7 @@ a.program-card:hover {
 .cdrd-hero-cas__title {
   font-family: var(--font-heading);
   font-size: 58px;
-  color: white;
+  color: transparent;
   line-height: 1;
   text-align: left;
   margin: 0;
@@ -921,6 +921,7 @@ a.program-card:hover {
   text-transform: capitalize;
   cursor: pointer;
   box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.08);
+  border-radius: var(--radius-card, 8px);
   margin-bottom: 10px;
   text-align: left;
   transition: all 0.3s ease;
@@ -976,7 +977,7 @@ a.program-card:hover {
 .cdrd-hero-ctap__title {
   font-family: var(--font-heading);
   font-size: 58px;
-  color: white;
+  color: transparent;
   line-height: 1;
   text-align: left;
   margin: 0;
@@ -994,6 +995,7 @@ a.program-card:hover {
   text-transform: capitalize;
   cursor: pointer;
   box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.08);
+  border-radius: var(--radius-card, 8px);
   margin-bottom: 10px;
   text-align: left;
   transition: all 0.3s ease;
@@ -1049,7 +1051,7 @@ a.program-card:hover {
 .cdrd-hero-community-relations__title {
   font-family: var(--font-heading);
   font-size: 58px;
-  color: white;
+  color: transparent;
   line-height: 1;
   text-align: left;
   margin: 0;
@@ -1094,7 +1096,7 @@ a.program-card:hover {
 .cdrd-hero-coehdi__title {
   font-family: var(--font-heading);
   font-size: 58px;
-  color: white;
+  color: transparent;
   line-height: 1;
   text-align: left;
   margin: 0;
@@ -1140,7 +1142,7 @@ a.program-card:hover {
 .cdrd-hero-deafblind__title {
   font-family: var(--font-heading);
   font-size: 58px;
-  color: white;
+  color: transparent;
   line-height: 1;
   text-align: left;
   margin: 0;
@@ -1186,7 +1188,7 @@ a.program-card:hover {
 .cdrd-hero-system-engagement__title {
   font-family: var(--font-heading);
   font-size: 58px;
-  color: white;
+  color: transparent;
   line-height: 1;
   text-align: left;
   margin: 0;
@@ -1233,7 +1235,7 @@ a.program-card:hover {
 .cdrd-hero-vendors__title {
   font-family: var(--font-heading);
   font-size: 58px;
-  color: white;
+  color: transparent;
   line-height: 1;
   text-align: left;
   margin: 0;
@@ -1467,7 +1469,7 @@ a.program-card:hover {
 .cdrd-hero-stay-connected__title {
   font-family: var(--font-heading);
   font-size: 58px;
-  color: white;
+  color: transparent;
   line-height: 1;
   text-align: left;
   margin: 0;
@@ -1772,6 +1774,7 @@ a.program-card:hover {
   text-transform: capitalize;
   cursor: pointer;
   box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.08);
+  border-radius: var(--radius-card, 8px);
   margin-bottom: 10px;
   text-align: left;
   transition: all 0.3s ease;
@@ -1798,7 +1801,7 @@ a.program-card:hover {
   font-size: var(--font-size-h1);
   font-weight: var(--font-weight-normal);
   line-height: var(--line-height-heading);
-  color: white;
+  color: transparent;
   margin-bottom: 1rem;
 }
 
@@ -2880,6 +2883,32 @@ img, video, iframe, embed, object {
     padding: 6px 4px !important;
     white-space: nowrap !important;
   }
+}
+
+/* Breadcrumbs */
+.breadcrumbs {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--color-text-gray);
+  margin: 0;
+}
+
+.breadcrumbs a {
+  color: var(--color-text-gray);
+  text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+  text-decoration: underline;
+}
+
+.breadcrumbs span {
+  color: var(--color-primary-blue);
+}
+
+.breadcrumb-section {
+  background: #f9fafb;
+  padding: 1rem 0;
 }
 
 /* Breadcrumbs - responsive */
