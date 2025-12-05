@@ -15,6 +15,19 @@
         .system-engagement-tab-button {
             cursor: pointer;
             transition: all 0.3s ease;
+            background-color: white;
+            color: #393939;
+            border: none;
+            padding: 20px 30px;
+            font-family: var(--font-body);
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: capitalize;
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.08);
+            border-radius: var(--radius-card, 8px);
+            margin-bottom: 10px;
+            text-align: left;
+            width: 100%;
         }
         .system-engagement-tab-button.active {
             background-color: #252b69;
@@ -26,6 +39,46 @@
         }
         .system-engagement-tab-button:not(.active):hover {
             background-color: #f9fafb;
+        }
+        .sub-tab-button {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background-color: white;
+            color: #393939;
+            border: none;
+            padding: 15px 25px;
+            font-family: var(--font-body);
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: capitalize;
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.08);
+            border-radius: var(--radius-card, 8px);
+            margin-bottom: 10px;
+            text-align: left;
+            width: 100%;
+        }
+        .sub-tab-button.active {
+            background-color: #252b69;
+            color: white;
+        }
+        .sub-tab-button:not(.active) {
+            background-color: white;
+            color: #393939;
+        }
+        .sub-tab-button:not(.active):hover {
+            background-color: #f9fafb;
+        }
+        .sub-tab-content {
+            display: none;
+        }
+        .sub-tab-content.active {
+            display: block;
+        }
+        .no-email-prefix::before {
+            content: none !important;
+        }
+        .system-engagement-tab-content p {
+            line-height: 1.3;
         }
         .contact-email-box {
             background-color: var(--color-primary-blue);
@@ -248,8 +301,8 @@
                 <div style="flex: 0 0 400px;">
                     <div style="background: #252b69; padding: 20px 40px; border-radius: var(--radius-card); box-shadow: 0px 4px 20px rgba(0,0,0,0.08);">
                         <h3 style="font-family: var(--font-heading); font-size: 20px; color: white; margin-bottom: 20px; text-transform: capitalize;">Contact Email</h3>
-                        <p style="font-family: var(--font-body); font-size: 16px; color: white; margin: 0; line-height: 1.85;">
-                            <a href="mailto:outreach.cddhhdb@state.co.us" style="color: white; text-decoration: underline;">outreach.cddhhdb@state.co.us</a>
+                        <p style="font-family: var(--font-body); font-size: 16px; color: white; margin: 0; line-height: 1.3;">
+                            <a href="mailto:outreach.cddhhdb@state.co.us" style="color: white; text-decoration: underline;" class="no-email-prefix">outreach.cddhhdb@state.co.us</a>
                         </p>
                     </div>
                 </div>
@@ -281,129 +334,152 @@
                     <!-- System Engagement Tab Content -->
                     <div id="system-engagement" class="system-engagement-tab-content active">
                         <div style="display: flex; flex-direction: column; gap: 40px;">
-
                             <div>
                                 <h2 class="section-title">Enterprise Board and Commission Members</h2>
-                                <div style="display: flex; gap: 20px; margin-bottom: 30px;">
-                                    <div style="flex: 1; padding: 20px; background: white; border-radius: var(--radius-card); box-shadow: var(--shadow-card); text-align: center;">
-                                        <h4 class="section-sub-subtitle">Enterprise Board Members</h4>
+                                <p style="line-height: 1.3;">You can contact the commissioners at <a href="mailto:commission.cddhhdb@state.co.us">commission.cddhhdb@state.co.us</a></p>
+                            </div>
+
+                            <!-- Sub-tabs for Enterprise Board and Commissioners -->
+                            <div style="display: flex; gap: 130px; align-items: flex-start;">
+                                <!-- Sub-tab Navigation -->
+                                <div style="flex: 0 0 413px;">
+                                    <div class="program-sidebar-nav">
+                                        <div class="sub-tab-button active" data-sub-tab="enterprise-board">
+                                            Enterprise Board Members
+                                        </div>
+                                        <div class="sub-tab-button" data-sub-tab="commissioners">
+                                            Commissioners
+                                        </div>
                                     </div>
-                                    <div style="flex: 1; padding: 20px; background: white; border-radius: var(--radius-card); box-shadow: var(--shadow-card); text-align: center;">
-                                        <h4 class="section-sub-subtitle">Commissioners</h4>
-                                    </div>
-                                </div>
-                                <p>You can contact the commissioners at <a href="mailto:commission.cddhhdb@state.co.us">commission.cddhhdb@state.co.us</a></p>
-                                
-                                <h3 class="section-subtitle">Enterprise Board</h3>
-                                <p>House Bill 25-1154 created a Communication Services for People with Disabilities Enterprise. The enterprise is a type 1 entity (has rulemaking authority and sets fees) and is administered by an enterprise board, which was established on June 30, 2025. The board has up to seven governor-appointed members who serve staggered three-year terms. Members may not serve more than two consecutive terms.</p>
-                                <p>Email: <a href="mailto:enterprise.cddhhdb@state.co.us">enterprise.cddhhdb@state.co.us</a></p>
-                                <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 30px;">
-                                    <a href="#" class="btn btn-secondary">Meeting Agendas</a>
-                                    <a href="#" class="btn btn-secondary">Meeting Minutes</a>
                                 </div>
 
-                                <h4 class="section-sub-subtitle" style="margin-top: 40px;">Board Members</h4>
-                                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 20px;">
-                                    <!-- Enterprise Board member cards - placeholder for now -->
-                                    <div class="team-member-card">
-                                        <div class="team-member-card__image">
-                                            <p style="color: var(--color-text-gray);">Photo</p>
-                                        </div>
-                                        <div class="team-member-card__body">
-                                            <p class="team-member-card__name">VACANT</p>
-                                            <p class="team-member-card__term">First term expires July 1, 2026</p>
-                                        </div>
-                                    </div>
-                                    <!-- Additional board member cards would go here -->
-                                </div>
+                                <!-- Sub-tab Content Area -->
+                                <div style="flex: 1;">
+                                    <!-- Enterprise Board Members Sub-tab -->
+                                    <div id="enterprise-board" class="sub-tab-content active">
+                                        <div style="display: flex; flex-direction: column; gap: 40px;">
+                                            <div>
+                                                <h3 class="section-subtitle">Enterprise Board</h3>
+                                                <p style="line-height: 1.3;">House Bill 25-1154 created a Communication Services for People with Disabilities Enterprise. The enterprise is a type 1 entity (has rulemaking authority and sets fees) and is administered by an enterprise board, which was established on June 30, 2025. The board has up to seven governor-appointed members who serve staggered three-year terms. Members may not serve more than two consecutive terms.</p>
+                                                <p style="line-height: 1.3;"><a href="mailto:enterprise.cddhhdb@state.co.us">enterprise.cddhhdb@state.co.us</a></p>
+                                                <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 30px;">
+                                                    <a href="#" class="btn btn-secondary">Meeting Agendas</a>
+                                                    <a href="#" class="btn btn-secondary">Meeting Minutes</a>
+                                                </div>
 
-                                <h3 class="section-subtitle" style="margin-top: 40px;">Commissioners</h3>
-                                <p>This advisory council is required by statute. As stated in section 26-21-104(1), C.R.S. the commission, along with the division, shall advise the enterprise and state agencies regarding the provision of services and resources for the deaf, hard of hearing, and deafblind communities. All seven members are governor-appointed with the following membership requirements:</p>
-                                <ul>
-                                    <li>A member who is deaf</li>
-                                    <li>A member who is hard of hearing</li>
-                                    <li>A member who is a professional working with individuals in the DHHDB communities</li>
-                                    <li>A member who is a parent of a DHHDB person</li>
-                                    <li>A member who is late-deafened</li>
-                                    <li>A member who is a communication access services provider for DHHDB consumers</li>
-                                    <li>A member who is deafblind</li>
-                                </ul>
-                                <p>Email: <a href="mailto:commission.cddhhdb@state.co.us">commission.cddhhdb@state.co.us</a></p>
-                                <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 30px;">
-                                    <a href="#" class="btn btn-secondary">Meeting Agendas</a>
-                                    <a href="#" class="btn btn-secondary">Meeting Minutes</a>
-                                </div>
+                                                <h4 class="section-sub-subtitle" style="margin-top: 40px;">Board Members</h4>
+                                                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 20px;">
+                                                    <!-- Enterprise Board member cards - placeholder for now -->
+                                                    <div class="team-member-card">
+                                                        <div class="team-member-card__image">
+                                                            <p style="color: var(--color-text-gray);">Photo</p>
+                                                        </div>
+                                                        <div class="team-member-card__body">
+                                                            <p class="team-member-card__name">VACANT</p>
+                                                            <p class="team-member-card__term">First term expires July 1, 2026</p>
+                                                        </div>
+                                                    </div>
+                                                    <!-- Additional board member cards would go here -->
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
 
-                                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 30px;">
-                                    <!-- Commissioner cards -->
-                                    <div class="team-member-card">
-                                        <div class="team-member-card__image" style="background-size: cover; background-position: center;">
-                                            <img src="../images/about-us/team/julie-basler.png" alt="Dr. Julie Basler" style="width: 100%; height: 100%; object-fit: cover;">
-                                        </div>
-                                        <div class="team-member-card__body">
-                                            <p class="team-member-card__name">Dr. Julie Basler</p>
-                                            <p class="team-member-card__role">Represents: Hard of Hearing</p>
-                                            <p class="team-member-card__term">First term expires July 1, 2026</p>
-                                        </div>
-                                    </div>
-                                    <div class="team-member-card">
-                                        <div class="team-member-card__image" style="background-size: cover; background-position: center;">
-                                            <img src="../images/about-us/team/jill-bradshaw.png" alt="Jill Bradshaw" style="width: 100%; height: 100%; object-fit: cover;">
-                                        </div>
-                                        <div class="team-member-card__body">
-                                            <p class="team-member-card__name">Jill Bradshaw</p>
-                                            <p class="team-member-card__role">Represents: Parents</p>
-                                            <p class="team-member-card__term">First term expires July 1, 2028</p>
-                                        </div>
-                                    </div>
-                                    <div class="team-member-card">
-                                        <div class="team-member-card__image" style="background-size: cover; background-position: center;">
-                                            <img src="../images/about-us/team/rebecca-herr.png" alt="Rebecca Herr" style="width: 100%; height: 100%; object-fit: cover;">
-                                        </div>
-                                        <div class="team-member-card__body">
-                                            <p class="team-member-card__name">Rebecca Herr</p>
-                                            <p class="team-member-card__role">Represents: Late-Deafened</p>
-                                            <p class="team-member-card__term">Second term expires July 1, 2028</p>
-                                        </div>
-                                    </div>
-                                    <div class="team-member-card">
-                                        <div class="team-member-card__image" style="background-size: cover; background-position: center;">
-                                            <img src="../images/about-us/team/jennifer-hills.png" alt="Jennifer Hills" style="width: 100%; height: 100%; object-fit: cover;">
-                                        </div>
-                                        <div class="team-member-card__body">
-                                            <p class="team-member-card__name">Jennifer Hills</p>
-                                            <p class="team-member-card__role">Represents: Professionals</p>
-                                            <p class="team-member-card__term">First term expires July 1, 2028</p>
-                                        </div>
-                                    </div>
-                                    <div class="team-member-card">
-                                        <div class="team-member-card__image" style="background-size: cover; background-position: center;">
-                                            <img src="../images/about-us/team/jordann-hoelzel.png" alt="Jordann Hoelzel" style="width: 100%; height: 100%; object-fit: cover;">
-                                        </div>
-                                        <div class="team-member-card__body">
-                                            <p class="team-member-card__name">Jordann Hoelzel</p>
-                                            <p class="team-member-card__role">Represents: Auxiliary Service Providers</p>
-                                            <p class="team-member-card__term">First term expires July 1, 2026</p>
-                                        </div>
-                                    </div>
-                                    <div class="team-member-card">
-                                        <div class="team-member-card__image" style="background: #f0f0f0; display: flex; align-items: center; justify-content: center;">
-                                            <p style="color: var(--color-text-gray); margin: 0;">Photo</p>
-                                        </div>
-                                        <div class="team-member-card__body">
-                                            <p class="team-member-card__name">VACANT</p>
-                                            <p class="team-member-card__role">Represents: DeafBlind</p>
-                                            <p class="team-member-card__term">First term expires July 1, 2026</p>
-                                        </div>
-                                    </div>
-                                    <div class="team-member-card" style="margin: 0 auto;">
-                                        <div class="team-member-card__image" style="background: #f0f0f0; display: flex; align-items: center; justify-content: center;">
-                                            <p style="color: var(--color-text-gray); margin: 0;">Photo</p>
-                                        </div>
-                                        <div class="team-member-card__body">
-                                            <p class="team-member-card__name">VACANT</p>
-                                            <p class="team-member-card__role">Represents: Deaf</p>
-                                            <p class="team-member-card__term">First term expires July 1, 2026</p>
+                                    <!-- Commissioners Sub-tab -->
+                                    <div id="commissioners" class="sub-tab-content">
+                                        <div style="display: flex; flex-direction: column; gap: 40px;">
+                                            <div>
+                                                <h3 class="section-subtitle">Commissioners</h3>
+                                                <p style="line-height: 1.3;">This advisory council is required by statute. As stated in section 26-21-104(1), C.R.S. the commission, along with the division, shall advise the enterprise and state agencies regarding the provision of services and resources for the deaf, hard of hearing, and deafblind communities. All seven members are governor-appointed with the following membership requirements:</p>
+                                                <ul style="line-height: 1.3;">
+                                                    <li>A member who is deaf</li>
+                                                    <li>A member who is hard of hearing</li>
+                                                    <li>A member who is a professional working with individuals in the DHHDB communities</li>
+                                                    <li>A member who is a parent of a DHHDB person</li>
+                                                    <li>A member who is late-deafened</li>
+                                                    <li>A member who is a communication access services provider for DHHDB consumers</li>
+                                                    <li>A member who is deafblind</li>
+                                                </ul>
+                                                <p style="line-height: 1.3;"><a href="mailto:commission.cddhhdb@state.co.us">commission.cddhhdb@state.co.us</a></p>
+                                                <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 30px;">
+                                                    <a href="#" class="btn btn-secondary">Meeting Agendas</a>
+                                                    <a href="#" class="btn btn-secondary">Meeting Minutes</a>
+                                                </div>
+
+                                                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 30px;">
+                                                    <!-- Commissioner cards -->
+                                                    <div class="team-member-card">
+                                                        <div class="team-member-card__image" style="background-size: cover; background-position: center;">
+                                                            <img src="../images/about-us/team/julie-basler.png" alt="Dr. Julie Basler" style="width: 100%; height: 100%; object-fit: cover;">
+                                                        </div>
+                                                        <div class="team-member-card__body">
+                                                            <p class="team-member-card__name">Dr. Julie Basler</p>
+                                                            <p class="team-member-card__role">Represents: Hard of Hearing</p>
+                                                            <p class="team-member-card__term">First term expires July 1, 2026</p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="team-member-card">
+                                                        <div class="team-member-card__image" style="background-size: cover; background-position: center;">
+                                                            <img src="../images/about-us/team/jill-bradshaw.png" alt="Jill Bradshaw" style="width: 100%; height: 100%; object-fit: cover;">
+                                                        </div>
+                                                        <div class="team-member-card__body">
+                                                            <p class="team-member-card__name">Jill Bradshaw</p>
+                                                            <p class="team-member-card__role">Represents: Parents</p>
+                                                            <p class="team-member-card__term">First term expires July 1, 2028</p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="team-member-card">
+                                                        <div class="team-member-card__image" style="background-size: cover; background-position: center;">
+                                                            <img src="../images/about-us/team/rebecca-herr.png" alt="Rebecca Herr" style="width: 100%; height: 100%; object-fit: cover;">
+                                                        </div>
+                                                        <div class="team-member-card__body">
+                                                            <p class="team-member-card__name">Rebecca Herr</p>
+                                                            <p class="team-member-card__role">Represents: Late-Deafened</p>
+                                                            <p class="team-member-card__term">Second term expires July 1, 2028</p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="team-member-card">
+                                                        <div class="team-member-card__image" style="background-size: cover; background-position: center;">
+                                                            <img src="../images/about-us/team/jennifer-hills.png" alt="Jennifer Hills" style="width: 100%; height: 100%; object-fit: cover;">
+                                                        </div>
+                                                        <div class="team-member-card__body">
+                                                            <p class="team-member-card__name">Jennifer Hills</p>
+                                                            <p class="team-member-card__role">Represents: Professionals</p>
+                                                            <p class="team-member-card__term">First term expires July 1, 2028</p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="team-member-card">
+                                                        <div class="team-member-card__image" style="background-size: cover; background-position: center;">
+                                                            <img src="../images/about-us/team/jordann-hoelzel.png" alt="Jordann Hoelzel" style="width: 100%; height: 100%; object-fit: cover;">
+                                                        </div>
+                                                        <div class="team-member-card__body">
+                                                            <p class="team-member-card__name">Jordann Hoelzel</p>
+                                                            <p class="team-member-card__role">Represents: Auxiliary Service Providers</p>
+                                                            <p class="team-member-card__term">First term expires July 1, 2026</p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="team-member-card">
+                                                        <div class="team-member-card__image" style="background: #f0f0f0; display: flex; align-items: center; justify-content: center;">
+                                                            <p style="color: var(--color-text-gray); margin: 0;">Photo</p>
+                                                        </div>
+                                                        <div class="team-member-card__body">
+                                                            <p class="team-member-card__name">VACANT</p>
+                                                            <p class="team-member-card__role">Represents: DeafBlind</p>
+                                                            <p class="team-member-card__term">First term expires July 1, 2026</p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="team-member-card" style="margin: 0 auto;">
+                                                        <div class="team-member-card__image" style="background: #f0f0f0; display: flex; align-items: center; justify-content: center;">
+                                                            <p style="color: var(--color-text-gray); margin: 0;">Photo</p>
+                                                        </div>
+                                                        <div class="team-member-card__body">
+                                                            <p class="team-member-card__name">VACANT</p>
+                                                            <p class="team-member-card__role">Represents: Deaf</p>
+                                                            <p class="team-member-card__term">First term expires July 1, 2026</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -411,7 +487,7 @@
 
                             <div>
                                 <h2 class="section-title">Meeting Materials</h2>
-                                <p>The Division facilitates a variety of advisory councils and groups. All meetings are open to the public and posted at least 24 hours in advance. You can find information about each group as well as agendas and minutes for each.</p>
+                                <p style="line-height: 1.3;">The Division facilitates a variety of advisory councils and groups. All meetings are open to the public and posted at least 24 hours in advance. You can find information about each group as well as agendas and minutes for each.</p>
                             </div>
 
                             <div>
@@ -501,7 +577,7 @@
 
                             <div style="background: #252b69; padding: 20px 40px; border-radius: var(--radius-card); box-shadow: var(--shadow-card);">
                                 <h3 class="section-subtitle" style="color: white; margin-bottom: 20px;">Interested In Joining?</h3>
-                                <p style="font-family: var(--font-body); font-size: 16px; color: white; margin: 0; line-height: 1.85;">If you are interested in joining any listed board, commission or advisory group, please reach out to <a href="mailto:outreach.cddhhdb@state.co.us" style="color: white; text-decoration: underline;">outreach.cddhhdb@state.co.us</a>.</p>
+                                <p style="font-family: var(--font-body); font-size: 16px; color: white; margin: 0; line-height: 1.3;">If you are interested in joining any listed board, commission or advisory group, please reach out to <a href="mailto:outreach.cddhhdb@state.co.us" style="color: white; text-decoration: underline;" class="no-email-prefix">outreach.cddhhdb@state.co.us</a>.</p>
                             </div>
                         </div>
                     </div>
@@ -511,7 +587,7 @@
                         <div style="display: flex; flex-direction: column; gap: 40px;">
                             <div>
                                 <h2 class="section-title">Grant Program</h2>
-                                <p>The Grant Program was created by the Colorado legislature, and grant recipients are selected based on the recommendations of the division's Grant Program Committee. Priorities for grant funding include:</p>
+                                <p style="line-height: 1.3;">The Grant Program was created by the Colorado legislature, and grant recipients are selected based on the recommendations of the division's Grant Program Committee. Priorities for grant funding include:</p>
                                 <ul>
                                     <li>Community-based planning to improve coordination and access to services</li>
                                     <li>Start-up programs that are currently lacking at the state level</li>
@@ -581,7 +657,7 @@
                                     <h4>Colorado Cross Disability Coalition</h4>
                                     <p class="grant-amount" style="font-family: var(--font-heading); font-size: 18px; color: var(--color-text-primary); margin-bottom: 10px;">Support For The DeafBlind Action Team</p>
                                     <p class="grant-amount" style="font-family: var(--font-body); font-size: 16px; font-weight: var(--font-weight-semibold); color: var(--color-text-primary); margin-bottom: 15px;">$9,999</p>
-                                    <p style="font-family: var(--font-body); font-size: 16px; color: var(--color-text-gray); margin-bottom: 15px; line-height: 1.85;">This project will support a new functional deafblind-led group, the DeafBlind Action Team (DBAT), to promote awareness of the available resources and services, i.e., Medicaid waivers, facilitate accessible webinars and in-person events, and enhance participants' involvement in government. Costs will include facilitation of the webinars and in-person events, as well as accommodations. Support will be provided to DBAT by the Colorado Cross-Disability Coalition.</p>
+                                    <p style="font-family: var(--font-body); font-size: 16px; color: var(--color-text-gray); margin-bottom: 15px; line-height: 1.3;">This project will support a new functional deafblind-led group, the DeafBlind Action Team (DBAT), to promote awareness of the available resources and services, i.e., Medicaid waivers, facilitate accessible webinars and in-person events, and enhance participants' involvement in government. Costs will include facilitation of the webinars and in-person events, as well as accommodations. Support will be provided to DBAT by the Colorado Cross-Disability Coalition.</p>
                                     <p style="font-family: var(--font-body); font-size: 16px; color: var(--color-text-gray); margin: 0;"><a href="#" style="color: var(--color-primary-blue); text-decoration: underline;">Visit the Colorado Cross Disability Coalition online</a></p>
                                 </div>
 
@@ -589,7 +665,7 @@
                                     <h4>Deaf Overcoming Violence Through Empowerment</h4>
                                     <p class="grant-amount" style="font-family: var(--font-heading); font-size: 18px; color: var(--color-text-primary); margin-bottom: 10px;">Direct Victim Advocacy Program Sustainability</p>
                                     <p class="grant-amount" style="font-family: var(--font-body); font-size: 16px; font-weight: var(--font-weight-semibold); color: var(--color-text-primary); margin-bottom: 15px;">$9,999</p>
-                                    <p style="font-family: var(--font-body); font-size: 16px; color: var(--color-text-gray); margin-bottom: 15px; line-height: 1.85;">This funding will provide Deaf Overcoming Violence through Empowerment (DOVE) partial sustainability for their direct victim advocacy program with its Emergency Victim Assistance funding. The Colorado Office of Victims of Crime, which has been funding DOVE for this program, has been preparing for a 45% cut in federal funding in 2025. The Emergency Victim Assistance includes but is not limited to moving expenses, rental assistance, emergency hotel stays, utility assistance, etc.</p>
+                                    <p style="font-family: var(--font-body); font-size: 16px; color: var(--color-text-gray); margin-bottom: 15px; line-height: 1.3;">This funding will provide Deaf Overcoming Violence through Empowerment (DOVE) partial sustainability for their direct victim advocacy program with its Emergency Victim Assistance funding. The Colorado Office of Victims of Crime, which has been funding DOVE for this program, has been preparing for a 45% cut in federal funding in 2025. The Emergency Victim Assistance includes but is not limited to moving expenses, rental assistance, emergency hotel stays, utility assistance, etc.</p>
                                     <p style="font-family: var(--font-body); font-size: 16px; color: var(--color-text-gray); margin: 0;"><a href="#" style="color: var(--color-primary-blue); text-decoration: underline;">Visit DOVE online</a></p>
                                 </div>
 
@@ -597,7 +673,7 @@
                                     <h4>Rocky Mountain Deaf School</h4>
                                     <p class="grant-amount" style="font-family: var(--font-heading); font-size: 18px; color: var(--color-text-primary); margin-bottom: 10px;">Operations Of The Toddler Program</p>
                                     <p class="grant-amount" style="font-family: var(--font-body); font-size: 16px; font-weight: var(--font-weight-semibold); color: var(--color-text-primary); margin-bottom: 15px;">$9,999</p>
-                                    <p style="font-family: var(--font-body); font-size: 16px; color: var(--color-text-gray); margin-bottom: 15px; line-height: 1.85;">The Rocky Mountain Deaf School (RMDS) Toddler Program will continue to offer personalized support and American Sign Language (ASL) resources to families who have deaf or hard of hearing children ages birth through three. The activities include development of ASL early literacy videos for take-home activities, literacy-based programming for families at home, connection with deaf community, and promotion of the Toddler Program through dissemination of printed materials and revised web page regarding the program.</p>
+                                    <p style="font-family: var(--font-body); font-size: 16px; color: var(--color-text-gray); margin-bottom: 15px; line-height: 1.3;">The Rocky Mountain Deaf School (RMDS) Toddler Program will continue to offer personalized support and American Sign Language (ASL) resources to families who have deaf or hard of hearing children ages birth through three. The activities include development of ASL early literacy videos for take-home activities, literacy-based programming for families at home, connection with deaf community, and promotion of the Toddler Program through dissemination of printed materials and revised web page regarding the program.</p>
                                     <p style="font-family: var(--font-body); font-size: 16px; color: var(--color-text-gray); margin: 0;"><a href="#" style="color: var(--color-primary-blue); text-decoration: underline;">Visit the Rocky Mountain Deaf School online</a></p>
                                 </div>
 
@@ -605,7 +681,7 @@
                                     <h4>The Resource Exchange</h4>
                                     <p class="grant-amount" style="font-family: var(--font-heading); font-size: 18px; color: var(--color-text-primary); margin-bottom: 10px;">Early Intervention Programming For Deaf And Hard Of Hearing Infants And Toddlers</p>
                                     <p class="grant-amount" style="font-family: var(--font-body); font-size: 16px; font-weight: var(--font-weight-semibold); color: var(--color-text-primary); margin-bottom: 15px;">$9,949</p>
-                                    <p style="font-family: var(--font-body); font-size: 16px; color: var(--color-text-gray); margin-bottom: 15px; line-height: 1.85;">The main objectives of the Resource Exchange's grant project will be to 1) build capacity of the early intervention providers/facilitators who work with children with hearing differences ages birth through three, 2) make American Sign Language training available to families, and 3) purchase and disseminate deaf and hard of hearing-specific resources for deaf and hard of hearing infants and toddlers.</p>
+                                    <p style="font-family: var(--font-body); font-size: 16px; color: var(--color-text-gray); margin-bottom: 15px; line-height: 1.3;">The main objectives of the Resource Exchange's grant project will be to 1) build capacity of the early intervention providers/facilitators who work with children with hearing differences ages birth through three, 2) make American Sign Language training available to families, and 3) purchase and disseminate deaf and hard of hearing-specific resources for deaf and hard of hearing infants and toddlers.</p>
                                     <p style="font-family: var(--font-body); font-size: 16px; color: var(--color-text-gray); margin: 0;"><a href="#" style="color: var(--color-primary-blue); text-decoration: underline;">Visit the Resource Exchange online</a></p>
                                 </div>
 
@@ -613,7 +689,7 @@
                                     <h4>Your Hearing Dog, Inc.</h4>
                                     <p class="grant-amount" style="font-family: var(--font-heading); font-size: 18px; color: var(--color-text-primary); margin-bottom: 10px;">Start-Up Dog Training</p>
                                     <p class="grant-amount" style="font-family: var(--font-body); font-size: 16px; font-weight: var(--font-weight-semibold); color: var(--color-text-primary); margin-bottom: 15px;">$9,999</p>
-                                    <p style="font-family: var(--font-body); font-size: 16px; color: var(--color-text-gray); margin-bottom: 15px; line-height: 1.85;">This funding opportunity will ensure the start-up operation of a new service dog business, Your Hearing Dog, Inc. (YHD). This will partially fund the training of YHD's initial hearing service dog with a hearing dog from a breeder and a qualified local dog trainer.</p>
+                                    <p style="font-family: var(--font-body); font-size: 16px; color: var(--color-text-gray); margin-bottom: 15px; line-height: 1.3;">This funding opportunity will ensure the start-up operation of a new service dog business, Your Hearing Dog, Inc. (YHD). This will partially fund the training of YHD's initial hearing service dog with a hearing dog from a breeder and a qualified local dog trainer.</p>
                                     <p style="font-family: var(--font-body); font-size: 16px; color: var(--color-text-gray); margin: 0;"><a href="#" style="color: var(--color-primary-blue); text-decoration: underline;">Visit Your Hearing Dog, Inc. online</a></p>
                                 </div>
 
@@ -624,7 +700,7 @@
 
                             <div>
                                 <h3 class="section-subtitle">Grants Program Contact:</h3>
-                                <p>Email: <a href="mailto:grants.cddhhdb@state.co.us">grants.cddhhdb@state.co.us</a></p>
+                                <p style="line-height: 1.3;"><a href="mailto:grants.cddhhdb@state.co.us" class="no-email-prefix">grants.cddhhdb@state.co.us</a></p>
                             </div>
                         </div>
                     </div>
@@ -717,6 +793,7 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
+            // Main tabs (System Engagement, Grants)
             const tabButtons = document.querySelectorAll('.system-engagement-tab-button');
             const tabContents = document.querySelectorAll('.system-engagement-tab-content');
 
@@ -732,6 +809,25 @@
                     // Show corresponding content
                     const targetTab = this.dataset.tab;
                     document.getElementById(targetTab).classList.add('active');
+                });
+            });
+
+            // Sub-tabs (Enterprise Board Members, Commissioners)
+            const subTabButtons = document.querySelectorAll('.sub-tab-button');
+            const subTabContents = document.querySelectorAll('.sub-tab-content');
+
+            subTabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all sub-tab buttons and hide all sub-tab content
+                    subTabButtons.forEach(btn => btn.classList.remove('active'));
+                    subTabContents.forEach(content => content.classList.remove('active'));
+
+                    // Add active class to clicked sub-tab button
+                    this.classList.add('active');
+
+                    // Show corresponding sub-tab content
+                    const targetSubTab = this.dataset.subTab;
+                    document.getElementById(targetSubTab).classList.add('active');
                 });
             });
         });
