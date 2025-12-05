@@ -2381,6 +2381,19 @@ a.program-card:hover {
   color: white !important;
 }
 
+/* Program Navigation Cards - Hover Effects */
+.program-nav-card {
+  transition: all 0.3s ease;
+}
+
+.program-nav-card:hover {
+  background: var(--color-primary-blue) !important;
+}
+
+.program-nav-card:hover p {
+  color: white !important;
+}
+
 /* Footer icons - Blue color (#252b69) for email, phone, Facebook, YouTube, Instagram */
 /* Footer contact icons - Email and Phone */
 .cdrd-footer-contact-item img[src*="icon-phone"],
