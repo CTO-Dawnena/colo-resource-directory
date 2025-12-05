@@ -2581,8 +2581,8 @@ img, video, iframe, embed, object {
   .cdrd-header-top img[alt*="Phone"],
   .cdrd-header-top img[alt*="Email"],
   .cdrd-header-top img {
-    width: 13px !important;
-    height: 13px !important;
+    width: 14px !important;
+    height: 14px !important;
     flex-shrink: 0 !important;
     display: block !important;
   }
