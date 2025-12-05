@@ -598,7 +598,7 @@ a.program-card:hover {
 .cdrd-hero {
   background-image: url('../images/hero-tem.jpg');
   background-size: cover;
-  background-position: center center;
+  background-position: center 30%; /* Focus on upper portion to keep face visible */
   background-attachment: scroll;
   position: relative;
   padding: 4rem 0 3rem; /* Reduced top padding to move content up */
@@ -621,7 +621,7 @@ a.program-card:hover {
 /* Responsive hero image - maintain consistent view across all devices */
 @media (max-width: 1200px) {
   .cdrd-hero {
-    background-position: center center;
+    background-position: center 30%;
     height: 475px;
     min-height: 475px;
     max-height: 475px;
@@ -631,7 +631,7 @@ a.program-card:hover {
 @media (max-width: 768px) {
   .cdrd-hero {
     background-size: cover;
-    background-position: center center;
+    background-position: center 30%;
     height: 400px;
     min-height: 400px;
     max-height: 400px;
@@ -642,10 +642,39 @@ a.program-card:hover {
 @media (min-width: 1400px) {
   .cdrd-hero {
     background-size: cover;
-    background-position: center center;
+    background-position: center 25%; /* Keep face visible on larger screens */
     height: 475px;
     min-height: 475px;
     max-height: 475px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .cdrd-hero {
+    background-position: center 20%; /* Further adjust for very large screens */
+  }
+}
+
+/* Specific rule for programs hero image to ensure face stays visible */
+.cdrd-hero[style*="programs-hero.png"] {
+  background-position: center 30% !important;
+}
+
+@media (min-width: 1400px) {
+  .cdrd-hero[style*="programs-hero.png"] {
+    background-position: center 25% !important;
+  }
+}
+
+@media (min-width: 1920px) {
+  .cdrd-hero[style*="programs-hero.png"] {
+    background-position: center 20% !important;
+  }
+}
+
+@media (min-width: 2560px) {
+  .cdrd-hero[style*="programs-hero.png"] {
+    background-position: center 15% !important;
   }
 }
 
