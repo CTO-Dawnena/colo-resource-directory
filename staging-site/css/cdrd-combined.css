@@ -600,6 +600,25 @@ a.program-card:hover {
   text-decoration: underline;
 }
 
+/* Programs Dropdown Indicator */
+.cdrd-header__nav-item--dropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cdrd-header__nav-item--dropdown::after {
+  content: "";
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid var(--color-primary-blue);
+  margin-left: 4px;
+}
+
 /* Hero */
 .cdrd-hero {
   background-image: url('../images/hero-tem.jpg');
@@ -1241,7 +1260,7 @@ a.program-card:hover {
 .cdrd-hero-vendors__title {
   font-family: var(--font-heading);
   font-size: 58px;
-  color: white;
+  color: transparent;
   line-height: 1;
   text-align: left;
   margin: 0;
@@ -1273,7 +1292,10 @@ a.program-card:hover {
 }
 
 .vendor-nav-button:hover:not(.active) {
-  background: #f9fafb;
+  background: var(--color-primary-blue);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0px 6px 25px rgba(0,0,0,0.12);
 }
 
 /* Fee Schedule Cards */
@@ -2125,7 +2147,7 @@ a.program-card:hover {
 }
 
 .cdrd-footer-links .cdrd-footer-link {
-  font-family: var(--font-body);
+  font-family: var(--font-heading);
   font-size: var(--font-size-body);
   color: var(--color-text-primary);
 }
@@ -4608,25 +4630,28 @@ a:focus {
   gap: 1.5rem;
 }
 
-/* Footer Layout Fix */
+/* Footer Layout Fix - Always 3 columns */
 .cdrd-footer-content {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   gap: 40px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
 }
 
 .cdrd-footer-logo {
-  flex: 0 0 auto;
+  flex: 1 1 auto;
+  min-width: 200px;
 }
 
 .cdrd-footer-contact {
-  flex: 0 0 auto;
+  flex: 1 1 auto;
+  min-width: 200px;
 }
 
 .cdrd-footer-links {
-  flex: 0 0 auto;
+  flex: 1 1 auto;
+  min-width: 150px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -4784,9 +4809,21 @@ a:focus {
   }
 
   .cdrd-footer-content {
-    flex-direction: column;
+    flex-direction: row;
+    flex-wrap: nowrap;
     align-items: flex-start;
-    gap: 30px;
+    gap: 20px;
+  }
+
+  .cdrd-footer-logo,
+  .cdrd-footer-contact,
+  .cdrd-footer-links {
+    min-width: 0;
+    flex: 1 1 33%;
+  }
+
+  .cdrd-footer-logo-img {
+    max-width: 100%;
   }
 
   .section-intro {
