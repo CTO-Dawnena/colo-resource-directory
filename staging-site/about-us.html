@@ -12,30 +12,30 @@
     <header class="cdrd-header-wrapper">
         <!-- Top Bar -->
         <div class="cdrd-header-top">
-            <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px; display: flex; justify-content: space-between; align-items: center; width: 100%;">
-                <div style="display: flex; gap: 30px; align-items: center;">
-                    <div style="display: flex; gap: 10px; align-items: center;">
-                        <img src="images/icon-phone.svg" alt="Phone icon" style="width: 16px; height: 16px;">
-                        <p style="margin: 0; color: white; font-size: 12px; font-weight: 500;">Call us : 720-457-3679</p>
+            <div class="header-container">
+                <div class="header-top-content">
+                    <div class="header-contact-item">
+                        <img src="images/icon-phone.svg" alt="" role="presentation" aria-hidden="true">
+                        <p><a href="tel:720-457-3679">Call us: 720-457-3679</a></p>
                     </div>
-                    <div style="display: flex; gap: 10px; align-items: center;">
-                        <img src="images/icon-mail.svg" alt="Email icon" style="width: 16px; height: 16px;">
-                        <p style="margin: 0; color: white; font-size: 12px; font-weight: 500;">Email us : office.cddhhdb@state.co.us</p>
+                    <div class="header-contact-item">
+                        <img src="images/icon-mail.svg" alt="" role="presentation" aria-hidden="true">
+                        <p><a href="mailto:office.cddhhdb@state.co.us">Email us: office.cddhhdb@state.co.us</a></p>
                     </div>
                 </div>
             </div>
         </div>
         <!-- Main Header -->
         <div class="cdrd-header">
-            <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px; display: flex; justify-content: space-between; align-items: center; width: 100%;">
-                <a href="index.html" class="cdrd-header__logo" style="text-decoration: none;">
-                    <img src="images/logo-cddhhdb-horizontal.png" alt="CDDHHDB Logo" style="max-height: 45px; width: auto;">
+            <div class="header-container">
+                <a href="index.html" class="cdrd-header__logo">
+                    <img src="images/logo-cddhhdb-horizontal.png" alt="CDDHHDB Logo" class="header-logo-img">
                 </a>
-                <nav class="cdrd-header__nav">
-                    <a href="index.html#programs">Programs</a>
+                <nav class="cdrd-header__nav" aria-label="Main navigation">
+                    <a href="programs.html" class="cdrd-header__nav-item--dropdown">Programs</a>
                     <a href="about-us.html">About us</a>
                     <a href="vendors.html">Vendors</a>
-                    <a href="index.html#resources">Resources</a>
+                    <a href="resources.html">Resources</a>
                     <a href="index.html#find-provider">Find Service Provider</a>
                     <a href="index.html#directory">Directory</a>
                 </nav>
@@ -53,140 +53,138 @@
     </section>
 
     <!-- About Section -->
-    <section class="homepage-section" style="padding: 3rem 0; background: white;">
-        <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px;">
-            <h2 style="font-family: var(--font-heading); font-size: 42px; color: #353535; margin-bottom: 1.5rem;">About us</h2>
-            <div style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.85; max-width: 1280px;">
+    <section class="section section--white">
+        <div class="container">
+            <h2 class="section-title">About us</h2>
+            <div class="section-intro" style="max-width: 1280px;">
                 <p style="margin-bottom: 1rem;">At the Colorado Division for the Deaf, Hard of Hearing, and DeafBlind, access isn't optional - it's essential. As part of the Colorado Department of Human Services - a team of "people who help people" - we work to ensure a barrier-free Colorado where cultural and linguistic access isn't just a goal, it's a reality.</p>
-                <p style="margin: 0;">Founded in July 2000 through <a href="https://www.leg.state.co.us/2000/inetcbill.nsf/billcontainers/63BEB740C0464D2C87256863007CC8A0/$FILE/194_enr.pdf" style="color: #252b69; text-decoration: underline;">Senate Bill 00-194</a> and restructured under the Communications Services for People with Disabilities Enterprise (<a href="https://leg.colorado.gov/bills/hb25-1154" style="color: #252b69; text-decoration: underline;">House Bill 25-1154</a>), our division has a long and rich history of connecting deaf, hard of hearing, and deafblind individuals and those who live, work with, and/or interact with DHHDB individuals with the resources, services, and support they need to communicate, participate, and thrive. We're here to help people - not just by providing information, but by making a true impact.</p>
+                <p>Founded in July 2000 through <a href="https://www.leg.state.co.us/2000/inetcbill.nsf/billcontainers/63BEB740C0464D2C87256863007CC8A0/$FILE/194_enr.pdf">Senate Bill 00-194</a> and restructured under the Communications Services for People with Disabilities Enterprise (<a href="https://leg.colorado.gov/bills/hb25-1154">House Bill 25-1154</a>), our division has a long and rich history of connecting deaf, hard of hearing, and deafblind individuals and those who live, work with, and/or interact with DHHDB individuals with the resources, services, and support they need to communicate, participate, and thrive. We're here to help people - not just by providing information, but by making a true impact.</p>
             </div>
         </div>
     </section>
 
     <!-- Did You Know Section -->
-    <section class="homepage-section" style="padding: 3rem 0; background: #f9fafb;">
-        <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px;">
-            <div style="display: flex; gap: 80px; align-items: center; margin-bottom: 2rem;">
-                <h2 style="font-family: var(--font-heading); font-size: 42px; color: #353535; margin: 0;">Did you know?</h2>
-                <a href="#" class="btn btn-secondary" style="border: 1px solid #001970; color: #001970; background: transparent; padding: 10px 20px; text-decoration: none; border-radius: 2px; display: inline-block; text-transform: capitalize; font-weight: 600;">Download DHHDB Demographics InfoGuide</a>
+    <section class="section section--gray">
+        <div class="container">
+            <div class="section-header-row">
+                <h2 class="section-title">Did you know?</h2>
+                <a href="#" class="btn btn-secondary">Download DHHDB Demographics InfoGuide</a>
             </div>
-            <div style="display: flex; gap: 20px; justify-content: center;">
-                <div style="background: white; padding: 60px; text-align: center; box-shadow: 0px 4px 20px rgba(0,0,0,0.08); border-radius: 8px; flex: 1; max-width: 410px;">
-                    <h3 style="font-family: var(--font-heading); font-size: 58px; color: #ff3514; margin-bottom: 1rem; line-height: 1;">755,559+</h3>
-                    <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.4; margin: 0;">Coloradans are deaf or hard of hearing.</p>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3 class="stat-card__number">755,559+</h3>
+                    <p class="stat-card__text">Coloradans are deaf or hard of hearing.</p>
                 </div>
-                <div style="background: white; padding: 60px; text-align: center; box-shadow: 0px 4px 20px rgba(0,0,0,0.08); border-radius: 8px; flex: 1; max-width: 410px;">
-                    <h3 style="font-family: var(--font-heading); font-size: 58px; color: #ff3514; margin-bottom: 1rem; line-height: 1;">~1,200</h3>
-                    <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.4; margin: 0;">Coloradans are deafblind.</p>
+                <div class="stat-card">
+                    <h3 class="stat-card__number">~1,200</h3>
+                    <p class="stat-card__text">Coloradans are deafblind.</p>
                 </div>
-                <div style="background: white; padding: 60px; text-align: center; box-shadow: 0px 4px 20px rgba(0,0,0,0.08); border-radius: 8px; flex: 1; max-width: 410px;">
-                    <h3 style="font-family: var(--font-heading); font-size: 58px; color: #ff3514; margin-bottom: 1rem; line-height: 1;">~200</h3>
-                    <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.4; margin: 0;">babies are born in Colorado with hearing differences every year.</p>
+                <div class="stat-card">
+                    <h3 class="stat-card__number">~200</h3>
+                    <p class="stat-card__text">babies are born in Colorado with hearing differences every year.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Who We Are -->
-    <section class="homepage-section" style="padding: 3rem 0; background: #f9fafb;">
-        <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px;">
-            <div style="display: flex; gap: 127px; align-items: center;">
-                <div style="flex: 0 0 521px;">
-                    <h2 style="font-family: var(--font-heading); font-size: 42px; color: #353535; margin-bottom: 1rem;">Who we are</h2>
-                    <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.85; margin: 0;">Our division is a type 2 entity (manages budgets and money, runs programs). It is led by a Director and Deputy Director and managed by a dedicated team of state employees who serve as subject matter experts in their field. A seven-member advisory council appointed by the Governor, provides strategic input each quarter. Commissioners serve staggered four-year terms.</p>
+    <section class="section section--gray">
+        <div class="container">
+            <div class="about-row">
+                <div class="about-content">
+                    <div class="about-content-inner">
+                        <h2 class="section-title">Who we are</h2>
+                        <p class="section-intro">Our division is a type 2 entity (manages budgets and money, runs programs). It is led by a Director and Deputy Director and managed by a dedicated team of state employees who serve as subject matter experts in their field. A seven-member advisory council appointed by the Governor, provides strategic input each quarter. Commissioners serve staggered four-year terms.</p>
+                    </div>
                 </div>
-                <div style="flex: 0 0 632px; height: 360px;">
-                    <img src="images/about-us/who-we-are.png" alt="CDDHHDB team members" style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-card);">
+                <div class="about-image">
+                    <img src="images/about-us/who-we-are.png" alt="CDDHHDB team members">
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Mission and Vision -->
-    <section class="homepage-section" style="padding: 3rem 0; background: #f9fafb;">
-        <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px;">
-            <div style="display: flex; gap: 128px; align-items: center; background: white; padding: 80px; box-shadow: 0px 4px 20px rgba(0,0,0,0.08); border-radius: 8px;">
-                <div style="flex: 1; display: flex; flex-direction: column; gap: 20px;">
-                    <p style="font-family: var(--font-body); font-size: 14px; font-weight: 500; color: #252b69; margin: 0; text-transform: uppercase;">Our Mission and Vision</p>
-                    <h3 style="font-family: var(--font-heading); font-size: 32px; color: #353535; margin: 0; line-height: 1;">Our mission is to be an agent of change for a sustainable statewide network of resources, dedicated to cultural and linguistic equality. Our vision is simple and powerful: a barrier-free Colorado.</h3>
+    <section class="section section--gray">
+        <div class="container">
+            <div class="mission-card">
+                <div class="mission-card__content">
+                    <p class="mission-card__label">Our Mission and Vision</p>
+                    <h3 class="mission-card__text">Our mission is to be an agent of change for a sustainable statewide network of resources, dedicated to cultural and linguistic equality. Our vision is simple and powerful: a barrier-free Colorado.</h3>
                 </div>
-                <div style="flex: 0 0 419px; height: 391px;">
-                    <img src="images/about-us/mission-vision.png" alt="CDDHHDB team" style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-card);">
+                <div class="mission-card__image">
+                    <img src="images/about-us/mission-vision.png" alt="CDDHHDB team">
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Legislation Section -->
-    <section class="homepage-section" style="padding: 3rem 0; background: #f9fafb;">
-        <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px;">
-            <div style="display: flex; gap: 100px;">
-                <div style="flex: 0 0 441px;">
-                    <h2 style="font-family: var(--font-heading); font-size: 42px; color: #353535; margin-bottom: 1rem;">Legislation</h2>
-                    <p style="font-family: var(--font-body); font-size: 16px; color: #3a3a3a; line-height: 1.85; margin-bottom: 2rem;">Explore the state and federal laws, bills, and rules that shape our work and protect the rights of deaf, hard of hearing, and deafblind Coloradans.</p>
-                    <a href="legislation.html" class="btn btn-secondary" style="border: 1px solid #001970; color: #001970; background: transparent; padding: 10px 20px; text-decoration: none; border-radius: 2px; display: inline-block; text-transform: capitalize; font-weight: 600;">See all Legislation</a>
+    <section class="section section--gray">
+        <div class="container">
+            <div class="two-col-layout">
+                <div class="two-col-layout__sidebar">
+                    <h2 class="section-title">Legislation</h2>
+                    <p class="section-intro" style="margin-bottom: 2rem;">Explore the state and federal laws, bills, and rules that shape our work and protect the rights of deaf, hard of hearing, and deafblind Coloradans.</p>
+                    <a href="legislation.html" class="btn btn-secondary">See all Legislation</a>
                 </div>
-                <div style="flex: 1;">
-                    <!-- Colorado Revised Statutes - Expanded by default -->
-                    <div class="legislation-accordion-item" style="background: white; border-radius: var(--radius-card); margin-bottom: 1rem; overflow: hidden;">
-                        <button class="legislation-accordion-header" style="width: 100%; background: white; padding: 30px; border: none; display: flex; justify-content: space-between; align-items: center; cursor: pointer; text-align: left;">
-                            <h3 style="font-family: var(--font-heading); font-size: 24px; color: #353535; margin: 0;">Colorado Revised Statutes</h3>
-                            <svg class="accordion-icon" style="width: 20px; height: 20px; fill: #252b69; transform: rotate(180deg); transition: transform 0.3s ease;" viewBox="0 0 24 24">
+                <div class="two-col-layout__main">
+                    <!-- Colorado Revised Statutes -->
+                    <div class="accordion-item">
+                        <button class="accordion-header" aria-expanded="true">
+                            <h3>Colorado Revised Statutes</h3>
+                            <svg class="accordion-icon accordion-icon--open" viewBox="0 0 24 24">
                                 <path d="M7 10l5 5 5-5z"/>
                             </svg>
                         </button>
-                        <div class="legislation-accordion-content" style="padding: 0 30px 30px 30px; display: block;">
-                            <p style="font-family: var(--font-body); font-size: 16px; color: #252b69; line-height: 1.85; margin-bottom: 0.5rem;">C.R.S. Title 26, Art. 21: Colorado Commission for the Deaf, Hard of Hearing, and Deafblind (§§ 26-21-101 — 26-21-108)</p>
-                            <a href="#" style="font-family: var(--font-body); font-size: 16px; color: #252b69; text-decoration: none;">Statute Table of Contents Link</a>
+                        <div class="accordion-content accordion-content--open">
+                            <p style="color: var(--color-primary-blue); margin-bottom: 0.5rem;">C.R.S. Title 26, Art. 21: Colorado Commission for the Deaf, Hard of Hearing, and Deafblind (§§ 26-21-101 — 26-21-108)</p>
+                            <a href="#">Statute Table of Contents Link</a>
                         </div>
                     </div>
-                    
-                    <!-- Code of Colorado Regulations - Collapsed -->
-                    <div class="legislation-accordion-item" style="background: white; border-radius: var(--radius-card); margin-bottom: 1rem; overflow: hidden;">
-                        <button class="legislation-accordion-header" style="width: 100%; background: white; padding: 30px 40px; border: none; display: flex; justify-content: space-between; align-items: center; cursor: pointer; text-align: left;">
-                            <h3 style="font-family: var(--font-heading); font-size: 24px; color: #353535; margin: 0;">Code of Colorado Regulations</h3>
-                            <svg class="accordion-icon" style="width: 20px; height: 20px; fill: #252b69; transform: rotate(0deg); transition: transform 0.3s ease;" viewBox="0 0 24 24">
+
+                    <!-- Code of Colorado Regulations -->
+                    <div class="accordion-item">
+                        <button class="accordion-header" aria-expanded="false">
+                            <h3>Code of Colorado Regulations</h3>
+                            <svg class="accordion-icon" viewBox="0 0 24 24">
                                 <path d="M7 10l5 5 5-5z"/>
                             </svg>
                         </button>
-                        <div class="legislation-accordion-content" style="padding: 0 40px 30px 40px; display: none;">
-                            <a href="https://www.sos.state.co.us/CCR/DisplayRule.do?action=ruleinfo&ruleId=2838&deptID=9&agencyID=22&deptName=Department%20of%20Human%20Services&agencyName=Commission%20for%20the%20Deaf,%20Hard%20of%20Hearing,%20and%20DeafBlind%20(Volume%2027)&seriesNum=12%20CCR%202516-1" style="font-family: var(--font-body); font-size: 16px; color: #252b69; text-decoration: none; line-height: 1.85;" target="_blank" rel="noopener noreferrer">12 CCR 2516-1 Rule Manual 27, Commission for the Deaf, Hard of Hearing, and DeafBlind</a>
+                        <div class="accordion-content">
+                            <a href="https://www.sos.state.co.us/CCR/DisplayRule.do?action=ruleinfo&ruleId=2838&deptID=9&agencyID=22&deptName=Department%20of%20Human%20Services&agencyName=Commission%20for%20the%20Deaf,%20Hard%20of%20Hearing,%20and%20DeafBlind%20(Volume%2027)&seriesNum=12%20CCR%202516-1" target="_blank" rel="noopener noreferrer">12 CCR 2516-1 Rule Manual 27, Commission for the Deaf, Hard of Hearing, and DeafBlind</a>
                         </div>
                     </div>
-                    
-                    <!-- House Bills - Collapsed -->
-                    <div class="legislation-accordion-item" style="background: white; border-radius: var(--radius-card); margin-bottom: 1rem; overflow: hidden;">
-                        <button class="legislation-accordion-header" style="width: 100%; background: white; padding: 30px 40px; border: none; display: flex; justify-content: space-between; align-items: center; cursor: pointer; text-align: left;">
-                            <h3 style="font-family: var(--font-heading); font-size: 24px; color: #353535; margin: 0;">House Bills</h3>
-                            <svg class="accordion-icon" style="width: 20px; height: 20px; fill: #252b69; transform: rotate(0deg); transition: transform 0.3s ease;" viewBox="0 0 24 24">
+
+                    <!-- House Bills -->
+                    <div class="accordion-item">
+                        <button class="accordion-header" aria-expanded="false">
+                            <h3>House Bills</h3>
+                            <svg class="accordion-icon" viewBox="0 0 24 24">
                                 <path d="M7 10l5 5 5-5z"/>
                             </svg>
                         </button>
-                        <div class="legislation-accordion-content" style="padding: 0 40px 30px 40px; display: none;">
-                            <div style="display: flex; flex-direction: column; gap: 8px;">
-                                <a href="https://leg.colorado.gov/bills/hb25-1154" style="font-family: var(--font-body); font-size: 16px; color: #252b69; text-decoration: none; line-height: 1.85;" target="_blank" rel="noopener noreferrer">HB25-1154 Communication Services for People with Disabilities Enterprise</a>
-                                <a href="https://leg.colorado.gov/bills/hb23-1067" style="font-family: var(--font-body); font-size: 16px; color: #252b69; text-decoration: none; line-height: 1.85;" target="_blank" rel="noopener noreferrer">HB23-1067 Family Intervener Program Deafblind Children</a>
-                                <a href="https://leg.colorado.gov/bills/hb22-1143" style="font-family: var(--font-body); font-size: 16px; color: #252b69; text-decoration: none; line-height: 1.85;" target="_blank" rel="noopener noreferrer">HB22-1143 State Communication Access Services Program</a>
-                                <a href="https://leg.colorado.gov/bills/hb19-1069" style="font-family: var(--font-body); font-size: 16px; color: #252b69; text-decoration: none; line-height: 1.85;" target="_blank" rel="noopener noreferrer">HB19-1069 Sign Language Interpreters Title Certification</a>
-                                <a href="https://leg.colorado.gov/bills/hb18-1108" style="font-family: var(--font-body); font-size: 16px; color: #252b69; text-decoration: none; line-height: 1.85;" target="_blank" rel="noopener noreferrer">HB18-1108 Commission Deaf, Hard of Hearing, DeafBlind</a>
-                                <a href="https://leg.colorado.gov/bills/hb16-1414" style="font-family: var(--font-body); font-size: 16px; color: #252b69; text-decoration: none; line-height: 1.85;" target="_blank" rel="noopener noreferrer">HB16-1414 Funding Base For Telecom Relay Services</a>
-                            </div>
+                        <div class="accordion-content">
+                            <a href="https://leg.colorado.gov/bills/hb25-1154" target="_blank" rel="noopener noreferrer">HB25-1154 Communication Services for People with Disabilities Enterprise</a>
+                            <a href="https://leg.colorado.gov/bills/hb23-1067" target="_blank" rel="noopener noreferrer">HB23-1067 Family Intervener Program Deafblind Children</a>
+                            <a href="https://leg.colorado.gov/bills/hb22-1143" target="_blank" rel="noopener noreferrer">HB22-1143 State Communication Access Services Program</a>
+                            <a href="https://leg.colorado.gov/bills/hb19-1069" target="_blank" rel="noopener noreferrer">HB19-1069 Sign Language Interpreters Title Certification</a>
+                            <a href="https://leg.colorado.gov/bills/hb18-1108" target="_blank" rel="noopener noreferrer">HB18-1108 Commission Deaf, Hard of Hearing, DeafBlind</a>
+                            <a href="https://leg.colorado.gov/bills/hb16-1414" target="_blank" rel="noopener noreferrer">HB16-1414 Funding Base For Telecom Relay Services</a>
                         </div>
                     </div>
-                    
-                    <!-- Senate Bills - Collapsed -->
-                    <div class="legislation-accordion-item" style="background: white; border-radius: var(--radius-card); overflow: hidden;">
-                        <button class="legislation-accordion-header" style="width: 100%; background: white; padding: 30px 40px; border: none; display: flex; justify-content: space-between; align-items: center; cursor: pointer; text-align: left;">
-                            <h3 style="font-family: var(--font-heading); font-size: 24px; color: #353535; margin: 0;">Senate Bills</h3>
-                            <svg class="accordion-icon" style="width: 20px; height: 20px; fill: #252b69; transform: rotate(0deg); transition: transform 0.3s ease;" viewBox="0 0 24 24">
+
+                    <!-- Senate Bills -->
+                    <div class="accordion-item">
+                        <button class="accordion-header" aria-expanded="false">
+                            <h3>Senate Bills</h3>
+                            <svg class="accordion-icon" viewBox="0 0 24 24">
                                 <path d="M7 10l5 5 5-5z"/>
                             </svg>
                         </button>
-                        <div class="legislation-accordion-content" style="padding: 0 40px 30px 40px; display: none;">
-                            <div style="display: flex; flex-direction: column; gap: 8px;">
-                                <a href="https://leg.colorado.gov/bills/sb21-216" style="font-family: var(--font-body); font-size: 16px; color: #252b69; text-decoration: none; line-height: 1.85;" target="_blank" rel="noopener noreferrer">SB21-216 Rural Communication Access Services</a>
-                                <a href="https://www.leg.state.co.us/2000/inetcbill.nsf/billcontainers/63BEB740C0464D2C87256863007CC8A0/$FILE/194_enr.pdf" style="font-family: var(--font-body); font-size: 16px; color: #252b69; text-decoration: none; line-height: 1.85;" target="_blank" rel="noopener noreferrer">SB00-194 Creation of the Colorado Commission for the Deaf and Hard of Hearing</a>
-                            </div>
+                        <div class="accordion-content">
+                            <a href="https://leg.colorado.gov/bills/sb21-216" target="_blank" rel="noopener noreferrer">SB21-216 Rural Communication Access Services</a>
+                            <a href="https://www.leg.state.co.us/2000/inetcbill.nsf/billcontainers/63BEB740C0464D2C87256863007CC8A0/$FILE/194_enr.pdf" target="_blank" rel="noopener noreferrer">SB00-194 Creation of the Colorado Commission for the Deaf and Hard of Hearing</a>
                         </div>
                     </div>
                 </div>
@@ -195,212 +193,205 @@
     </section>
 
     <!-- Team Section -->
-    <section class="homepage-section" style="padding: 3rem 0; background: white;">
-        <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px;">
-            <h2 style="font-family: var(--font-heading); font-size: 42px; color: #353535; margin-bottom: 2rem;">the Team</h2>
-            
+    <section class="section section--white">
+        <div class="container">
+            <h2 class="section-title">the Team</h2>
+
             <!-- Leaders -->
-            <h3 style="font-family: var(--font-heading); font-size: 26px; color: #353535; margin-bottom: 1.5rem;">Leaders</h3>
-            <div style="display: grid; grid-template-columns: repeat(2, 305px); gap: 20px; margin-bottom: 3rem;">
-                <div>
-                    <img src="images/about-us/team-trish.jpg" alt="Trish Leakey" style="width: 100%; height: 250px; object-fit: cover; border-radius: var(--radius-card); margin-bottom: 1rem;">
-                    <div style="padding: 0 20px;">
-                        <h4 style="font-family: var(--font-heading); font-size: 20px; color: #353535; margin-bottom: 0.5rem; text-transform: capitalize;">Trish Leakey, J.D.</h4>
-                        <p style="font-family: var(--font-body); font-size: 14px; color: #353535; margin-bottom: 0.5rem;">Director</p>
-                        <p style="font-family: var(--font-body); font-size: 14px; color: #353535; margin-bottom: 0.5rem;">Director of Colorado Early Hearing Detection & Intervention</p>
-                        <a href="mailto:Trish.Leakey@state.co.us" style="font-family: var(--font-body); font-size: 14px; color: #252b69; text-decoration: none;">Trish.Leakey@state.co.us</a>
+            <h3 class="heading-sm" style="margin-bottom: 1.5rem;">Leaders</h3>
+            <div class="team-grid team-grid--2col">
+                <div class="team-card">
+                    <img src="images/about-us/team-trish.jpg" alt="Trish Leakey" class="team-card__image">
+                    <div class="team-card__info">
+                        <h4 class="team-card__name">Trish Leakey, J.D.</h4>
+                        <p class="team-card__role">Director</p>
+                        <p class="team-card__role">Director of Colorado Early Hearing Detection & Intervention</p>
+                        <a href="mailto:Trish.Leakey@state.co.us" class="team-card__email">Trish.Leakey@state.co.us</a>
                     </div>
                 </div>
-                <div>
-                    <img src="images/about-us/team-katie.jpg" alt="Dr. Katie Cue" style="width: 100%; height: 250px; object-fit: cover; border-radius: var(--radius-card); margin-bottom: 1rem;">
-                    <div style="padding: 0 20px;">
-                        <h4 style="font-family: var(--font-heading); font-size: 20px; color: #353535; margin-bottom: 0.5rem; text-transform: capitalize;">Dr. Katie Cue</h4>
-                        <p style="font-family: var(--font-body); font-size: 14px; color: #353535; margin-bottom: 0.5rem;">Deputy Director</p>
-                        <p style="font-family: var(--font-body); font-size: 14px; color: #353535; margin-bottom: 0.5rem;">Director of Colorado Early Hearing Detection & Intervention</p>
-                        <a href="mailto:Katie.Cue@state.co.us" style="font-family: var(--font-body); font-size: 14px; color: #252b69; text-decoration: none;">Katie.Cue@state.co.us</a>
+                <div class="team-card">
+                    <img src="images/about-us/team-katie.jpg" alt="Dr. Katie Cue" class="team-card__image">
+                    <div class="team-card__info">
+                        <h4 class="team-card__name">Dr. Katie Cue</h4>
+                        <p class="team-card__role">Deputy Director</p>
+                        <p class="team-card__role">Director of Colorado Early Hearing Detection & Intervention</p>
+                        <a href="mailto:Katie.Cue@state.co.us" class="team-card__email">Katie.Cue@state.co.us</a>
                     </div>
                 </div>
             </div>
 
             <!-- Administrators -->
-            <h3 style="font-family: var(--font-heading); font-size: 26px; color: #353535; margin-bottom: 1.5rem;">Administrators</h3>
-            <div style="display: grid; grid-template-columns: repeat(2, 305px); gap: 20px; margin-bottom: 3rem;">
-                <div>
-                    <img src="images/about-us/team-holly.jpg" alt="Holly Bise" style="width: 100%; height: 250px; object-fit: cover; border-radius: var(--radius-card); margin-bottom: 1rem;">
-                    <div style="padding: 0 20px;">
-                        <h4 style="font-family: var(--font-heading); font-size: 20px; color: #353535; margin-bottom: 0.5rem; text-transform: capitalize;">Holly Bise</h4>
-                        <p style="font-family: var(--font-body); font-size: 14px; color: #353535; margin-bottom: 0.5rem;">Enterprise Administrator</p>
-                        <a href="mailto:Holly.Bise@state.co.us" style="font-family: var(--font-body); font-size: 14px; color: #252b69; text-decoration: none;">Holly.Bise@state.co.us</a>
+            <h3 class="heading-sm" style="margin-bottom: 1.5rem;">Administrators</h3>
+            <div class="team-grid team-grid--2col">
+                <div class="team-card">
+                    <img src="images/about-us/team-holly.jpg" alt="Holly Bise" class="team-card__image">
+                    <div class="team-card__info">
+                        <h4 class="team-card__name">Holly Bise</h4>
+                        <p class="team-card__role">Enterprise Administrator</p>
+                        <a href="mailto:Holly.Bise@state.co.us" class="team-card__email">Holly.Bise@state.co.us</a>
                     </div>
                 </div>
-                <div>
-                    <img src="images/about-us/team-ali.jpg" alt="Ali Lombardi" style="width: 100%; height: 250px; object-fit: cover; border-radius: var(--radius-card); margin-bottom: 1rem;">
-                    <div style="padding: 0 20px;">
-                        <h4 style="font-family: var(--font-heading); font-size: 20px; color: #353535; margin-bottom: 0.5rem; text-transform: capitalize;">Ali Lombardi</h4>
-                        <p style="font-family: var(--font-body); font-size: 14px; color: #353535; margin-bottom: 0.5rem;">Financial Administrator</p>
-                        <a href="mailto:Ali.Lombardi@state.co.us" style="font-family: var(--font-body); font-size: 14px; color: #252b69; text-decoration: none;">Ali.Lombardi@state.co.us</a>
+                <div class="team-card">
+                    <img src="images/about-us/team-ali.jpg" alt="Ali Lombardi" class="team-card__image">
+                    <div class="team-card__info">
+                        <h4 class="team-card__name">Ali Lombardi</h4>
+                        <p class="team-card__role">Financial Administrator</p>
+                        <a href="mailto:Ali.Lombardi@state.co.us" class="team-card__email">Ali.Lombardi@state.co.us</a>
                     </div>
                 </div>
             </div>
 
             <!-- Managers -->
-            <h3 style="font-family: var(--font-heading); font-size: 26px; color: #353535; margin-bottom: 1.5rem;">Managers</h3>
-            <div style="display: grid; grid-template-columns: repeat(3, 305px); gap: 20px; margin-bottom: 3rem;">
-                <div>
-                    <img src="images/about-us/team-christine.jpg" alt="Christine Pendley" style="width: 100%; height: 250px; object-fit: cover; border-radius: var(--radius-card); margin-bottom: 1rem;">
-                    <div style="padding: 0 20px;">
-                        <h4 style="font-family: var(--font-heading); font-size: 20px; color: #353535; margin-bottom: 0.5rem; text-transform: capitalize;">Christine Pendley</h4>
-                        <p style="font-family: var(--font-body); font-size: 14px; color: #353535; margin-bottom: 0.5rem;">ASL/English Language Access Policy Manager</p>
-                        <a href="mailto:Christine.Pendley@state.co.us" style="font-family: var(--font-body); font-size: 14px; color: #252b69; text-decoration: none;">Christine.Pendley@state.co.us</a>
+            <h3 class="heading-sm" style="margin-bottom: 1.5rem;">Managers</h3>
+            <div class="team-grid team-grid--3col">
+                <div class="team-card">
+                    <img src="images/about-us/team-christine.jpg" alt="Christine Pendley" class="team-card__image">
+                    <div class="team-card__info">
+                        <h4 class="team-card__name">Christine Pendley</h4>
+                        <p class="team-card__role">ASL/English Language Access Policy Manager</p>
+                        <a href="mailto:Christine.Pendley@state.co.us" class="team-card__email">Christine.Pendley@state.co.us</a>
                     </div>
                 </div>
-                <!-- Vacant Position: Program Manager -->
-                <div>
-                    <div style="width: 100%; height: 250px; background: #f3f4f6; border: 2px dashed #d1d5db; border-radius: var(--radius-card); margin-bottom: 1rem; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                        <svg style="width: 80px; height: 80px; fill: #9ca3af; margin-bottom: 1rem;" viewBox="0 0 24 24">
+                <div class="team-card">
+                    <div class="team-card__vacant">
+                        <svg class="team-card__vacant-icon" viewBox="0 0 24 24">
                             <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
                         </svg>
-                        <p style="font-family: var(--font-body); font-size: 16px; font-weight: 600; color: #6b7280; margin: 0; text-transform: uppercase;">Vacant</p>
+                        <p class="team-card__vacant-text">Vacant</p>
                     </div>
-                    <div style="padding: 0 20px;">
-                        <h4 style="font-family: var(--font-heading); font-size: 20px; color: #353535; margin-bottom: 0.5rem; text-transform: capitalize;">Program Manager</h4>
-                        <p style="font-family: var(--font-body); font-size: 14px; color: #6b7280; margin: 0;">Position Vacant</p>
+                    <div class="team-card__info">
+                        <h4 class="team-card__name">Program Manager</h4>
+                        <p class="team-card__role" style="color: #6b7280;">Position Vacant</p>
                     </div>
                 </div>
-                <!-- Vacant Position: Community Relations Manager -->
-                <div>
-                    <div style="width: 100%; height: 250px; background: #f3f4f6; border: 2px dashed #d1d5db; border-radius: var(--radius-card); margin-bottom: 1rem; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                        <svg style="width: 80px; height: 80px; fill: #9ca3af; margin-bottom: 1rem;" viewBox="0 0 24 24">
+                <div class="team-card">
+                    <div class="team-card__vacant">
+                        <svg class="team-card__vacant-icon" viewBox="0 0 24 24">
                             <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
                         </svg>
-                        <p style="font-family: var(--font-body); font-size: 16px; font-weight: 600; color: #6b7280; margin: 0; text-transform: uppercase;">Vacant</p>
+                        <p class="team-card__vacant-text">Vacant</p>
                     </div>
-                    <div style="padding: 0 20px;">
-                        <h4 style="font-family: var(--font-heading); font-size: 20px; color: #353535; margin-bottom: 0.5rem; text-transform: capitalize;">Community Relations Manager</h4>
-                        <p style="font-family: var(--font-body); font-size: 14px; color: #6b7280; margin: 0;">Position Vacant</p>
+                    <div class="team-card__info">
+                        <h4 class="team-card__name">Community Relations Manager</h4>
+                        <p class="team-card__role" style="color: #6b7280;">Position Vacant</p>
                     </div>
                 </div>
             </div>
 
             <!-- Coordinators -->
-            <h3 style="font-family: var(--font-heading); font-size: 26px; color: #353535; margin-bottom: 1.5rem;">Coordinators</h3>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(305px, 1fr)); gap: 20px; margin-bottom: 3rem; max-width: 1300px;">
-                <div>
-                    <img src="images/about-us/team-luke.jpg" alt="Luke Adams" style="width: 100%; height: 250px; object-fit: cover; border-radius: var(--radius-card); margin-bottom: 1rem;">
-                    <div style="padding: 0 20px;">
-                        <h4 style="font-family: var(--font-heading); font-size: 20px; color: #353535; margin-bottom: 0.5rem; text-transform: capitalize;">Luke Adams</h4>
-                        <p style="font-family: var(--font-body); font-size: 14px; color: #353535; margin-bottom: 0.5rem;">Community Relations Coordinator</p>
-                        <a href="mailto:Luke.Adams@state.co.us" style="font-family: var(--font-body); font-size: 14px; color: #252b69; text-decoration: none;">Luke.Adams@state.co.us</a>
+            <h3 class="heading-sm" style="margin-bottom: 1.5rem;">Coordinators</h3>
+            <div class="team-grid">
+                <div class="team-card">
+                    <img src="images/about-us/team-luke.jpg" alt="Luke Adams" class="team-card__image">
+                    <div class="team-card__info">
+                        <h4 class="team-card__name">Luke Adams</h4>
+                        <p class="team-card__role">Community Relations Coordinator</p>
+                        <a href="mailto:Luke.Adams@state.co.us" class="team-card__email">Luke.Adams@state.co.us</a>
                     </div>
                 </div>
-                <div>
-                    <img src="images/about-us/team-joanne.jpg" alt="JoAnne Hirsch" style="width: 100%; height: 250px; object-fit: cover; border-radius: var(--radius-card); margin-bottom: 1rem;">
-                    <div style="padding: 0 20px;">
-                        <h4 style="font-family: var(--font-heading); font-size: 20px; color: #353535; margin-bottom: 0.5rem; text-transform: capitalize;">JoAnne Hirsch</h4>
-                        <p style="font-family: var(--font-body); font-size: 14px; color: #353535; margin-bottom: 0.5rem;">Communications Technology Access Program Coordinator</p>
-                        <a href="mailto:Joanne.Hirsch@state.co.us" style="font-family: var(--font-body); font-size: 14px; color: #252b69; text-decoration: none;">Joanne.Hirsch@state.co.us</a>
+                <div class="team-card">
+                    <img src="images/about-us/team-joanne.jpg" alt="JoAnne Hirsch" class="team-card__image">
+                    <div class="team-card__info">
+                        <h4 class="team-card__name">JoAnne Hirsch</h4>
+                        <p class="team-card__role">Communications Technology Access Program Coordinator</p>
+                        <a href="mailto:Joanne.Hirsch@state.co.us" class="team-card__email">Joanne.Hirsch@state.co.us</a>
                     </div>
                 </div>
-                <div>
-                    <img src="images/about-us/team-mandy.jpg" alt="Mandy Pierce-Turner" style="width: 100%; height: 250px; object-fit: cover; border-radius: var(--radius-card); margin-bottom: 1rem;">
-                    <div style="padding: 0 20px;">
-                        <h4 style="font-family: var(--font-heading); font-size: 20px; color: #353535; margin-bottom: 0.5rem; text-transform: capitalize;">Mandy Pierce-Turner</h4>
-                        <p style="font-family: var(--font-body); font-size: 14px; color: #353535; margin-bottom: 0.5rem;">Scheduling Services Coordinator</p>
-                        <a href="mailto:Mandy.Turner@state.co.us" style="font-family: var(--font-body); font-size: 14px; color: #252b69; text-decoration: none;">Mandy.Turner@state.co.us</a>
+                <div class="team-card">
+                    <img src="images/about-us/team-mandy.jpg" alt="Mandy Pierce-Turner" class="team-card__image">
+                    <div class="team-card__info">
+                        <h4 class="team-card__name">Mandy Pierce-Turner</h4>
+                        <p class="team-card__role">Scheduling Services Coordinator</p>
+                        <a href="mailto:Mandy.Turner@state.co.us" class="team-card__email">Mandy.Turner@state.co.us</a>
                     </div>
                 </div>
-                <div>
-                    <img src="images/about-us/team-elli.jpg" alt="Elli Streifer" style="width: 100%; height: 250px; object-fit: cover; border-radius: var(--radius-card); margin-bottom: 1rem;">
-                    <div style="padding: 0 20px;">
-                        <h4 style="font-family: var(--font-heading); font-size: 20px; color: #353535; margin-bottom: 0.5rem; text-transform: capitalize;">Elli Streifer</h4>
-                        <p style="font-family: var(--font-body); font-size: 14px; color: #353535; margin-bottom: 0.5rem;">DeafBlind Programs Coordinator</p>
-                        <a href="mailto:Elli.Streifer@state.co.us" style="font-family: var(--font-body); font-size: 14px; color: #252b69; text-decoration: none;">Elli.Streifer@state.co.us</a>
+                <div class="team-card">
+                    <img src="images/about-us/team-elli.jpg" alt="Elli Streifer" class="team-card__image">
+                    <div class="team-card__info">
+                        <h4 class="team-card__name">Elli Streifer</h4>
+                        <p class="team-card__role">DeafBlind Programs Coordinator</p>
+                        <a href="mailto:Elli.Streifer@state.co.us" class="team-card__email">Elli.Streifer@state.co.us</a>
                     </div>
                 </div>
-                <!-- Vacant Position: COEHDI Coordinator -->
-                <div>
-                    <div style="width: 100%; height: 250px; background: #f3f4f6; border: 2px dashed #d1d5db; border-radius: var(--radius-card); margin-bottom: 1rem; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                        <svg style="width: 80px; height: 80px; fill: #9ca3af; margin-bottom: 1rem;" viewBox="0 0 24 24">
+                <div class="team-card">
+                    <div class="team-card__vacant">
+                        <svg class="team-card__vacant-icon" viewBox="0 0 24 24">
                             <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
                         </svg>
-                        <p style="font-family: var(--font-body); font-size: 16px; font-weight: 600; color: #6b7280; margin: 0; text-transform: uppercase;">Vacant</p>
+                        <p class="team-card__vacant-text">Vacant</p>
                     </div>
-                    <div style="padding: 0 20px;">
-                        <h4 style="font-family: var(--font-heading); font-size: 20px; color: #353535; margin-bottom: 0.5rem; text-transform: capitalize;">COEHDI Coordinator</h4>
-                        <p style="font-family: var(--font-body); font-size: 14px; color: #6b7280; margin: 0;">Position Vacant</p>
+                    <div class="team-card__info">
+                        <h4 class="team-card__name">COEHDI Coordinator</h4>
+                        <p class="team-card__role" style="color: #6b7280;">Position Vacant</p>
                     </div>
                 </div>
             </div>
 
             <!-- Staff -->
-            <h3 style="font-family: var(--font-heading); font-size: 26px; color: #353535; margin-bottom: 1.5rem;">Staff</h3>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(305px, 1fr)); gap: 20px; max-width: 1300px;">
-                <div>
-                    <img src="images/about-us/team-lorri.jpg" alt="Lorri Dean" style="width: 100%; height: 250px; object-fit: cover; object-position: center top; border-radius: var(--radius-card); margin-bottom: 1rem;">
-                    <div style="padding: 0 20px;">
-                        <h4 style="font-family: var(--font-heading); font-size: 20px; color: #353535; margin-bottom: 0.5rem; text-transform: capitalize;">Lorri Dean</h4>
-                        <p style="font-family: var(--font-body); font-size: 14px; color: #353535; margin-bottom: 0.5rem;">Community Relations Liaison</p>
-                        <a href="mailto:Lorri.Dean@state.co.us" style="font-family: var(--font-body); font-size: 14px; color: #252b69; text-decoration: none;">Lorri.Dean@state.co.us</a>
+            <h3 class="heading-sm" style="margin-bottom: 1.5rem;">Staff</h3>
+            <div class="team-grid">
+                <div class="team-card">
+                    <img src="images/about-us/team-lorri.jpg" alt="Lorri Dean" class="team-card__image" style="object-position: center top;">
+                    <div class="team-card__info">
+                        <h4 class="team-card__name">Lorri Dean</h4>
+                        <p class="team-card__role">Community Relations Liaison</p>
+                        <a href="mailto:Lorri.Dean@state.co.us" class="team-card__email">Lorri.Dean@state.co.us</a>
                     </div>
                 </div>
-                <div>
-                    <img src="images/about-us/team-heather.jpg" alt="Heather Wilcox" style="width: 100%; height: 250px; object-fit: cover; border-radius: var(--radius-card); margin-bottom: 1rem;">
-                    <div style="padding: 0 20px;">
-                        <h4 style="font-family: var(--font-heading); font-size: 20px; color: #353535; margin-bottom: 0.5rem; text-transform: capitalize;">Heather Wilcox</h4>
-                        <p style="font-family: var(--font-body); font-size: 14px; color: #353535; margin-bottom: 0.5rem;">Community Relations Specialist</p>
-                        <a href="mailto:Heather.Wilcox@state.co.us" style="font-family: var(--font-body); font-size: 14px; color: #252b69; text-decoration: none;">Heather.Wilcox@state.co.us</a>
+                <div class="team-card">
+                    <img src="images/about-us/team-heather.jpg" alt="Heather Wilcox" class="team-card__image">
+                    <div class="team-card__info">
+                        <h4 class="team-card__name">Heather Wilcox</h4>
+                        <p class="team-card__role">Community Relations Specialist</p>
+                        <a href="mailto:Heather.Wilcox@state.co.us" class="team-card__email">Heather.Wilcox@state.co.us</a>
                     </div>
                 </div>
-                <!-- Vacant Position: Scheduler -->
-                <div>
-                    <div style="width: 100%; height: 250px; background: #f3f4f6; border: 2px dashed #d1d5db; border-radius: var(--radius-card); margin-bottom: 1rem; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                        <svg style="width: 80px; height: 80px; fill: #9ca3af; margin-bottom: 1rem;" viewBox="0 0 24 24">
+                <div class="team-card">
+                    <div class="team-card__vacant">
+                        <svg class="team-card__vacant-icon" viewBox="0 0 24 24">
                             <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
                         </svg>
-                        <p style="font-family: var(--font-body); font-size: 16px; font-weight: 600; color: #6b7280; margin: 0; text-transform: uppercase;">Vacant</p>
+                        <p class="team-card__vacant-text">Vacant</p>
                     </div>
-                    <div style="padding: 0 20px;">
-                        <h4 style="font-family: var(--font-heading); font-size: 20px; color: #353535; margin-bottom: 0.5rem; text-transform: capitalize;">Scheduler</h4>
-                        <p style="font-family: var(--font-body); font-size: 14px; color: #6b7280; margin: 0;">Position Vacant</p>
-                    </div>
-                </div>
-                <!-- Vacant Position: Program Assistant -->
-                <div>
-                    <div style="width: 100%; height: 250px; background: #f3f4f6; border: 2px dashed #d1d5db; border-radius: var(--radius-card); margin-bottom: 1rem; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                        <svg style="width: 80px; height: 80px; fill: #9ca3af; margin-bottom: 1rem;" viewBox="0 0 24 24">
-                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-                        </svg>
-                        <p style="font-family: var(--font-body); font-size: 16px; font-weight: 600; color: #6b7280; margin: 0; text-transform: uppercase;">Vacant</p>
-                    </div>
-                    <div style="padding: 0 20px;">
-                        <h4 style="font-family: var(--font-heading); font-size: 20px; color: #353535; margin-bottom: 0.5rem; text-transform: capitalize;">Program Assistant</h4>
-                        <p style="font-family: var(--font-body); font-size: 14px; color: #6b7280; margin: 0;">Position Vacant</p>
+                    <div class="team-card__info">
+                        <h4 class="team-card__name">Scheduler</h4>
+                        <p class="team-card__role" style="color: #6b7280;">Position Vacant</p>
                     </div>
                 </div>
-                <!-- Vacant Position: Certified Deaf Interpreter -->
-                <div>
-                    <div style="width: 100%; height: 250px; background: #f3f4f6; border: 2px dashed #d1d5db; border-radius: var(--radius-card); margin-bottom: 1rem; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                        <svg style="width: 80px; height: 80px; fill: #9ca3af; margin-bottom: 1rem;" viewBox="0 0 24 24">
+                <div class="team-card">
+                    <div class="team-card__vacant">
+                        <svg class="team-card__vacant-icon" viewBox="0 0 24 24">
                             <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
                         </svg>
-                        <p style="font-family: var(--font-body); font-size: 16px; font-weight: 600; color: #6b7280; margin: 0; text-transform: uppercase;">Vacant</p>
+                        <p class="team-card__vacant-text">Vacant</p>
                     </div>
-                    <div style="padding: 0 20px;">
-                        <h4 style="font-family: var(--font-heading); font-size: 20px; color: #353535; margin-bottom: 0.5rem; text-transform: capitalize;">Certified Deaf Interpreter</h4>
-                        <p style="font-family: var(--font-body); font-size: 14px; color: #6b7280; margin: 0;">Position Vacant</p>
+                    <div class="team-card__info">
+                        <h4 class="team-card__name">Program Assistant</h4>
+                        <p class="team-card__role" style="color: #6b7280;">Position Vacant</p>
                     </div>
                 </div>
-                <!-- Vacant Position: Certified Hearing Interpreter -->
-                <div>
-                    <div style="width: 100%; height: 250px; background: #f3f4f6; border: 2px dashed #d1d5db; border-radius: var(--radius-card); margin-bottom: 1rem; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                        <svg style="width: 80px; height: 80px; fill: #9ca3af; margin-bottom: 1rem;" viewBox="0 0 24 24">
+                <div class="team-card">
+                    <div class="team-card__vacant">
+                        <svg class="team-card__vacant-icon" viewBox="0 0 24 24">
                             <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
                         </svg>
-                        <p style="font-family: var(--font-body); font-size: 16px; font-weight: 600; color: #6b7280; margin: 0; text-transform: uppercase;">Vacant</p>
+                        <p class="team-card__vacant-text">Vacant</p>
                     </div>
-                    <div style="padding: 0 20px;">
-                        <h4 style="font-family: var(--font-heading); font-size: 20px; color: #353535; margin-bottom: 0.5rem; text-transform: capitalize;">Certified Hearing Interpreter</h4>
-                        <p style="font-family: var(--font-body); font-size: 14px; color: #6b7280; margin: 0;">Position Vacant</p>
+                    <div class="team-card__info">
+                        <h4 class="team-card__name">Certified Deaf Interpreter</h4>
+                        <p class="team-card__role" style="color: #6b7280;">Position Vacant</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-card__vacant">
+                        <svg class="team-card__vacant-icon" viewBox="0 0 24 24">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        </svg>
+                        <p class="team-card__vacant-text">Vacant</p>
+                    </div>
+                    <div class="team-card__info">
+                        <h4 class="team-card__name">Certified Hearing Interpreter</h4>
+                        <p class="team-card__role" style="color: #6b7280;">Position Vacant</p>
                     </div>
                 </div>
             </div>
@@ -408,20 +399,20 @@
     </section>
 
     <!-- Contact Band -->
-    <section id="contact" class="homepage-section--contact" style="background-color: #1B1F4C; background-image: none;">
-        <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px;">
-            <div class="contact-band" style="display: flex; justify-content: space-between; align-items: center; gap: 2rem;">
-                <div class="contact-band__content" style="flex: 1;">
-                    <h2 class="contact-band__title" style="font-family: var(--font-heading); font-size: var(--font-size-h2); color: white; margin-bottom: 1rem; text-align: left;">Need help or have a question?</h2>
-                    <p class="contact-band__summary" style="font-size: var(--font-size-body); color: rgba(255,255,255,0.9); text-align: left;">We're here to help. Reach out to our team for support, information, or to get connected with resources.</p>
+    <section id="contact" class="homepage-section--contact">
+        <div class="container">
+            <div class="contact-band-extended">
+                <div class="contact-band__content">
+                    <h2 class="section-title section-title--white">Need help or have a question?</h2>
+                    <p class="section-intro section-intro--light">We're here to help. Reach out to our team for support, information, or to get connected with resources.</p>
                 </div>
-                <div class="contact-band__actions" style="display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-end;">
-                    <a href="tel:+1-720-457-3679" class="contact-band__phone" style="display: flex; align-items: center; gap: 8px; color: white; text-decoration: none;">
-                        <img src="images/icon-phone.svg" alt="Phone icon" style="width: 20px; height: 20px;">
+                <div class="contact-band__actions-extended">
+                    <a href="tel:+1-720-457-3679" class="contact-band__phone">
+                        <img src="images/icon-phone.svg" alt="">
                         720-457-3679
                     </a>
-                    <a href="mailto:office.cddhhdb@state.co.us" class="contact-band__email" style="display: flex; align-items: center; gap: 8px; color: white; text-decoration: none;">
-                        <img src="images/icon-mail.svg" alt="Email icon" style="width: 20px; height: 20px;">
+                    <a href="mailto:office.cddhhdb@state.co.us" class="contact-band__email">
+                        <img src="images/icon-mail.svg" alt="">
                         office.cddhhdb@state.co.us
                     </a>
                     <a href="#contact-form" class="btn btn-primary" style="margin-top: 0.5rem;">Contact Us</a>
@@ -432,7 +423,7 @@
 
     <!-- Footer -->
     <footer class="cdrd-footer" role="contentinfo">
-        <div style="max-width: 1280px; margin: 0 auto; padding: 0 80px;">
+        <div class="container">
             <div class="cdrd-footer-content">
                 <div class="cdrd-footer-logo">
                     <img src="images/logo-cddhhdb-horizontal.png" alt="CDDHHDB Logo" class="cdrd-footer-logo-img">
@@ -440,38 +431,38 @@
                 <div class="cdrd-footer-contact">
                     <h5 class="cdrd-footer-contact-title">Contact Us</h5>
                     <div class="cdrd-footer-contact-item">
-                        <img src="images/icon-mail.svg" alt="Email icon" class="cdrd-footer-icon">
+                        <img src="images/icon-mail.svg" alt="" class="cdrd-footer-icon">
                         <a href="mailto:office.cddhhdb@state.co.us" class="cdrd-footer-link">office.cddhhdb@state.co.us</a>
                     </div>
                     <div class="cdrd-footer-contact-item">
-                        <img src="images/icon-phone.svg" alt="Phone icon" class="cdrd-footer-icon">
+                        <img src="images/icon-phone.svg" alt="" class="cdrd-footer-icon">
                         <a href="tel:+1-720-457-3679" class="cdrd-footer-link">720-457-3679</a>
                     </div>
                     <div class="cdrd-footer-contact-item">
-                        <img src="images/icon-location.svg" alt="Location icon" class="cdrd-footer-icon">
+                        <img src="images/icon-location.svg" alt="" class="cdrd-footer-icon">
                         <span class="cdrd-footer-link">1575 Sherman Street, Denver, CO 80203</span>
                     </div>
                     <div class="cdrd-footer-contact-item">
-                        <img src="images/icon-fax.svg" alt="Fax icon" class="cdrd-footer-icon">
+                        <img src="images/icon-fax.svg" alt="" class="cdrd-footer-icon">
                         <span class="cdrd-footer-link">303-866-4831</span>
                     </div>
                     <div class="cdrd-footer-socials">
                         <a href="https://facebook.com/cddhhdb" aria-label="Facebook" class="cdrd-footer-social-link">
-                            <img src="images/icon-facebook.svg" alt="Facebook" class="cdrd-footer-social-icon">
+                            <img src="images/icon-facebook.svg" alt="" class="cdrd-footer-social-icon">
                         </a>
                         <a href="https://linkedin.com/cddhhdb" aria-label="LinkedIn" class="cdrd-footer-social-link">
-                            <img src="images/icon-linkedin.svg" alt="LinkedIn" class="cdrd-footer-social-icon">
+                            <img src="images/icon-linkedin.svg" alt="" class="cdrd-footer-social-icon">
                         </a>
                         <a href="https://youtube.com/cddhhdb" aria-label="YouTube" class="cdrd-footer-social-link">
-                            <img src="images/icon-youtube.svg" alt="YouTube" class="cdrd-footer-social-icon">
+                            <img src="images/icon-youtube.svg" alt="" class="cdrd-footer-social-icon">
                         </a>
                         <a href="https://instagram.com/cddhhdb" aria-label="Instagram" class="cdrd-footer-social-link">
-                            <img src="images/icon-instagram.svg" alt="Instagram" class="cdrd-footer-social-icon">
+                            <img src="images/icon-instagram.svg" alt="" class="cdrd-footer-social-icon">
                         </a>
                     </div>
                 </div>
                 <div class="cdrd-footer-links">
-                    <h5 class="cdrd-footer-contact-title" style="margin-bottom: 1rem;">About us</h5>
+                    <h5 class="cdrd-footer-contact-title">About us</h5>
                     <a href="programs.html" class="cdrd-footer-link">Programs</a>
                     <a href="vendors.html" class="cdrd-footer-link">Vendors</a>
                     <a href="resources.html" class="cdrd-footer-link">Resources</a>
@@ -484,35 +475,38 @@
                 </div>
             </div>
             <div class="cdrd-footer-copyright">
-                <p class="cdrd-footer-copyright-text">&copy; 2023 CDDHHDB. All rights reserved.</p>
+                <p class="cdrd-footer-copyright-text">&copy; 2026 CDDHHDB. All rights reserved.</p>
             </div>
         </div>
     </footer>
 
     <script>
-        // Accordion functionality for Legislation section
+        // Accordion functionality
         document.addEventListener('DOMContentLoaded', function() {
-            const accordionHeaders = document.querySelectorAll('.legislation-accordion-header');
-            
+            const accordionHeaders = document.querySelectorAll('.accordion-header');
+
             accordionHeaders.forEach(header => {
                 header.addEventListener('click', function() {
-                    const item = this.closest('.legislation-accordion-item');
-                    const content = item.querySelector('.legislation-accordion-content');
+                    const content = this.nextElementSibling;
                     const icon = this.querySelector('.accordion-icon');
-                    const isExpanded = content.style.display === 'block';
-                    
+                    const isExpanded = this.getAttribute('aria-expanded') === 'true';
+
                     // Close all accordions
-                    document.querySelectorAll('.legislation-accordion-content').forEach(c => {
-                        c.style.display = 'none';
+                    document.querySelectorAll('.accordion-content').forEach(c => {
+                        c.classList.remove('accordion-content--open');
                     });
                     document.querySelectorAll('.accordion-icon').forEach(i => {
-                        i.style.transform = 'rotate(0deg)';
+                        i.classList.remove('accordion-icon--open');
                     });
-                    
+                    document.querySelectorAll('.accordion-header').forEach(h => {
+                        h.setAttribute('aria-expanded', 'false');
+                    });
+
                     // Open clicked accordion if it was closed
                     if (!isExpanded) {
-                        content.style.display = 'block';
-                        icon.style.transform = 'rotate(180deg)';
+                        content.classList.add('accordion-content--open');
+                        icon.classList.add('accordion-icon--open');
+                        this.setAttribute('aria-expanded', 'true');
                     }
                 });
             });
@@ -520,4 +514,3 @@
     </script>
 </body>
 </html>
-
