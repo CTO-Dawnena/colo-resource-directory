@@ -466,9 +466,11 @@ a.program-card:hover {
 .cdrd-header-top {
   background-color: var(--color-bg-dark);
   padding: 9px var(--spacing-page-gutter);
-  height: 40px;
+  min-height: 40px;
+  height: auto;
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
 }
 
 .cdrd-header-top p {
@@ -491,6 +493,15 @@ a.program-card:hover {
 .cdrd-header-wrapper {
   position: relative;
   z-index: 100;
+  width: 100%;
+  overflow: visible;
+}
+
+.cdrd-header-top {
+  position: relative;
+  z-index: 101;
+  width: 100%;
+  overflow: hidden;
 }
 
 .cdrd-header {
@@ -525,6 +536,12 @@ a.program-card:hover {
   display: flex;
   align-items: center;
   gap: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.cdrd-header__nav a {
+  white-space: nowrap;
 }
 
 .cdrd-header__nav a {
@@ -2087,27 +2104,56 @@ a.program-card:hover {
   }
   
   .cdrd-header__nav {
-    flex-direction: column !important;
+    flex-direction: row !important;
     width: 100% !important;
-    align-items: flex-start !important;
-    gap: 15px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
     margin-top: 1rem;
     position: relative;
     z-index: 10;
+    flex-wrap: wrap !important;
   }
   
   .cdrd-header__nav a {
-    width: 100%;
-    padding: 10px 0;
-    border-bottom: 1px solid #e5e7eb;
+    width: auto !important;
+    padding: 8px 4px !important;
+    border-bottom: none !important;
+    white-space: nowrap !important;
+    font-size: 13px !important;
   }
   
-  /* Top bar - mobile */
-  .cdrd-header-top > div[style*="max-width: 1280px"] {
-    flex-direction: column !important;
-    align-items: flex-start !important;
+  /* Top bar - keep visible on mobile, don't hide */
+  .cdrd-header-top {
+    min-height: auto !important;
+    height: auto !important;
     padding: 10px 20px !important;
-    gap: 10px !important;
+  }
+  
+  .cdrd-header-top > div[style*="max-width: 1280px"] {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 10px 20px !important;
+    gap: 15px !important;
+  }
+  
+  .cdrd-header-top > div[style*="max-width: 1280px"] > div[style*="display: flex"] {
+    flex-wrap: wrap !important;
+    gap: 15px !important;
+    justify-content: center !important;
+  }
+  
+  .cdrd-header-top img {
+    width: 14px !important;
+    height: 14px !important;
+    flex-shrink: 0 !important;
+  }
+  
+  .cdrd-header-top p {
+    font-size: 11px !important;
+    white-space: nowrap !important;
   }
   
   /* Find what you need cards - stack on mobile */
@@ -2480,30 +2526,74 @@ img, video, iframe, embed, object {
   }
 }
 
-/* Header top bar - better mobile handling */
-@media (max-width: 768px) {
-  .cdrd-header-top > div,
-  .cdrd-header-top .page-wrapper {
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    gap: 8px !important;
+/* Header top bar - keep visible and responsive at all sizes */
+@media (max-width: 1024px) {
+  .cdrd-header-top {
+    padding: 8px 20px !important;
+    min-height: auto !important;
   }
   
-  .cdrd-header-contact-info,
-  .cdrd-header-top > div > div[style*="display: flex"] {
-    flex-direction: column !important;
-    width: 100% !important;
-    gap: 8px !important;
+  .cdrd-header-top > div[style*="max-width: 1280px"] {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 15px !important;
+    padding: 0 20px !important;
   }
   
-  .cdrd-header-contact-item {
-    width: 100% !important;
+  .cdrd-header-top > div[style*="max-width: 1280px"] > div[style*="display: flex"] {
+    flex-wrap: wrap !important;
+    gap: 15px !important;
+    justify-content: center !important;
   }
   
-  .cdrd-header-contact-item p {
+  .cdrd-header-top img {
+    width: 14px !important;
+    height: 14px !important;
+    flex-shrink: 0 !important;
+    display: block !important;
+  }
+  
+  .cdrd-header-top p {
     font-size: 11px !important;
-    white-space: normal !important;
-    word-break: break-all;
+    white-space: nowrap !important;
+    margin: 0 !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .cdrd-header-top {
+    padding: 8px 15px !important;
+  }
+  
+  .cdrd-header-top > div[style*="max-width: 1280px"] {
+    padding: 0 15px !important;
+    gap: 10px !important;
+  }
+  
+  .cdrd-header-top > div[style*="max-width: 1280px"] > div[style*="display: flex"] {
+    gap: 10px !important;
+  }
+  
+  .cdrd-header-top img {
+    width: 12px !important;
+    height: 12px !important;
+  }
+  
+  .cdrd-header-top p {
+    font-size: 10px !important;
+  }
+}
+
+/* Navigation - prevent line breaks within links, center when wrapping */
+@media (max-width: 1200px) {
+  .cdrd-header__nav {
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+  }
+  
+  .cdrd-header__nav a {
+    white-space: nowrap !important;
+    font-size: clamp(12px, 1.2vw, 16px) !important;
   }
 }
 
@@ -2511,11 +2601,14 @@ img, video, iframe, embed, object {
 @media (max-width: 768px) {
   .cdrd-header__nav {
     flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 8px !important;
   }
   
   .cdrd-header__nav a {
-    font-size: 14px !important;
-    padding: 8px 0 !important;
+    font-size: 12px !important;
+    padding: 6px 4px !important;
+    white-space: nowrap !important;
   }
 }
 
