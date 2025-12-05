@@ -2314,9 +2314,10 @@ body, html {
   position: relative;
 }
 
-/* Ensure all containers respect viewport width */
-* {
+/* Ensure containers respect viewport width - but allow flex/grid children to shrink */
+div, section, article, aside, nav, main, header, footer {
   max-width: 100%;
+  box-sizing: border-box;
 }
 
 /* Exception for images and media that should scale */
@@ -2822,15 +2823,16 @@ img, video, iframe, embed, object {
     height: auto !important;
   }
   
-  /* Prevent any element from causing horizontal scroll */
-  * {
-    max-width: 100vw !important;
-  }
-  
-  /* Ensure containers don't overflow */
-  section, article, aside, nav, main, header, footer {
+  /* Prevent containers from causing horizontal scroll */
+  div, section, article, aside, nav, main, header, footer {
     max-width: 100% !important;
     overflow-x: hidden !important;
+  }
+  
+  /* Ensure flex and grid children can shrink */
+  div[style*="display: flex"] > *,
+  div[style*="display: grid"] > * {
+    min-width: 0 !important;
   }
   
   /* Fix text containers with max-width */
