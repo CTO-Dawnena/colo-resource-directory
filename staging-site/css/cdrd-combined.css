@@ -607,7 +607,7 @@ a.program-card:hover {
   min-height: 475px;
   max-height: 475px;
   display: flex;
-  align-items: center; /* Center content vertically to make it visible without scrolling */
+  align-items: flex-end; /* Align content to bottom */
   justify-content: flex-start; /* Align content to the left */
   /* Optimize image loading */
   image-rendering: -webkit-optimize-contrast;
@@ -691,8 +691,8 @@ a.program-card:hover {
   position: relative;
   z-index: 1;
   color: white;
-  padding-bottom: 0; /* Removed bottom padding since content is now centered */
-  margin-top: 0; /* Removed margin-top since content is centered */
+  padding-bottom: 2rem; /* Add bottom padding for spacing from bottom edge */
+  margin-top: 0;
 }
 
 /* About Us Hero Section */
@@ -1096,7 +1096,7 @@ a.program-card:hover {
 .cdrd-hero-coehdi__title {
   font-family: var(--font-heading);
   font-size: 58px;
-  color: white;
+  color: transparent;
   line-height: 1;
   text-align: left;
   margin: 0;
@@ -1838,6 +1838,29 @@ a.program-card:hover {
   margin-top: 0.75rem;
   max-width: 48rem;
   color: var(--color-text-secondary, #4b5563);
+  line-height: 1.3;
+}
+
+.section-subtitle {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  color: #393939;
+  margin-bottom: 20px;
+}
+
+.section-sub-subtitle {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  color: #353535;
+  margin-bottom: 10px;
+}
+
+/* Uniform paragraph line-height for COEHDI and other program pages */
+.homepage-section p,
+.section-subtitle + p,
+.section-sub-subtitle + p,
+.section-intro {
+  line-height: 1.3;
 }
 
 .cdrd-program-grid {
