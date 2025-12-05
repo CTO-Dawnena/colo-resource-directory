@@ -551,10 +551,10 @@ a.program-card:hover {
   background-attachment: scroll;
   position: relative;
   padding: 4rem 0 3rem; /* Reduced top padding to move content up */
-  /* Use aspect ratio to maintain parity - prevents cropping on resize */
-  aspect-ratio: 16 / 9;
-  min-height: 500px; /* Fallback for older browsers */
-  max-height: 800px; /* Prevent excessive height on very wide screens */
+  /* Fixed height to maintain consistent view across all devices */
+  height: 475px;
+  min-height: 475px;
+  max-height: 475px;
   display: flex;
   align-items: center; /* Center content vertically to make it visible without scrolling */
   justify-content: flex-start; /* Align content to the left */
@@ -567,11 +567,13 @@ a.program-card:hover {
   overflow: hidden; /* Ensure content doesn't overflow */
 }
 
-/* Responsive hero image - maintain parity on resize */
+/* Responsive hero image - maintain consistent view across all devices */
 @media (max-width: 1200px) {
   .cdrd-hero {
     background-position: center center;
-    aspect-ratio: 16 / 9;
+    height: 475px;
+    min-height: 475px;
+    max-height: 475px;
   }
 }
 
@@ -579,9 +581,10 @@ a.program-card:hover {
   .cdrd-hero {
     background-size: cover;
     background-position: center center;
-    aspect-ratio: 16 / 9;
+    height: 400px;
     min-height: 400px;
-    max-height: 600px;
+    max-height: 400px;
+    padding: 2rem 0;
   }
 }
 
@@ -589,30 +592,9 @@ a.program-card:hover {
   .cdrd-hero {
     background-size: cover;
     background-position: center center;
-    aspect-ratio: 16 / 9;
-    max-height: 900px;
-  }
-}
-
-/* Fallback for browsers that don't support aspect-ratio */
-@supports not (aspect-ratio: 16 / 9) {
-  .cdrd-hero {
-    height: 56.25vw; /* 16:9 aspect ratio using viewport width */
-    min-height: 500px;
-    max-height: 800px;
-  }
-  
-  @media (max-width: 768px) {
-    .cdrd-hero {
-      min-height: 400px;
-      max-height: 600px;
-    }
-  }
-  
-  @media (min-width: 1400px) {
-    .cdrd-hero {
-      max-height: 900px;
-    }
+    height: 475px;
+    min-height: 475px;
+    max-height: 475px;
   }
 }
 
@@ -747,8 +729,19 @@ a.program-card:hover {
 /* Legislation Hero Section */
 .cdrd-hero-legislation {
   height: 475px;
+  min-height: 475px;
+  max-height: 475px;
   position: relative;
   overflow: hidden;
+}
+
+/* Responsive legislation hero - maintain consistent view */
+@media (max-width: 768px) {
+  .cdrd-hero-legislation {
+    height: 400px;
+    min-height: 400px;
+    max-height: 400px;
+  }
 }
 
 .cdrd-hero-legislation__image {
