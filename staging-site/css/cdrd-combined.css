@@ -1142,7 +1142,7 @@ a.program-card:hover {
 .cdrd-hero-deafblind__title {
   font-family: var(--font-heading);
   font-size: 58px;
-  color: white;
+  color: transparent;
   line-height: 1;
   text-align: left;
   margin: 0;
