@@ -1,20 +1,43 @@
 backend:
   name: git-gateway
-  branch: main # Branch to update (optional, defaults to master)
+  branch: main
 
-media_folder: "staging-site/images" # Media files will be stored in the repo under images
-public_folder: "/images" # The src attribute for uploaded media will begin with /images
+media_folder: "staging-site/images"
+public_folder: "/images"
 
 collections:
-  - name: "pages"
-    label: "Pages"
-    folder: "staging-site"
-    create: true
-    slug: "{{slug}}"
-    fields:
-      - {label: "Title", name: "title", widget: "string", required: false}
-      - {label: "Body", name: "body", widget: "markdown", required: false}
+  # Homepage
+  - name: "homepage"
+    label: "Homepage"
+    files:
+      - label: "Homepage"
+        name: "index"
+        file: "staging-site/index.html"
+        fields:
+          - {label: "Hero Title", name: "hero_title", widget: "string", default: "Welcome to Colorado's Deaf, Hard of Hearing, and DeafBlind Communities!"}
+          - {label: "Hero Summary", name: "hero_summary", widget: "text", default: "We're glad you're here. Explore our services, programs, and resources designed with your needs in mind — and feel free to reach out with any questions!"}
+          - {label: "Hero Image", name: "hero_image", widget: "image", required: false}
+          - {label: "Find What You Need Title", name: "find_title", widget: "string", default: "Find what you need"}
+          - label: "Find What You Need Cards"
+            name: "find_cards"
+            widget: "list"
+            fields:
+              - {label: "Card Text", name: "text", widget: "string"}
+              - {label: "Card Link", name: "link", widget: "string"}
+          - {label: "Programs Section Title", name: "programs_title", widget: "string", default: "Our Programs"}
+          - {label: "Programs Section Intro", name: "programs_intro", widget: "text"}
+          - {label: "Resources Section Title", name: "resources_title", widget: "string", default: "Resources"}
+          - {label: "Resources Section Intro", name: "resources_intro", widget: "text"}
+          - {label: "About Us Title", name: "about_title", widget: "string", default: "About Us"}
+          - {label: "About Us Text", name: "about_text", widget: "markdown"}
+          - {label: "About Us Image", name: "about_image", widget: "image", required: false}
+          - {label: "Accessibility Title", name: "accessibility_title", widget: "string", default: "Our Commitment To Accessibility"}
+          - {label: "Accessibility Text", name: "accessibility_text", widget: "text"}
+          - {label: "Accessibility Image", name: "accessibility_image", widget: "image", required: false}
+          - {label: "Contact Section Title", name: "contact_title", widget: "string", default: "Need help or have a question?"}
+          - {label: "Contact Section Text", name: "contact_text", widget: "text"}
 
+  # Programs Collection
   - name: "programs"
     label: "Programs"
     folder: "staging-site/programs"
@@ -22,22 +45,182 @@ collections:
     slug: "{{slug}}"
     fields:
       - {label: "Program Name", name: "title", widget: "string"}
-      - {label: "Description", name: "body", widget: "markdown"}
       - {label: "Hero Image", name: "hero_image", widget: "image", required: false}
+      - {label: "Contact Email", name: "contact_email", widget: "string", required: false}
+      - {label: "Intro Title", name: "intro_title", widget: "string", required: false}
+      - {label: "Intro Text", name: "intro_text", widget: "markdown", required: false}
+      - label: "Tabs"
+        name: "tabs"
+        widget: "list"
+        fields:
+          - {label: "Tab Name", name: "tab_name", widget: "string"}
+          - {label: "Tab Content", name: "tab_content", widget: "markdown"}
 
+  # Individual Program Pages (for specific programs)
+  - name: "program_cas"
+    label: "Communication Access Services"
+    files:
+      - label: "CAS Page"
+        name: "cas"
+        file: "staging-site/programs/cas.html"
+        fields:
+          - {label: "Contact Email", name: "contact_email", widget: "string", default: "cas.cddhhdb@state.co.us"}
+          - label: "Tabs"
+            name: "tabs"
+            widget: "list"
+            fields:
+              - {label: "Tab Name", name: "tab_name", widget: "string"}
+              - {label: "Tab Content", name: "tab_content", widget: "markdown"}
+
+  - name: "program_ctap"
+    label: "CTAP"
+    files:
+      - label: "CTAP Page"
+        name: "ctap"
+        file: "staging-site/programs/ctap.html"
+        fields:
+          - {label: "Contact Email", name: "contact_email", widget: "string", default: "ctap.cddhhdb@state.co.us"}
+          - {label: "Intro Text", name: "intro_text", widget: "markdown"}
+          - label: "Tabs"
+            name: "tabs"
+            widget: "list"
+            fields:
+              - {label: "Tab Name", name: "tab_name", widget: "string"}
+              - {label: "Tab Content", name: "tab_content", widget: "markdown"}
+
+  - name: "program_coehdi"
+    label: "COEHDI"
+    files:
+      - label: "COEHDI Page"
+        name: "coehdi"
+        file: "staging-site/programs/coehdi.html"
+        fields:
+          - {label: "Contact Email", name: "contact_email", widget: "string", default: "coehdi.cddhhdb@state.co.us"}
+          - {label: "Intro Text", name: "intro_text", widget: "markdown"}
+          - label: "Tabs"
+            name: "tabs"
+            widget: "list"
+            fields:
+              - {label: "Tab Name", name: "tab_name", widget: "string"}
+              - {label: "Tab Content", name: "tab_content", widget: "markdown"}
+
+  - name: "program_deafblind"
+    label: "DeafBlind Programs"
+    files:
+      - label: "DeafBlind Page"
+        name: "deafblind"
+        file: "staging-site/programs/deafblind.html"
+        fields:
+          - {label: "Contact Email", name: "contact_email", widget: "string", default: "deafblind.cddhhdb@state.co.us"}
+          - {label: "Intro Text", name: "intro_text", widget: "markdown"}
+          - {label: "Service Provider Lookup Link", name: "provider_lookup_link", widget: "string", required: false}
+          - label: "Tabs"
+            name: "tabs"
+            widget: "list"
+            fields:
+              - {label: "Tab Name", name: "tab_name", widget: "string"}
+              - {label: "Tab Content", name: "tab_content", widget: "markdown"}
+
+  - name: "program_system_engagement"
+    label: "System Engagement"
+    files:
+      - label: "System Engagement Page"
+        name: "system_engagement"
+        file: "staging-site/programs/system-engagement.html"
+        fields:
+          - {label: "Contact Email", name: "contact_email", widget: "string", default: "systemengagement.cddhhdb@state.co.us"}
+          - {label: "Intro Text", name: "intro_text", widget: "markdown"}
+          - label: "Tabs"
+            name: "tabs"
+            widget: "list"
+            fields:
+              - {label: "Tab Name", name: "tab_name", widget: "string"}
+              - {label: "Tab Content", name: "tab_content", widget: "markdown"}
+          - label: "Sub-tabs (Enterprise Board/Commissioners)"
+            name: "sub_tabs"
+            widget: "list"
+            fields:
+              - {label: "Sub-tab Name", name: "sub_tab_name", widget: "string"}
+              - {label: "Sub-tab Content", name: "sub_tab_content", widget: "markdown"}
+
+  # About Us Page
+  - name: "about_us"
+    label: "About Us"
+    files:
+      - label: "About Us Page"
+        name: "about_us"
+        file: "staging-site/about-us.html"
+        fields:
+          - {label: "Hero Title", name: "hero_title", widget: "string"}
+          - {label: "Hero Image", name: "hero_image", widget: "image", required: false}
+          - {label: "Mission Title", name: "mission_title", widget: "string", default: "Mission"}
+          - {label: "Mission Text", name: "mission_text", widget: "markdown"}
+          - {label: "Vision Title", name: "vision_title", widget: "string", default: "Vision"}
+          - {label: "Vision Text", name: "vision_text", widget: "markdown"}
+          - {label: "Mission/Vision Image", name: "mission_vision_image", widget: "image", required: false}
+          - label: "Team Members"
+            name: "team_members"
+            widget: "list"
+            fields:
+              - {label: "Name", name: "name", widget: "string"}
+              - {label: "Role", name: "role", widget: "string"}
+              - {label: "Email", name: "email", widget: "string", required: false}
+              - {label: "Photo", name: "photo", widget: "image", required: false}
+
+  # Resources Page
   - name: "resources"
     label: "Resources"
-    folder: "staging-site"
-    create: false
     files:
       - label: "Resources Page"
         name: "resources"
         file: "staging-site/resources.html"
         fields:
           - {label: "Page Title", name: "title", widget: "string"}
-          - {label: "Intro Text", name: "intro", widget: "text"}
+          - {label: "Hero Image", name: "hero_image", widget: "image", required: false}
+          - {label: "Intro Text", name: "intro", widget: "markdown"}
+          - label: "Resource Categories"
+            name: "categories"
+            widget: "list"
+            fields:
+              - {label: "Category Name", name: "name", widget: "string"}
+              - {label: "Category Description", name: "description", widget: "text"}
+              - label: "Resources"
+                name: "resources"
+                widget: "list"
+                fields:
+                  - {label: "Resource Name", name: "name", widget: "string"}
+                  - {label: "Resource Link", name: "link", widget: "string", required: false}
+                  - {label: "Resource Description", name: "description", widget: "text", required: false}
 
+  # Programs Listing Page
+  - name: "programs_page"
+    label: "Programs Page"
+    files:
+      - label: "Programs Listing"
+        name: "programs"
+        file: "staging-site/programs.html"
+        fields:
+          - {label: "Hero Title", name: "hero_title", widget: "string", default: "Programs"}
+          - {label: "Hero Image", name: "hero_image", widget: "image", required: false}
+          - {label: "Intro Text", name: "intro_text", widget: "markdown"}
 
-
-
-
+  # Contact Information (Global)
+  - name: "contact_info"
+    label: "Contact Information"
+    files:
+      - label: "Contact Info"
+        name: "contact"
+        file: "staging-site/_data/contact.yml"
+        fields:
+          - {label: "Phone Number", name: "phone", widget: "string", default: "720-457-3679"}
+          - {label: "Email", name: "email", widget: "string", default: "office.cddhhdb@state.co.us"}
+          - {label: "Address", name: "address", widget: "string", default: "1575 Sherman Street, Denver, CO 80203"}
+          - {label: "Fax", name: "fax", widget: "string", default: "303-866-4831"}
+          - label: "Social Media Links"
+            name: "social"
+            widget: "object"
+            fields:
+              - {label: "Facebook", name: "facebook", widget: "string", required: false}
+              - {label: "LinkedIn", name: "linkedin", widget: "string", required: false}
+              - {label: "YouTube", name: "youtube", widget: "string", required: false}
+              - {label: "Instagram", name: "instagram", widget: "string", required: false}
