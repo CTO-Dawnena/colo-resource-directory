@@ -8,9 +8,6 @@ function cddhdb_enqueue_styles() {
     // Main theme stylesheet
     wp_enqueue_style('cddhdb-main', get_template_directory_uri() . '/assets/css/cdrd-combined.css', array(), '1.0.0');
     
-    // Font preload
-    wp_enqueue_style('cddhdb-fonts', get_template_directory_uri() . '/assets/fonts/exljbris-MuseoSlab-500.woff', array(), null);
-    
     // Ensure header top bar text is white (override WordPress defaults)
     $header_css = '
         .cdrd-header-top p,
